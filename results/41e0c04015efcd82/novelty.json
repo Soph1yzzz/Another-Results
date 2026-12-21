@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Original #963 open; registered public valuation-layer research overlaps n≤63; EulerSolve establishes seven-positive four-set and reports thirteen-positive obstruction for five, but does not assert sharp fourteen-positive sufficiency.",
+      "classification": "UNCERTAIN",
+      "delta": "Signed exact28 conditional Lean theorem gives 14-positive, 28-real upper and sharp 27 obstruction conditional on odd8; exact premise separately kernel checked in ev_42e4ae051133. The contribution is resource-bounded formal proof decomposition of existing internal mathematics, not a new unconditional result.",
+      "limitations": "This target alone is conditional, not standalone exact28 or general #963. Independent ALIGNED lane_5d9fcc41b2834ae6bf88ea409190fdf0 and signed ev_784b49e26234 do not establish novelty. No exhaustive priority search or publication approval.",
+      "literature": [
+        {
+          "checked_scope": "Exact universal real finite-set dissociated-subset inequality, greedy log_3 bound, current OPEN listing.",
+          "citation": "P. Erdős, Extremal problems in number theory (1965), p.188; T. F. Bloom, Erdős Problem #963",
+          "reference_section": "Statement and remarks",
+          "relation_to_problem": "Original problem; finite n=32 only; not novelty claim.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Reports n≤63 proof via valuations and odd dimension-four bound, and explicitly leaves arbitrary n open; no claim that it proves exact positive threshold 14. Earlier internal C++ proof gives 14/28 candidate.",
+          "citation": "Erdosproblems.ai, Dissociated subsets: current argument (research notes, not peer reviewed)",
+          "reference_section": "Small cases (valuation-layer argument), current gap",
+          "relation_to_problem": "External overlapping finite n32 scope; formalization is verification, not claimed new solution. Alternative elementary route may be more tractable than 144-domain.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdos (1965) established the general dissociated subset problem (Erdos Problem #963), where the finite k=5 threshold (f(28) >= 5, positive threshold 14, and sharpness at 27 reals) is a known finite case in the Erdős #963 literature and FormalConjectures benchmark. Furthermore, the conditional theorem exact28_threshold_conditional takes the odd-obstruction bound hodd8 as a hypothesis, which was separately formalized and kernel-verified in art_5223424e05 (ev_42e4ae051133).",
+      "classification": "KNOWN",
+      "delta": "The artifact provides a clean, resource-bounded modular Lean 4 formalization of the conditional bridge from the odd-obstruction hypothesis hodd8 to the positive-14, real-28, and 27-real sharpness (W27) statements for k=5. As the author explicitly acknowledges, it is a modular formalization artifact rather than a new mathematical theorem or unconditional resolution of Erdos Problem #963.",
+      "limitations": "Evaluated against the Erdos (1965) paper, the FormalConjectures 963.lean benchmark entry, and the prior archived/verified formalizations on prob_ad7cbae9f8. This assesses mathematical novelty of the theorem statement (KNOWN finite k=5 threshold conditional on hodd8), not Lean formalization engineering quality.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős #963 problem statement in [Er65, p. 188] (as cited in Formal Conjectures and Erdos Problem a Day) defining f(n) and the conjecture f(n) >= floor(log_2 n).",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math., Vol. VIII (1965), 181-189 (p. 188)",
+          "reference_section": "p. 188 (dissociated subsets of n real numbers, f(n) >= floor(log_2 n))",
+          "relation_to_problem": "Original source of Erdős Problem #963; clm_f599b2c0ac formalizes the finite case n=32 (f(32) >= 5).",
+          "url": "https://www.renyi.hu/~p_erdos/1965-02.pdf"
+        },
+        {
+          "checked_scope": "Checked Formal Conjectures 963.lean formalization of Erdős Problem #963 (def f, theorem le_f, greedy variant) and open status for general n; note that finite cases up to n=32/64 have been addressed in 2026 preprints and internal hub archives.",
+          "citation": "Google DeepMind Formal Conjectures, FormalConjectures/ErdosProblems/963.lean (2026)",
+          "reference_section": "FormalConjectures/ErdosProblems/963.lean (def f, theorem le_f)",
+          "relation_to_problem": "Formal reference statement for Erdős Problem #963; clm_f599b2c0ac provides a Lean formalization of the finite case n=32 (f(32) >= 5) using the parity-layer route without claiming new mathematical discovery.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/963.lean"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

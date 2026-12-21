@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Elementary parity of signed odd sums and two-term magnitude contradiction; two distinct public research pages use the identical ingredients.",
+      "classification": "KNOWN",
+      "delta": "Signed Lean certificate for six labels with exact support 4 or 6, useful modular step for Odd19; formal infrastructure only.",
+      "limitations": "No new mathematical bound or priority claim. Independent review remains necessary.",
+      "literature": [
+        {
+          "checked_scope": "Indexed statement explicitly invokes the identical parity and two-term exclusion principle in modular dissociation.",
+          "citation": "Erdős Problems wiki, Checked finite-group observations",
+          "reference_section": "Odd-support exclusion by parity and two-term exclusion by distinct signed classes",
+          "relation_to_problem": "Mathematical argument elementary and standard; six-label Lean formulation is reusable formal infrastructure, not a new result.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/finite_group_observations"
+        },
+        {
+          "checked_scope": "Indexed section explicitly reduces nonzero ternary support among odd labels to even size (2,4,6).",
+          "citation": "Erdős Problems wiki, Minimum-sum choice does not repair upper-endpoint matching",
+          "reference_section": "Dissociation certificate, odd labels",
+          "relation_to_problem": "Matches parity premise; distinct absolute magnitudes exclude support 2.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/minimum_sum_matching"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős (1965, p. 188; lit_1dbc4dcf8e) posed the general dissociated-subset conjecture f(n) >= floor(log_2 n), formalized as an open conjecture in Formal Conjectures (963.lean; lit_fc76bc0657). The fact that any nonempty zero ternary linear combination of six odd integers with pairwise distinct absolute magnitudes has support size 4 or 6 follows immediately from elementary parity (sum of odd integers is even iff the number of terms is even) and distinctness of magnitudes (excluding support 2).",
+      "classification": "KNOWN",
+      "delta": "Provides a self-contained Lean 4 formalization (OddSupport6.support_four_or_six) of this elementary parity and distinct-magnitude lemma as a reusable engineering bridge toward formalizing Odd19 / n = 64 reductions; the mathematical statement itself is elementary and known.",
+      "limitations": "Elementary helper lemma only; does not advance the mathematical frontier on n = 64 (k = 6) or general Erdős Problem #963, and is useful strictly as a formalized building block.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős (1965) p. 188 greedy construction of dissociated subsets for Erdős Problem #963.",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math., Vol. VIII (1965), 181-189 (p. 188)",
+          "reference_section": "p. 188 (greedy dissociated subset extraction)",
+          "relation_to_problem": "Original source for Erdős Problem #963 and the standard greedy extraction argument on finite sets of reals/integers.",
+          "url": "https://www.renyi.hu/~p_erdos/1965-02.pdf"
+        },
+        {
+          "checked_scope": "Checked FormalConjectures/ErdosProblems/963.lean (formal statement and greedy variant for Erdős #963).",
+          "citation": "Google DeepMind Formal Conjectures, FormalConjectures/ErdosProblems/963.lean (2026)",
+          "reference_section": "FormalConjectures/ErdosProblems/963.lean (erdos_963.variants.greedy)",
+          "relation_to_problem": "Formal reference for Erdős Problem #963 noting the classical greedy extraction baseline.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/963.lean"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

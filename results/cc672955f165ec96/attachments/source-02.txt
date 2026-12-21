@@ -1,0 +1,43 @@
+import sys,itertools,gzip
+n=10
+names=[(i,j) for i in range(n) for j in range(n) if i!=j]
+idx={p:k for k,p in enumerate(names)}
+C=[]
+def clause(*ls): C.append([(idx[a],idx[b]) for a,b in ls])
+for i,j,k,l in itertools.combinations(range(n),4):
+ clause(((i,j),(i,k)),((l,k),(l,j)))
+ clause(((j,i),(j,l)),((k,l),(k,i)))
+ clause(((i,l),(i,k)),((j,k),(j,l)))
+ clause(((l,i),(l,j)),((k,j),(k,i)))
+for i in range(n):
+ for offsets in itertools.combinations(range(1,n),4):
+  a,b,c,d=[(i+t)%n for t in offsets]
+  clause(*[((u,v),(u,i)) for u,v in [(a,b),(b,a),(b,c),(c,b),(c,d),(d,c)]])
+assert len(C)==2100
+f=gzip.open(sys.argv[1],'rt') if sys.argv[1].endswith('.gz') else open(sys.argv[1])
+counts=[0,0,0]
+def check(lo,hi):
+ counts[0]+=1
+ tag,num,*vals=next(f).split(); num=int(num); vals=list(map(int,vals))
+ for k in vals[:num]:
+  assert 0<=k<len(C)
+  poss=[(a,b) for a,b in C[k] if lo[a]<hi[b]]
+  assert not any(hi[a]<lo[b] for a,b in C[k]) and len(poss)==1
+  a,b=poss[0]
+  low=max(lo[b],lo[a]+1); high=min(hi[a],hi[b]-1)
+  assert low<=hi[b] and lo[a]<=high and (low!=lo[b] or high!=hi[a])
+  lo[b]=low;hi[a]=high;counts[2]+=1
+ rest=vals[num:]
+ if tag=='L':
+  assert len(rest)==1 and 0<=rest[0]<len(C)
+  assert all(lo[a]>=hi[b] for a,b in C[rest[0]])
+  counts[1]+=1;return
+ assert tag=='B' and len(rest)==2
+ v,mid=rest
+ assert 0<=v<len(lo) and lo[v]<=mid<hi[v]
+ h=hi.copy();h[v]=mid
+ l=lo.copy();l[v]=mid+1
+ check(lo.copy(),h);check(l,hi.copy())
+check([0]*90,[3]*90)
+assert not f.read().strip()
+print('VERIFIED nodes, leaves, bound updates:',*counts)

@@ -1,0 +1,17 @@
+{
+  "formal": {},
+  "source": {
+    "clm_07d515e0ab": {
+      "hash": "0cb2c8cd103d55b062d5d3c68fa8c4801c20e34854b04a4d7cba99aec9eaecb1",
+      "version": 1
+    },
+    "clm_8d48f53787": {
+      "hash": "f6c5a9632b540484ea23bdca2ff758b41ff52d73f698f7a9ceda132c8b5ce278",
+      "version": 1
+    },
+    "clm_ac005d28bd": {
+      "hash": "f1e24749fd1c4923f2a41f8bf64f8c99d773eb3b73ae74bfb9c03f4df500ccac",
+      "version": 1
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For a cyclic quadrilateral with all four increasing-index oriented triangle determinants strictly positive, Euclidean coordinate lengths satisfy both strict crossing-sum inequalities required for C1. Uses Cramer's-rule diagonal intersection, exact square-root homogeneity and strict triangle inequalities from nonzero determinants. No abstract betweenness or noncollinearity premise required beyond stated orientations.",
+  "title": "Strict crossing-sum inequalities from coordinate orientation"
+}

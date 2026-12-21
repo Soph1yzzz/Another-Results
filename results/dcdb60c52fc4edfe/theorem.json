@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For six integer labels and six ternary coefficients with support size four or six, first nonzero coefficient +1, a vanishing relation implies the exact 152-row balanced disjunction used by odd19 normalize0. Generic label variables allow the identical premise to instantiate all 21 raw normalizers. Generated lexicographic ordering matches normalize0 exactly.",
+  "title": "Exact six-label canonical 152-row disjunction"
+}

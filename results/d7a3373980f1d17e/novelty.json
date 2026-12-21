@@ -1,0 +1,130 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public baseline for Erdős Problem #963 (lit_3e658f522d) lists Erdős's greedy floor(log_3 n) bound, a comment-section asymptotic sketch f(n) ~ log_2 n, and a Formal Conjectures statement with no public Lean 4 solutions. Adjacent distinct-subset-sums literature such as Steinerberger (lit_5bc3159192) studies extremal max-element bounds rather than mixed mod-3 odd transfer bridges (AF7_avoid(-1, b) -> Unit(b) and Odd(max(a+u-1, b+m-1), k+1)) for Erdős #963.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "art_4fa3bd7aad provides a self-contained, pure-kernel Lean 4 formalization (Odd33Int120Bridge.main, standard axioms only) proving: (1) general Unit-b orientation bridge AF7_avoid(-1, b) -> Unit(b) on positive odd integers coprime to 3; (2) general mixed mod-3 odd transfer Odd(a,k) ∧ Unit(b,k+1) ∧ Mixed(m,u,k+1) -> Odd(max(a+u-1, b+m-1), k+1); (3) integer magnitude bridge Pos(m,k) -> Int(2m,k); and (4) the composed chain Odd15 ∧ AF7_avoid(-1,24) ∧ Mixed(10,18) ∧ Pos14 -> Odd33 ∧ Pos60 ∧ Int120 (an 8-point margin below n=128 bypassing the h_7(23)=0 obstruction). Conditional structural bridge; does not claim an unconditional resolution of Erdős #963.",
+      "limitations": "Targeted searches across erdosproblems.com/963, arXiv, and Crossref found no prior Lean 4 formalization of this mixed mod-3 odd transfer and Odd33 -> Pos60 -> Int120 conditional bridge, though this is not an exhaustive priority check of all unpublished work. The theorem is conditional on Odd15, AF7_avoid(-1,24), Mixed(10,18), and Pos14 and does not settle f(128) >= 7 or the general Erdős #963 conjecture.",
+      "literature": [
+        {
+          "checked_scope": "Read full problem page text, notes on Erdős greedy log_3 bound, KoishiChan asymptotic log_2 sketch, OEIS A401005 link, and formalised statement status (Formal Conjectures). No proof expositions or Lean 4 solution for the 5-form star bound are listed.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, comments summary, and formalisation status section.",
+          "relation_to_problem": "Authoritative statement of Erdős Problem #963 on dissociated subsets of reals; establishes that the general conjecture f(n) >= floor(log_2 n) remains open and no public Lean 4 solution or 5-form star lemma is listed.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read Abstract and Section 1 (Introduction, pp. 1-2) of arXiv:2208.12182v2. Covers the distinct subset sums problem (Erdős-Moser), random-walk bounds, and Bohman/Conway-Guy constructions; does not address finite sign-pattern 5-form star bounds for dissociated subset extraction in R_{>0}.",
+          "citation": "Stefan Steinerberger, Some Remarks on the Erdős Distinct Subset Sums Problem, arXiv:2208.12182v2 [math.NT], 2 Jan 2023.",
+          "reference_section": "Abstract and Section 1 (Introduction, pp. 1-2).",
+          "relation_to_problem": "Adjacent distinct-subset-sums literature surveying Erdős-Moser bounds; confirms that standard distinct-subset-sums references focus on extremal max-element bounds rather than the 5-form star cardinality bound (|P|<=4) over R_{>0} formalized in clm_ad0ae627fd.",
+          "url": "https://arxiv.org/abs/2208.12182v2"
+        }
+      ]
+    },
+    {
+      "baseline": "Public congruence-extension and grid notes combine residue fibers, affine extraction and positivity. Absolute-magnitude and integer-realization reductions, parity split to adjoin an odd point, are standard/prior. The internal mixed-case and Odd15 proof candidates are explicit hypotheses.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact closed Lean declaration composes AF7_avoid(-1,b) to Unit(b), generalized modular3 transfer, Pos(m,k)→Int(2m,k), then explicit Odd15 + AF7_avoid(-1,24) + Mixed(10,18) + Pos14→Odd33,Pos60,Int120. Distinct targeted formal combination not located in indexed literature. Exact target only signed integers, not a formal arbitrary-real theorem.",
+      "limitations": "Structural conditional theorem: the four named assumptions are not discharged by this signature. Source mentions Int118 and real obstruction but exact main theorem proves only Int120 chain. General congruence and absolute magnitude reductions not novel; no unconditional solution or priority claim.",
+      "literature": [
+        {
+          "checked_scope": "Explicit modulo4/modulo8 odd class dimension-six bound ≤31; affine transfer, ternary coefficient sum and positivity restrictions.",
+          "citation": "A polynomial grid bound for the dimension-six congruence endpoint",
+          "reference_section": "Theorem and reduction, lines 29–47",
+          "relation_to_problem": "Related congruence transfer and affine-dissociation baseline, not the exact mixed modulo3 AF7_avoid(-1,24)+Mixed(10,18) hypotheses or conditional Odd33 chain.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_grid"
+        },
+        {
+          "checked_scope": "Explicit current bounds U_5=42, U_6=104, f(86)≥6 and f(210)≥7; earlier f(96)≥6 only. Two odd congruence classes give odd d≤6 bound 62.",
+          "citation": "One more dimension in the unit-congruence bound, erdosproblems.ai research note, accessed 2026-12-14",
+          "reference_section": "Sharpening by the new affine theorem and current recursion, table U_d; lines 125–145",
+          "relation_to_problem": "Direct explicit numerical baseline; Odd28/Positive48/Real96 candidate materially improves these bounds if correct. Does not establish f(96)≥7.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        },
+        {
+          "checked_scope": "Absolute-value reduction, integer realization, near-log lower bounds and bounded-ratio conditions; no unconditional 96→7 threshold located.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound, updated Oct 15",
+          "reference_section": "Target and established results; lines 29–46, 66–80",
+          "relation_to_problem": "Reduction known; explicit finite threshold not implied by near-log or ratio-restricted results.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Open floor log2 target and greedy floor log3; public indexed page; full comment thread not retrievable.",
+          "citation": "T. F. Bloom, Erdős Problem #963",
+          "reference_section": "Statement, status, remarks",
+          "relation_to_problem": "General question and elementary baseline; 96→7 exceeds its proposed floor bound at 96 and implies 128→7 by monotonicity.",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    },
+    {
+      "baseline": "Public baseline on Erdős Problem #963 (lit_eee2e6aa19) states the open conjecture f(n) >= floor(log_2 n), Erdős's greedy floor(log_3 n) bound, and a comment-section asymptotic sketch f(n) ~ log_2 n, with no listed Lean 4 proof expositions. Related dissociated-set literature (Lev–Yuster arXiv:1005.0155v1, lit_806fbab96b; Dutta arXiv:2601.07068v4, lit_4f7cdbb714) studies dissociated bases and greedy extraction rather than mod-3 odd transfer bridges. Basic sign-flip/absolute-magnitude reduction (Pos(m,k) -> Int(2m,k)) and parity splitting are standard baseline reductions for Erdős #963 (appearing in public problem notes and small-case papers).",
+      "classification": "UNCERTAIN",
+      "delta": "The exact target (clm_35396e7fc2@1 / art_4fa3bd7aad, Odd33Int120Bridge.main) provides a pure-kernel Lean 4 formalization of: (1) AF7_avoid(-1, b) -> Unit(b) on positive odd integers coprime to 3; (2) the mixed mod-3 odd transfer Odd(a,k) & Unit(b,k+1) & Mixed(m,u,k+1) -> Odd(max(a+u-1, b+m-1), k+1); (3) the standard magnitude bridge Pos(m,k) -> Int(2m,k); and (4) the composed conditional implication Odd15 & AF7_avoid(-1,24) & Mixed(10,18) & Pos14 -> Odd33 & Pos60 & Int120. No exact public match for this specific Lean 4 mod-3 transfer and Odd33->Pos60->Int120 conditional bridge was located in targeted searches, though component (3) and parity splitting are standard and the overall theorem is a conditional structural bridge over Z rather than an unconditional proof of Odd33, Int120, or f(128) >= 7 over R.",
+      "limitations": "Targeted searches across erdosproblems.com/963, arXiv, and web indices are not exhaustive over unpublished notes or forum comments. The theorem is stated over Finset Z (not arbitrary real numbers R), is conditional on four unproved hypotheses (Odd15, AF7_avoid(-1,24), Mixed(10,18), Pos14), and does not settle f(128) >= 7 or the general Erdős #963 conjecture.",
+      "literature": [
+        {
+          "checked_scope": "Read full text of erdosproblems.com/963 (4,644 chars, last edited 27 Nov 2026): problem statement, Erdős greedy floor(log_3 n) bound, KoishiChan asymptotic f(n) ~ log_2 n sketch note, OEIS A401005 link, and formalised statement status (0 proof expositions, 0 proof claims).",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, remarks, and proof/formalisation status section.",
+          "relation_to_problem": "Establishes the open baseline for Erdős Problem #963 (f(n) >= floor(log_2 n)) and confirms no public proof exposition or finite witness-norm / conditional height cutoff (norm²<=134, height<=59,416) is listed on the problem page.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read pages 1-3 (Abstract, Theorems 1-3, and start of Proof of Theorem 1) of arXiv:1005.0155v1. Compares maximal dissociated subset sizes in abelian groups and proves a maximal dissociated subset of {0,1}^n of size (1+o(1)) n log_2 n / log_2 9; does not treat finite-k even-free-7 five-form bounds |F(P,B)| over R_{>0}.",
+          "citation": "Vsevolod F. Lev and Raphael Yuster, On the size of dissociated bases, arXiv:1005.0155v1 [math.CO], 2 May 2010.",
+          "reference_section": "Abstract and Theorems 1-3 (pp. 1-2).",
+          "relation_to_problem": "Foundational work on maximal dissociated subsets as {-1,0,1}-linear bases in abelian groups; does not contain finite five-form cardinality bounds |F(P,B)| <= 20 for even-free-7 sets over R_{>0}.",
+          "url": "https://arxiv.org/abs/1005.0155v1"
+        },
+        {
+          "checked_scope": "Read pages 1-5 (Abstract, Section 1 Introduction, Theorem 1.4, Section 2 Greedy Algorithm, Theorem 2.1, Lemmas 2.2-2.4) of arXiv:2601.07068v4. Treats Erdős Problem #1 distinct-subset-sum bounds and greedy dissociated sequences in N (proving eventual doubling); does not address Erdős #963 or finite even-free-7 five-form bounds over R_{>0}.",
+          "citation": "Sayan Dutta, The Greedy Algorithm for Dissociated Sets, arXiv:2601.07068v4 [math.CO], 5 Feb 2026.",
+          "reference_section": "Abstract, Section 1 (Theorems 1.2, 1.4), and Section 2 (Theorem 2.1, pp. 1-5).",
+          "relation_to_problem": "Recent 2026 literature on dissociated sets and greedy algorithms in N; confirms no five-form envelope bound |F(P,B)| <= 20 for even-free-7 positive real sets appears in this line of work.",
+          "url": "https://arxiv.org/abs/2601.07068v4"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdos #963 concerns distinct real sets and dissociated subsets; affine dissociation and binary splitting and modular sign orientation are established reductions. The published fourteen-point affine theorem and congruence-grid endpoint are relevant comparisons, not proofs of AF7_avoid(-1,24).",
+      "classification": "UNCERTAIN",
+      "delta": "Exact target Odd33Int120Bridge.main combines a forbidden six-subsum affine hypothesis, unit mod 3 extraction, mixed multiple/unit transfer and integer magnitude lift. The specific conditional thresholds Odd33, Pos60, Int120 and their conjunction are the scope; no independent exact prior occurrence found in the searches.",
+      "limitations": "Conditional bridge only: neither AF7_avoid(-1,24) nor all mixed hypotheses are discharged by this theorem. Do not count Int118 prose as the exact target, or infer unconditional Int120, real120, n128 or general solution. Search coverage incomplete.",
+      "literature": [
+        {
+          "checked_scope": "Explicit rational-linear image, clear denominators, absolute values and sign lift of dissociated subset; only at least floor(n/2) distinct nonzero magnitudes required. This establishes publicly known magnitude reduction; no inference of general problem solution from the site's title.",
+          "citation": "Erdős’s dissociated-subset problem, proof writeup at itsdavis.com (positive integer reduction)",
+          "reference_section": "Reduction to positive integers",
+          "relation_to_problem": "Direct prior baseline for first bridge. Integer parity-split induction is likewise elementary.",
+          "url": "https://itsdavis.com/solved-conjectures/results/erdos-963-dissociated-subsets/proof/"
+        },
+        {
+          "checked_scope": "Public indexed proof sketch: integer model preserving ternary relations, positivity and rational relations; no exact norm-140 primitive six-coordinate witness certificate located in retrieved material.",
+          "citation": "Erdős Problems collaborative wiki, Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "Proved reductions and proof sketch",
+          "relation_to_problem": "Related reductions, not proof of the specific conditional cutoff.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Public structural proof of AF6 among 14 reals and AF5-free seven-point additive hexagon; expressly not ordinary dissociation. Related public proof_sketch also describes AF5 on eight and parity splitting.",
+          "citation": "Erdős Problems research notes, Fourteen real points contain an affinely dissociated six-set (updated Sep 19)",
+          "reference_section": "Theorem; Seven-point extremizers; compatible triples",
+          "relation_to_problem": "Direct overlap with AF6/AF5 prerequisites in U, not the 21-unit mixed/homogeneous obstruction intersection or 28 odd claim; novelty of these prerequisites must not be claimed.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_fourteen"
+        },
+        {
+          "checked_scope": "Integer reduction and bounded-ratio/odd bounds; binary residue trees and notes on tiers.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound, Erdős Problems research index",
+          "reference_section": "Target; What is established; The route",
+          "relation_to_problem": "No exact bounded normalized-height61 Mixed8+22 theorem or residue-3 affine repair enumeration in this page; bounded ratio hypothesis differs from max primitive height.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

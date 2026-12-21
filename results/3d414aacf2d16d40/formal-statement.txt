@@ -1,0 +1,6 @@
+theorem five_support_canonical_magnitude (a b c d e x : ℤ) (f : ℤ → ℤ)
+    (hx : 0<x) (hab : a<b) (hbc : b<c) (hcd : c<d) (hde : d<e)
+    (hf : ∀ z ∈ ({a,b,c,d,e} : Finset ℤ), f z = -1 ∨ f z = 1)
+    (hl : x<a)
+    (heq : x = ∑ z ∈ ({a,b,c,d,e} : Finset ℤ), f z*z) :
+    ∃ z ∈ ([(-a) + (-b) + (-c) + (-d) + (-e), a + (-b) + (-c) + (-d) + (-e), (-a) + b + (-c) + (-d) + (-e), (-a) + (-b) + c + (-d) + (-e), (-a) + (-b) + (-c) + d + (-e), (-a) + (-b) + (-c) + (-d) + e, a + b + (-c) + (-d) + (-e), a + (-b) + c + (-d) + (-e), a + (-b) + (-c) + d + (-e), a + (-b) + (-c) + (-d) + e, (-a) + b + c + (-d) + (-e), (-a) + b + (-c) + d + (-e), (-a) + b + (-c) + (-d) + e, (-a) + (-b) + c + d + (-e), (-a) + (-b) + c + (-d) + e, (-a) + (-b) + (-c) + d + e] : List ℤ), -a < z ∧ z < a ∧ x = |z|

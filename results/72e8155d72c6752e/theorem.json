@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For ternary columns f,g with both an equal nonzero coordinate and an opposite nonzero coordinate, any nontrivial signed pair-omission expansion a f + b g + v where the residual is ternary and vanishes at a common supported coordinate is nonzero. This is the semantic row-generation lemma needed by the stronger two-pivot rank-two/rank-three routes; it is not a finite clique bound.",
+  "title": "Mixed pair common-omission expansions cannot be automatic"
+}

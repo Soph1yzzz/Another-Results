@@ -1,0 +1,1 @@
+theorem SaturatedOdd.saturated_even_iff_odd_kernel {ι : Type} [Fintype ι] [DecidableEq ι] (W : Set (ι → ℤ)) (hc : ∀ (u v : ι → ℤ), u ∈ W → v ∈ W → ∀ a b : ℤ, (fun i => a * u i + b * v i) ∈ W) (hh : ∀ u : ι → ℤ, (fun i => 2 * u i) ∈ W → u ∈ W) : (∀ w ∈ W, (∑ i, w i) % 2 = 0) ↔ ∃ x : ι → ℤ, (∀ i, x i % 2 = 1) ∧ ∀ w ∈ W, (∑ i, w i * x i) = 0

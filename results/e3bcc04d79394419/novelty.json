@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public affine-eight result proves one of all 56 five-sets is affine-independent via value-dependent parity and parallelogram cases. Candela-Helfgott standard dissociation definition differs from affine balanced case; standard Sidon distinct-pair sum theory often permits repeated indices.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Fixed nonadaptive family of four predetermined index patterns covers every ordered eight-real input. Signed Lean proof plus independent 625/625 Fourier-Motzkin replay art_6d14e44edc. Separate computational lower shows no three fixed patterns suffice (art_877d54aa36); hitting-list proof signed ev_c7902623d807, numerical mapping in verification queue.",
+      "limitations": "No exact fixed-family refinement found in two targeted searches; literature search not exhaustive. Mathematical conclusion eight→five is known; novelty is only fixed rank testing property. No claim about adaptive test count, total arithmetic cost, or general #963.",
+      "literature": [
+        {
+          "checked_scope": "Read complete proof and independently audited it (art_f3c9d82645). Establishes existence of an affine-five among arbitrary eight points, but its selections depend on coloring and cases of observed values; no fixed four-pattern family or nonadaptive minimum in inspected text.",
+          "citation": "Plasma AI, Eight real points contain an affinely dissociated five-set",
+          "reference_section": "Eight-point theorem, proof by binary-coloring and parallelograms",
+          "relation_to_problem": "Exact known parent theorem, so existence itself is not novel. Fixed rank test count is separate algorithmic/combinatorial refinement.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        },
+        {
+          "checked_scope": "Definition of ordinary dissociation and equivalent ternary relation criterion; not fixed-rank extraction or affine dissociation. Used to distinguish the parent additive notion.",
+          "citation": "P. Candela and H. A. Helfgott, On the dimension of additive sets, Acta Arithmetica 167.1 (2015)",
+          "reference_section": "Introduction, Definition 1.1",
+          "relation_to_problem": "Standard dissociation baseline. Exact claim concerns balanced coefficients, weaker than ordinary dissociation; no fixed-rank result identified in examined introductory definition.",
+          "url": "https://www.impan.pl/shop/publication/transaction/download/product/83659#page=1"
+        }
+      ]
+    },
+    {
+      "baseline": "Public Plasma AI affine-eight theorem proves any eight real points contain five with distinct restricted pair sums; uses mod-2 coloring and structural argument, not four fixed rank tests.",
+      "classification": "UNCERTAIN",
+      "delta": "Exactly four explicitly named fixed sorted-rank masks suffice universally, a stronger nonadaptive search statement than existential extraction. Existing theorem is known; specific masks and fixed-family upper bound not found in searched literature. Lower bound of four is separate and not asserted here.",
+      "limitations": "Finite structural refinement; limited prior art search and no certified novelty. No general dissociation result. Public known theorem is author-recorded online.",
+      "literature": [
+        {
+          "checked_scope": "Direct theorem section: eight distinct reals contain five with distinct restricted pair sums; proof by mod-2 coloring of equalities, two four-point parallelograms, cross-color differences.",
+          "citation": "Plasma AI, Eight real points contain an affinely dissociated five-set (eight-point theorem)",
+          "reference_section": "The eight-point theorem, lines 29–60",
+          "relation_to_problem": "Exact same existence conclusion already known; does not specify four predetermined sorted-rank masks, nor minimal mask family.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        },
+        {
+          "checked_scope": "Affine extraction and congruence endpoints; stronger unconditional bounds for selected even q and d, including q>=6,d=q+2, q>=10,d=q+3.",
+          "citation": "Plasma AI, Eight real points contain an affinely dissociated five-set",
+          "reference_section": "Congruence endpoints and proportional range",
+          "relation_to_problem": "Prior affine and modular transfer methods; exact extreme-gap criterion for arbitrary q,L,t not identified.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

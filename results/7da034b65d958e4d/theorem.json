@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "If finite integer P has an odd member and |P|+1 >= a+b, if every odd subset of size >=a contains a ternary-free k-subset and every even subset of size >=b contains a ternary-free (k-1)-subset, then P contains a ternary-free k-subset.",
+  "title": "General parity cardinality transfer with one odd label"
+}

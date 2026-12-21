@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For any finite integer tuple, every nonzero ternary zero relation can be globally sign-flipped so that its first participating coefficient is +1, with identical support. This permits enumeration up to global negation in exact odd19 clauses.",
+  "title": "Canonical first-positive global sign normalization of ternary relations"
+}

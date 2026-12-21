@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Positive odd integer points, descending greedy basis. Mathematical envelope equality argument from archived n64 proof, independently audited. Exact primitive row parity filter only for odd integers.\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "No 19 distinct positive odd integers can have dissociation dimension≤5. In the descending greedy extremal envelope with five basis elements, all ten triple forms and four full-five star forms centered at the largest basis element must occur. The 122 nonautomatic pair-omission constraints for that 19-label family have an exact rational rowspace exclusion certificate with 2127 distinct nodes, independently checked by Fraction RREF. Thus every 19 distinct positive odd integers admit a dissociated six-subset. This is a computer-assisted proof candidate for the missing odd19 antecedent of verified conditional real64 transfer, not yet Lean-certified.",
+  "title": "Odd19 extremal envelope: exact rational rowspace certificate replacing SMT"
+}

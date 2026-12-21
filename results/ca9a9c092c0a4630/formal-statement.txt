@@ -1,0 +1,12 @@
+theorem residue_interval_small_set_dissociated
+    (P Q : Finset ℤ) (a q m M L : ℤ) (n : ℕ)
+    (hn : 2 ≤ n)
+    (hL0 : 0 ≤ L) (hL : (n:ℤ) ≤ 2*L+2)
+    (hm : 0 < m) (hQ : ∀ y ∈ Q, 0 ≤ y)
+    (hmod : ∀ w : ℤ → ℤ, (∀ y ∈ Q, w y = -1 ∨ w y = 0 ∨ w y = 1) →
+      (q ∣ ∑ y ∈ Q,w y*y) → ∀ y ∈ Q, w y = 0)
+    (hM : m ≤ M) (hg : Q.sum id + L*(M-m) < m)
+    (hp : ∀ y ∈ P, m ≤ y ∧ y ≤ M ∧ q ∣ y-a)
+    (hc : 2^(n-2) < P.card) :
+    ∃ T : Finset ℤ, T ⊆ P ∪ Q ∧ T.card = n+Q.card ∧
+      ∀ A B : Finset ℤ, A ⊆ T → B ⊆ T → A.sum id = B.sum id → A = B

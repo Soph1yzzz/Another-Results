@@ -1,0 +1,244 @@
+// node rebuild.cjs original.lean > Certified.lean
+// original.lean is the exact content of art_e3f4b3da65 by the prior authors.
+const fs = require("node:fs"), crypto = require("node:crypto");
+const src=fs.readFileSync(process.argv[2],"utf8");
+const sha=s=>crypto.createHash("sha256").update(s).digest("hex");
+if (sha(src)!=="e2b44b98af9f26f9dce809ffd67b7aecd599c21c0a0e2811ba4a9a7da8fa26a5")throw Error("old input differs");
+const parse=(src)=>{
+const S=[],lits={},srcByClause=[],check=(b,err)=>{if(!b)throw Error(err)};
+const B=(i,j,k)=>2*(30*i+3*j+k-1),G=(i,j,k)=>2*(300+100*i+10*j+k);
+for(let m of src.matchAll(/^private def q(\d+) \(s : Local\) : Good \(V s\) := (.*)$/gm)){
+ const n=+m[1], b=m[2];check(n===S.length,"index"+n);
+ if(b.startsWith('mk')){
+ const r=b.match(/^mk(\d) _ ([\d ]+) \((.*)\)$/);check(r,b);
+ const clause=r[2].split(' ').map(Number), call=r[3], [kind,...nums]=call.replaceAll(" (by decide)","").replace(/^(m|g0|gm|g3) s /,"$1 ").split(" "), [i,j,k,l,t]=nums.map(Number);
+ check(new Set(clause).size===+r[1],"dups "+b)
+ let tag=null;
+ if(kind.startsWith('s.')&&kind!=='s.e'){check(0<=i&&i<j&&j<k&&k<l&&l<10,b);tag=[i,j,k,l]}
+ if(kind==='s.e'){let p=[j,k,l,t].map(a=>(a+10-i)%10);check(p[0]>0&&p[0]<p[1]&&p[1]<p[2]&&p[2]<p[3]&&p[3]<10,b)}
+ let expected={
+   'm':[B(i,j,k+1)+1,B(i,j,k)],
+   'g0':[G(i,j,k),B(i,j,1)],
+   'g3':[G(i,j,k),B(i,k,3)+1],
+   'gm':[G(i,j,k),B(i,j,l+1),B(i,k,l)+1],
+   's.a':[G(i,k,j)+1,G(l,j,k)+1],
+   's.b':[G(j,l,i)+1,G(k,i,l)+1],
+   's.c':[G(i,k,l)+1,G(j,l,k)+1],
+   's.d':[G(l,j,i)+1,G(k,i,j)+1],
+   's.e':[G(j,i,k)+1,G(k,i,j)+1,G(k,i,l)+1,G(l,i,k)+1,G(l,i,t)+1,G(t,i,l)+1]
+ }[kind];
+ check(expected.join(',')===clause.join(','),b);S.push({clause,call,kind});lits[kind]=(lits[kind]||0)+1
+ }else{
+ let r=b.match(/^learn _ \[([\d,]*)\] \[(.*)\] \(by rfl\)$/);check(r,b);
+ const clause=r[1].length?r[1].split(',').map(Number):[], hint=r[2].split(',').map(x=>+x.match(/^q(\d+) s$/)[1]);
+ check(new Set(clause).size===clause.length,b);let set=new Set(clause.map(a=>a^1)),steps=[];
+ for(let [i,q] of hint.entries()){
+ check(q<n,'topology');let miss=S[q].clause.filter(x=>!set.has(x^1));
+ check(miss.length===(i===hint.length-1?0:1),'missing '+[i,q,n,miss.length]); if(miss.length){check(!set.has(miss[0]),'duplicate unit');set.add(miss[0])}
+ steps.push({q,unit:miss[0]??null})
+ }
+ S.push({clause,steps});
+ }
+}
+check(S.length===3133&&S.at(-1).clause.length===0,"length");
+return {S,lits}}, augment=(S,{level=1}={})=>{
+ const B=(i,j,k)=>2*(30*i+3*j+k-1),G=(i,j,k)=>2*(300+100*i+10*j+k),T=S.filter(c=>c.call),M=new Set(T.map(c=>c.clause.slice().sort((a,b)=>a-b).join(",")));
+ const add=(clause,kind,nums,dec=0)=>{let key=clause.slice().sort((a,b)=>a-b).join(",");if(M.has(key))return;M.add(key);T.push({clause,kind,call:kind+(kind.startsWith("s.")?" ":" s ")+nums.join(" ")+" (by decide)".repeat(dec)})};
+ for(let i=0;i<10;i++)for(let j=0;j<10;j++)if(j!==i){
+  for(let k=1;k<3;k++)add([B(i,j,k+1)+1,B(i,j,k)],'m',[i,j,k]);
+  for(let k=0;k<10;k++)if(k!==i&&k!==j){
+   let g=G(i,j,k);add([g,B(i,j,1)],'g0',[i,j,k]);add([g,B(i,k,3)+1],'g3',[i,j,k]);
+   for(let t=1;t<3;t++)add([g,B(i,j,t+1),B(i,k,t)+1],'gm',[i,j,k,t]);
+   if(level>=2){
+    add([g,G(i,k,j)],'gtot',[i,j,k]);
+    for(let t=1;t<=3;t++)add([g+1,B(i,j,t)+1,B(i,k,t)],'gle',[i,j,k,t]);
+   }
+   if(level>=3)for(let l=0;l<10;l++)if(![i,j,k].includes(l)){
+    add([g+1,G(i,k,l)+1,G(i,j,l)],'gtrans',[i,j,k,l]);
+    add([g,G(i,k,l),G(i,j,l)+1],'gstr',[i,j,k,l])
+   }
+  }
+ }
+ for(let i=0;i<10;i++)for(let j=i+1;j<10;j++)for(let k=j+1;k<10;k++)for(let l=k+1;l<10;l++){
+  add([G(i,k,j)+1,G(l,j,k)+1],'s.a',[i,j,k,l],3);
+  add([G(j,l,i)+1,G(k,i,l)+1],'s.b',[i,j,k,l],3);
+  add([G(i,k,l)+1,G(j,l,k)+1],'s.c',[i,j,k,l],3);
+  add([G(l,j,i)+1,G(k,i,j)+1],'s.d',[i,j,k,l],3)
+ }
+ for(let i=0;i<10;i++)for(let u=1;u<10;u++)for(let v=u+1;v<10;v++)for(let w=v+1;w<10;w++)for(let z=w+1;z<10;z++){
+  let [a,b,c,d]=[u,v,w,z].map(x=>(x+i)%10);
+  add([G(a,i,b)+1,G(b,i,a)+1,G(b,i,c)+1,G(c,i,b)+1,G(c,i,d)+1,G(d,i,c)+1],'s.e',[i,a,b,c,d],4)
+ }
+ let n=S.findIndex(x=>x.steps),delta=T.length-n;
+ return T.concat(S.slice(n).map(t=>({...t,steps:t.steps.map(x=>({...x,q:x.q<n?x.q:x.q+delta}))})))
+}, opt=(S,{mode=10,preferShort=0}={})=>{
+ const rot=(l,k)=>{let n=l>>1,t=n-300;let g=i=>k<10?(i+k)%10:(k+10-i)%10;
+ return l%2+2*(n<300?30*g(Math.floor(n/30))+3*g(Math.floor(n/3)%10)+n%3:300+100*g(Math.floor(t/100))+10*g(Math.floor(t/10)%10)+g(t%10))};let origIds=[];let T=[],adj=Array.from({length:2600},()=>[]),stats={originalHints:0,weak:0,dead:0,alt:0,mono:0,cheap:0,unavailable:0},last=0;
+ function add(e){let i=T.push(e)-1;for(let l of e.clause)adj[l^1].push(i)}
+ function slice(clause,replayed){
+   let req=new Set(),keep=[];
+   for(let i=replayed.length-1;i>=0;i--){
+      let step=replayed[i];if(step.unit!==null&&!req.has(step.unit))continue;
+      if(step.unit!==null)req.delete(step.unit);
+      for(let l of T[step.q].clause)if(l!==step.unit)req.add(l^1);
+      keep.push(step)
+   }
+   const final=clause.filter(l=>req.has(l^1));
+   if(final.length!==req.size)throw Error("bad slice");
+   return {clause:final,steps:keep.reverse()}
+ }
+ function replay({clause,steps}){
+   let a=new Set(clause.map(l=>l^1)),r=[];
+   for(let {q} of steps){
+     let miss=T[q].clause.filter(l=>!a.has(l^1));
+     if(miss.length>1)throw Error("replay");
+     if(!miss.length){r.push({q,unit:null});return slice(clause,r)}
+     if(!a.has(miss[0])){a.add(miss[0]);r.push({q,unit:miss[0]})}
+   }
+   throw Error("no replay conflict")
+ }
+ function derive(clause,component){
+   let dist=new Float64Array(2600);dist.fill(1e15);
+   let done=new Uint8Array(2600),heap=[],hist=[],best=1e15,conflict=null;
+   let un=new Int16Array(T.length),sum=new Float64Array(T.length);
+   function push(x,d,q){if(d>=dist[x])return;dist[x]=d;let i=heap.length;heap.push(null);while(i>0){let par=(i-1)>>1;if(heap[par][1]<=d)break;heap[i]=heap[par];i=par}heap[i]=[x,d,q]}
+   function pop(){let v=heap[0],z=heap.pop();if(heap.length){let i=0;while(true){let c=2*i+1;if(c>=heap.length)break;if(c+1<heap.length&&heap[c+1][1]<heap[c][1])c++;if(heap[c][1]>=z[1])break;heap[i]=heap[c];i=c}heap[i]=z}return v}
+   for(let l of clause)push(l^1,0,-1);
+   for(let i=last;i<T.length;i++)if(T[i].clause.length===1)push(T[i].clause[0],1,i);
+   while(heap.length){
+      let [x,d,q]=pop();if(d>=best)break;if(done[x])continue;done[x]=1;
+      if(q>=0)hist.push({q,unit:x});
+      for(let ix of adj[x]){
+        let c=T[ix].clause;
+        let cnt=++un[ix],want=c.length-cnt;sum[ix]=component==='max'?Math.max(sum[ix],d):sum[ix]+d;
+        if(want>1)continue;
+        let cost=sum[ix]+1+(component==='depth'?0.25*c.length:0);
+        if(!want){if(cost<best){conflict=ix;best=cost;}}
+        else{
+          let l=c.find(y=>!done[y^1]);if(l===undefined)throw Error("bad literal");
+          if(!done[l])push(l,cost,ix);
+        }
+      }
+   }
+   if(conflict==null)throw Error("no conflict");
+   hist.push({q:conflict,unit:null});return slice(clause,hist)
+ }
+ const rank=o=>o.steps.length+preferShort*o.clause.length+o.steps.reduce((s,{q})=>s+T[q].clause.length,0)*0.08;
+ for(let [n,e] of S.entries()){
+   if(e.call){origIds.push(T.length);add(e);last++;continue}
+   stats.originalHints+=e.steps.length;
+   let best=replay({clause:e.clause,steps:e.steps.map(({q,unit})=>({q:origIds[q],unit}))});
+   for(let m of ['sum','max']){
+    let z=derive(e.clause,m);
+    if(rank(z)<rank(best)){best=z;stats.alt++}
+   }
+   stats.weak+=e.clause.length-best.clause.length;
+   let origin=T.length;origIds.push(origin);add(best);if(!best.clause.length)break;
+   for(let k=1;k<mode;k++)add({clause:best.clause.map(l=>rot(l,k)),origin,k});
+ }
+ let need=new Set([T.length-1]);for(let i=T.length-1;i>=0;i--)if(need.has(i)){if(T[i].origin)need.add(T[i].origin);for(let {q} of T[i].steps||[])need.add(q)}
+ let live=[...need].sort((a,b)=>a-b),ord=new Map(live.map((x,i)=>[x,i]));
+ stats.dropped=S.length-live.length;stats.dead=T.filter((t,i)=>t.call&&!need.has(i)).length;
+ let F=live.map(i=>T[i].call?T[i]:T[i].origin?{...T[i],origin:ord.get(T[i].origin)}:({...T[i],steps:T[i].steps.map(({q,unit})=>({q:ord.get(q),unit}))}));
+ stats.reuse=F.filter(x=>x.origin).length;stats.last=origIds.length;stats.hints=F.reduce((n,x)=>n+(x.steps?.length??0),0);stats.derived=F.filter(x=>x.steps).length;
+ return {T:F,stats,live}
+}, validate=T=>{
+ const must=b=>{if(!b)throw Error('validation failed')},encode=(i,j,k)=>601+200*i+20*j+2*k, canon=arr=>arr.slice().sort((a,b)=>a-b).join(','),base=new Set(),bases={},dihed={},sig=l=>{
+    let n=l>>1,t=n<300?n:n-300,d=n<300?3:10,w=d*10;
+    return {i:Math.floor(t/w),j:Math.floor(t/d)%10,k:t%d,b:n<300,neg:l%2}
+ }, relabel=(l,k)=>{
+   let {i,j,k:r,b,neg}=sig(l);
+   let perm=Array.from({length:10},(_,idx)=>(idx+(k+1)%10)%10);
+   if(k>=10)perm.reverse();else perm=Array.from({length:10},(_,idx)=>(idx+k)%10);
+   return (b?2*(3*(10*perm[i]+perm[j])+r):encode(perm[i],perm[j],perm[r])-1)+neg
+ };
+ let facts=0,reused=0,derived=0,prop=0;
+ for(let i=0;i<10;i++)for(let a=1;a<=6;a++)for(let b=a+1;b<=7;b++)for(let c=b+1;c<=8;c++)for(let d=c+1;d<=9;d++){
+    let p=[a,b,c,d].map(u=>(u+i)%10);
+    base.add(canon(p.slice(1).flatMap((u,j)=>[encode(u,i,p[j]),encode(p[j],i,u)])))
+ }
+ for(let i=0;i<10;i++)for(let j=i+1;j<10;j++)for(let k=j+1;k<10;k++)for(let l=k+1;l<10;l++){
+   let p=[i,j,k,l];for(let t=0;t<4;t++){let [a,b,c,d]=p;base.add(canon([encode(a,c,b),encode(d,b,c)]));p=[...p.slice(1),a]}
+ }
+ must(base.size===2100);
+ for(let k=0;k<20;k++)for(let key of base)must(base.has(canon(key.split(',').map(Number).map(l=>relabel(l,k)))));
+ let used=new Set;
+ for(let [n,t] of T.entries()){
+    let {clause:c,kind,steps,origin,k}=t;
+    for(let l of c){let z=sig(l);must(z.j!==z.i&&(z.b||z.k!==z.i))}
+    must(new Set(c).size===c.length);
+    if(kind){
+      bases[kind]=(bases[kind]||0)+1;
+      if(kind.startsWith('s.'))must(base.has(canon(c)));else{
+        let r=c.map(sig),vars=[...new Set(r.flatMap(t=>t.b?[t.j]:[t.j,t.k]))];
+        must(r.every(t=>t.i===r[0].i));let val={};
+        for(let j=0;j<4**vars.length;j++){vars.forEach((v,i)=>val[v]=(j>>(2*i))&3);must(r.some(({j,k,b,neg})=>!!(neg^(b?k+1<=val[j]:val[j]<=val[k]))));facts++}
+      }
+    }else if(origin!=null){
+      must(origin<n&&k>0&&k<20&&T[origin].clause.map(l=>relabel(l,k)).join(',')===c.join(','));
+      used.add(origin);dihed[k]=(dihed[k]||0)+1;reused++
+    }else{
+      let a=new Set(c.map(l=>l^1));
+      for(let [z,{q,unit}] of steps.entries()){
+        must(q<n);used.add(q);let missing=T[q].clause.filter(l=>!a.has(l^1));
+        if(z+1===steps.length)must(!missing.length&&unit==null);else{must(missing.length===1&&missing[0]===unit);a.add(unit)}
+        prop++
+      }
+      derived++
+    }
+ }
+ must(!T.at(-1).clause.length&&used.size===T.length-1);
+ return {bases,dihed,facts,reused,derived,prop,used:used.size,dihedralImages:base.size*20}
+}, gen=(S,src,{sym="",style="aliases",explicit=false,inlines=0}={})=>{
+const val=(l,how=style)=>{
+ let n=l>>1,t=n-300, raw=n<300?'B s.r '+Math.floor(n/30)+' '+Math.floor(n/3)%10+' '+(n%3+1):'G s.r '+Math.floor(t/100)+' '+Math.floor(t/10)%10+' '+(t%10);
+ return (l%2?'':'¬')+(how==='aliases'?'p'+n+' s':how==='def'?'V s '+n:raw)
+};
+let header=src.slice(0,src.indexOf("-- The certificate")).trimEnd().replace("import Mathlib","import Std").replace("namespace DecagonLocalProof","namespace D10NaturalDeduction");
+header+='\n\nprivate theorem C {p : Prop} (h : ¬ p → False) : p := Classical.byContradiction h\n\n';
+if(style==="aliases")header += [...new Set(S.flatMap(c=>c.clause.map(l=>l>>1)))].sort((a,b)=>a-b).map(n=>'private abbrev p'+n+' (s : Local) := '+val(n*2+1,'direct')).join('\n')+'\n\n';
+if(style==='def')header += (src.slice(src.indexOf('def V ('),src.indexOf('def unresolved'))).replace('def V','private def V');
+let stats={inlined:0,binders:0,max:0,maxInline:0,part:0,dead:0,uses:0};
+header+=sym+"\n"; let proof=S.map(({clause,steps,call,origin,k:turn},n)=>{
+ const st='private theorem q'+n+' (s : Local) : '+[...clause.map(l=>val(l)),'False'].join(' → ')+' :=';
+ if(call)return st+' '+call;
+ if(origin!=null)return st+' q'+origin+' '+(turn<10?'(rotate s '+turn+')':'(mirror (rotate s '+((turn+1)%10)+'))');
+ const decl=clause.map((l,i)=>'a'+i);
+ const a=new Map(clause.map((l,i)=>[l^1,{name:decl[i],depth:0}]));
+ const counts=new Map;
+ for (let {q,unit} of steps)for (let l of S[q].clause)if (l!==unit)counts.set(l^1,(counts.get(l^1)||0)+1)
+ const rows=[st+(clause.length?' fun '+decl.join(" ")+' =>':'')];let k=0;
+ for (let [idx,{q,unit}] of steps.entries()){
+ const c=S[q].clause;let depth=0;
+ const args=c.map(l=>{
+   if(l===unit)return 'x';
+   let v=a.get(l^1);if(!v)throw Error('invalid '+n);depth=Math.max(depth,v.depth);return v.name
+ });
+ const last=args.at(-1)==='x',abs=!last&&unit!=null?('fun '+(explicit?'(x : '+val(unit)+')':'x')+' => '):'';
+ if(last)args.pop();
+ let term=abs+'q'+q+' s '+args.join(' ');
+ if(unit==null){rows.push('  '+term);break}
+ if(last)stats.part++;
+ if(unit%2===0)term='C ('+term+')';
+ if(counts.get(unit)===1&&depth<inlines){
+   a.set(unit,{name:'('+term+')',depth:depth+1});stats.inlined++;stats.maxInline=Math.max(stats.maxInline,depth+1)
+ }else{
+  if(!counts.get(unit))stats.dead++;
+  let nm='h'+k++;a.set(unit,{name:nm,depth:0});rows.push('  let '+nm+' := '+term);stats.binders++;
+ }
+ }
+ stats.max=Math.max(stats.max,k);return rows.join('\n');
+}).join('\n');
+let tail=src.slice(src.indexOf('def C1Strict (')).replace('rintro ⟨r,h1,h4⟩','intro hs\n  rcases hs with ⟨r,h1,h4⟩').replace('apply local_unsat','apply q'+(S.length-1)).replace('end DecagonLocalProof','end D10NaturalDeduction');
+const c1=tail.slice(tail.indexOf('∀ i j k l :'),tail.indexOf('def C4Strict')).trim();
+const c4=tail.slice(tail.indexOf('∀ i a b c d :'),tail.indexOf('theorem decagon_local_rank_unsat')).trim().replace(/off i ([abcd])/g,'(($1.val + 10 - i.val) % 10)');
+const sig='theorem decagon_no_directed_four_ranks :\n    ¬ ∃ r : Fin 10 → Fin 10 → Fin 4,\n  ('+c1+') ∧\n  ('+c4+')';
+const all=header+proof+'\n\n'+tail+'\n'+sig+' := D10NaturalDeduction.decagon_local_rank_unsat\n';
+return {header,proof,tail,sig,all,bytes:unescape(encodeURIComponent(all)).length,stats}
+};
+const base=parse(src).S;
+const {T,stats}=opt(augment(base,{level:2}),{mode:20,preferShort:0});
+console.error({stats,validation: validate(T)});
+const code=gen(T,src,{style:"aliases",inlines:2,explicit:true,sym:"private theorem gtot (s : Local) (i j k : Fin 10) :\n    ¬ G s.r i j k → ¬ G s.r i k j → False := by\n  simp only [G]\n  omega\n\nprivate theorem gle (s : Local) (i j k : Fin 10) (t : Nat) :\n    G s.r i j k → B s.r i j t → ¬ B s.r i k t → False := by\n  simp only [G,B]\n  omega\n\nprivate def turn (t i : Fin 10) : Fin 10 :=\n  ⟨(i.val + t.val) % 10, Nat.mod_lt _ (by decide)⟩\n\nprivate theorem turn_off (t i j : Fin 10) :\n    off (turn t i) (turn t j) = off i j := by\n  simp only [off,turn]\n  omega\n\nprivate theorem ord (t i j k l : Fin 10) (hij : i < j) (hjk : j < k) (hkl : k < l) :\n    (turn t i < turn t j ∧ turn t j < turn t k ∧ turn t k < turn t l) ∨\n    (turn t j < turn t k ∧ turn t k < turn t l ∧ turn t l < turn t i) ∨\n    (turn t k < turn t l ∧ turn t l < turn t i ∧ turn t i < turn t j) ∨\n    (turn t l < turn t i ∧ turn t i < turn t j ∧ turn t j < turn t k) := by\n  by_cases h : l.val + t.val < 10\n  · left; simp only [turn,Fin.lt_def] at *; omega\n  by_cases g : k.val + t.val < 10\n  · right; right; right; simp only [turn,Fin.lt_def] at *; omega\n  by_cases f : j.val + t.val < 10\n  · right; right; left; simp only [turn,Fin.lt_def] at *; omega\n  by_cases e : i.val + t.val < 10\n  · right; left; simp only [turn,Fin.lt_def] at *; omega\n  · left; simp only [turn,Fin.lt_def] at *; omega\n\nprivate def rotate (s : Local) (t : Fin 10) : Local := by\n  refine ⟨fun i j => s.r (turn t i) (turn t j), ?_, ?_, ?_, ?_, ?_⟩\n  · intro i j k l hij hjk hkl u v\n    rcases ord t i j k l hij hjk hkl with e|e|e|e\n    · exact s.a (turn t i) (turn t j) (turn t k) (turn t l) e.1 e.2.1 e.2.2 u v\n    · exact s.d (turn t j) (turn t k) (turn t l) (turn t i) e.1 e.2.1 e.2.2 u v\n    · exact s.b (turn t k) (turn t l) (turn t i) (turn t j) e.1 e.2.1 e.2.2 v u\n    · exact s.c (turn t l) (turn t i) (turn t j) (turn t k) e.1 e.2.1 e.2.2 v u\n  · intro i j k l hij hjk hkl u v\n    rcases ord t i j k l hij hjk hkl with e|e|e|e\n    · exact s.b (turn t i) (turn t j) (turn t k) (turn t l) e.1 e.2.1 e.2.2 u v\n    · exact s.c (turn t j) (turn t k) (turn t l) (turn t i) e.1 e.2.1 e.2.2 u v\n    · exact s.a (turn t k) (turn t l) (turn t i) (turn t j) e.1 e.2.1 e.2.2 v u\n    · exact s.d (turn t l) (turn t i) (turn t j) (turn t k) e.1 e.2.1 e.2.2 v u\n  · intro i j k l hij hjk hkl u v\n    rcases ord t i j k l hij hjk hkl with e|e|e|e\n    · exact s.c (turn t i) (turn t j) (turn t k) (turn t l) e.1 e.2.1 e.2.2 u v\n    · exact s.a (turn t j) (turn t k) (turn t l) (turn t i) e.1 e.2.1 e.2.2 v u\n    · exact s.d (turn t k) (turn t l) (turn t i) (turn t j) e.1 e.2.1 e.2.2 v u\n    · exact s.b (turn t l) (turn t i) (turn t j) (turn t k) e.1 e.2.1 e.2.2 u v\n  · intro i j k l hij hjk hkl u v\n    rcases ord t i j k l hij hjk hkl with e|e|e|e\n    · exact s.d (turn t i) (turn t j) (turn t k) (turn t l) e.1 e.2.1 e.2.2 u v\n    · exact s.b (turn t j) (turn t k) (turn t l) (turn t i) e.1 e.2.1 e.2.2 v u\n    · exact s.c (turn t k) (turn t l) (turn t i) (turn t j) e.1 e.2.1 e.2.2 v u\n    · exact s.a (turn t l) (turn t i) (turn t j) (turn t k) e.1 e.2.1 e.2.2 u v\n  · intro i a b c d ha hab hbc hcd u v w x y z\n    exact s.e (turn t i) (turn t a) (turn t b) (turn t c) (turn t d)\n      (by simpa only [turn_off] using ha) (by simpa only [turn_off] using hab)\n      (by simpa only [turn_off] using hbc) (by simpa only [turn_off] using hcd) u v w x y z\n\nprivate def rev (i : Fin 10) : Fin 10 := ⟨9 - i.val, by omega⟩\n\nprivate theorem rev_lt {i j : Fin 10} (h : i < j) : rev j < rev i := by\n  simp only [rev,Fin.lt_def] at *\n  omega\n\nprivate theorem rev_off (i j : Fin 10) (h : 0 < off i j) :\n    off (rev i) (rev j) = 10 - off i j := by\n  simp only [off,rev] at *\n  omega\n\nprivate def mirror (s : Local) : Local := by\n  refine ⟨fun i j => s.r (rev i) (rev j), ?_, ?_, ?_, ?_, ?_⟩\n  · intro i j k l hij hjk hkl u v\n    exact s.a (rev l) (rev k) (rev j) (rev i) (rev_lt hkl) (rev_lt hjk) (rev_lt hij) v u\n  · intro i j k l hij hjk hkl u v\n    exact s.b (rev l) (rev k) (rev j) (rev i) (rev_lt hkl) (rev_lt hjk) (rev_lt hij) v u\n  · intro i j k l hij hjk hkl u v\n    exact s.d (rev l) (rev k) (rev j) (rev i) (rev_lt hkl) (rev_lt hjk) (rev_lt hij) u v\n  · intro i j k l hij hjk hkl u v\n    exact s.c (rev l) (rev k) (rev j) (rev i) (rev_lt hkl) (rev_lt hjk) (rev_lt hij) u v\n  · intro i a b c d ha hab hbc hcd u v w x y z\n    have hb : 0 < off i b := Nat.lt_trans ha hab\n    have hc : 0 < off i c := Nat.lt_trans hb hbc\n    have hd : 0 < off i d := Nat.lt_trans hc hcd\n    have he : off i d < 10 := Nat.mod_lt _ (by decide)\n    exact s.e (rev i) (rev d) (rev c) (rev b) (rev a)\n      (by rw [rev_off i d hd]; omega)\n      (by rw [rev_off i d hd,rev_off i c hc]; omega)\n      (by rw [rev_off i c hc,rev_off i b hb]; omega)\n      (by rw [rev_off i b hb,rev_off i a ha]; omega) z y x w v u\n"}).all;
+if(sha(code)!=="c1e45066c90ee2085188cdd4af4fb0101a1105a954918721b6d08d5f67531fbc")throw Error("unmatched output");
+process.stdout.write(code);

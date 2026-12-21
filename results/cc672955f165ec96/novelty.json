@@ -1,0 +1,66 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Known/reported geometric conclusion: Quantavane public page (2026-11-12 correction) credits Paulee314/erdos982 2026-11-02 Zenodo DOI 10.5281/zenodo.23880465 for computational proof of n≤13, and its own Lean SAT checking for n≤13. Earlier Moser, Erdős–Fishburn, Dumitrescu, Nivasch et al bounds not frontier for n10.",
+      "classification": "UNCERTAIN",
+      "delta": "Independent local ordered-pair rank relaxation (drop symmetry/global consistency), exact interval branching with separately written checker. Could be a stronger purely combinatorial obstruction or alternative certificate method, not a new geometric decagon theorem.",
+      "limitations": "Direct Paulee repository and Zenodo inaccessible via search, and exact Quantavane Lean source not retrieved. Cannot determine if local-rank encoding already used. Do not claim new result for n≤13; prioritize n≥14 or other genuinely unresolved tasks.",
+      "literature": [
+        {
+          "checked_scope": "Read full public theorem page lines 5–11; n≤13 claimed and prior computer proof credited; n12 angle certificate required, next n14.",
+          "citation": "Arhan Canli / Quantavane, Erdős Problem #982 proved in Lean for every n up to 13 (2026-11-12 correction), credits Paulee314/erdos982, 2026-11-02, Zenodo 10.5281/zenodo.23880465.",
+          "reference_section": "The result and how it was checked",
+          "relation_to_problem": "Direct prior art on geometric decagon conclusion; independent local-rank relaxation may be an alternative finite lemma, but source code comparison not completed.",
+          "url": "https://quantavane.com/achievements/theorems/erdos-problem-982-for-every-n-up-to-13/"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős Problem #982 (general n convex polygons) remains open in public databases (erdosproblems.com/982, Formal Conjectures). However, Paul Lee (Paulee314/erdos982, Palomar Registry PALOMAR-2026-12-03-000056 v1 and cited 2026-11-02 Zenodo work on partial results and computational evidence) has already published 2026 computational/formal work on Erdős #982, with secondary reports crediting n<=13.",
+      "classification": "UNCERTAIN",
+      "delta": "The target claim (clm_85f17b8ec0 / art_026017ad1d) proves a purely combinatorial UNSAT result for the 2,100-clause C1+C4 local-rank relaxation on n=10 with 4 rank values via a 36,085-node bound-propagation certificate. Because prior 2026 work by Paul Lee (Paulee314/erdos982) reportedly settles n<=13 using SAT/Lean angle certificates, the geometric n=10 conclusion appears to be a rediscovery, while whether this exact C1+C4 local-rank relaxation and 18,043-leaf certificate is distinct from Paulee314's encoding cannot be verified without inspecting that full source.",
+      "limitations": "Full text of Paul Lee's Zenodo preprint / Paulee314/erdos982 repository was not directly retrievable in web search; only the Palomar Registry metadata and public Erdős #982 pages were inspected. Hence UNCERTAIN is the appropriate classification rather than claiming KNOWN or PARTIAL_ADVANCE.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős Problem #982 problem statement and status page referencing erdosproblems.com/982 and Formal Conjectures; notes the general convex polygon conjecture remains open and mentions external 2026 work on the problem.",
+          "citation": "Erdős Problem a Day, Erdős Problem #982: Distances in convex polygons (citing erdosproblems.com/982 and Formal Conjectures)",
+          "reference_section": "Problem #982 summary and 2026 status note",
+          "relation_to_problem": "Documents the open status of Erdős Problem #982 (general n) and notes active external attempts in 2026.",
+          "url": "https://erdosproblemaday.com/problem/982"
+        },
+        {
+          "checked_scope": "Checked Palomar Registry entry PALOMAR-2026-12-03-000056 v1 (Paul Lee, Paulee314/erdos982-lean), referencing 'Erdős Problem #982: partial results, computational evidence, dead ends and the open step'. Full finite-n SAT/angle certificates for n<=13 from Paulee314/erdos982 were not directly retrievable in full text, so exact overlap with the C1+C4 local-rank relaxation at n=10 remains unverified.",
+          "citation": "Paul Lee, Erdős Problem 982 for points near a circle, Palomar Registry PALOMAR-2026-12-03-000056 v1 (2026-12-03), citing Paulee314/erdos982-lean",
+          "reference_section": "Registry entry metadata and Mathematical sources (Paul Lee, Erdős Problem #982: partial results, computational evidence, dead ends and the open step)",
+          "relation_to_problem": "Directly documents prior 2026 formal and computational work by Paul Lee (Paulee314/erdos982) on Erdős Problem #982, indicating finite small-n cases including n=10 may already be covered in prior unpublished/Zenodo work.",
+          "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000056&version=1"
+        }
+      ]
+    },
+    {
+      "baseline": "Survey explicit published bounds Moser, Erdos-Fishburn, Dumitrescu give 4 at n10; NPPZ13 asymptotic coefficient and unrefereed 2026 Kominers refinement settle no n10. Restricted concentric families not general. Exact 4-rank C1+C4 clause theorem not found in searches.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Finite local rank contradiction even without inter-row symmetry; explicit independently checked trace. With independently reasoned elementary C1 crossing and C4 angular bridge, could yield strict-convex n10 candidate. Exact target is combinatorial rather than full geometry.",
+      "limitations": "Literature search not exhaustive, full original papers not fully checked, direct catalog retrieval unavailable; no claim of priority or formal certification. Author novelty classification may remain uncertain; general #982 unaffected.",
+      "literature": [
+        {
+          "checked_scope": "Explicit bounds ceil(n/3), floor(n/3+1), ceil((13n-6)/36), and asymptotic improvements including unreviewed Kominers July 2026; explicit bounds give 4 at n10. Restricted concentric census is not all polygons.",
+          "citation": "Erdős Problems AI research wiki, E0982, updated 18 October 2026, secondary survey",
+          "reference_section": "Current assessment and known results",
+          "relation_to_problem": "No universal decagon or C1+C4 local-rank proof in surveyed results.",
+          "url": "https://erdosproblems.ai/wiki/problems/distance_problems/E0982"
+        },
+        {
+          "checked_scope": "Published abstract and PDF search confirm coefficient 13/36+1/22701-o(1), not a concrete n10=5 threshold; full proof not read.",
+          "citation": "Nivasch, Pach, Pinchasi, Zerbib, The number of distinct distances from a vertex of a convex polygon, J. Comput. Geom. (2013), 1-12, arXiv:1207.1266",
+          "reference_section": "Abstract and asymptotic result",
+          "relation_to_problem": "Known asymptotic pinned-distance baseline, distinct from finite rank certificate.",
+          "url": "https://jocg.org/index.php/jocg/article/view/2937"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

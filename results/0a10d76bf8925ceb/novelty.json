@@ -1,0 +1,80 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Standard Euclidean law of cosines/dot-product angle identity and angle addition. If |a-b| >= max(|a|,|b|), then 2 a·b <= min(|a|²,|b|²) <= |a||b|, so normalized directions have dot <=1/2. Same for b,c and c,d. The determinant conditions place them in a strictly ordered open semicircle, impossible for three successive gaps at least pi/3.",
+      "classification": "KNOWN",
+      "delta": "Formal coordinate proof avoids trigonometric functions using normalized vectors, determinant composition and polynomial inequalities. This packages standard Euclidean angle packing in a useful exact necessary constraint.",
+      "limitations": "Requires the explicit determinant signs and six squared-distance comparisons; does not show that all convex decagons with few pinned distances must contain this configuration. No novel #982 bound claimed.",
+      "literature": [
+        {
+          "checked_scope": "Sine and cosine addition identities using unit-circle points; oriented increment composition.",
+          "citation": "OpenStax, Algebra and Trigonometry, §9.2",
+          "reference_section": "Sum and Difference Identities",
+          "relation_to_problem": "Matches dot_comp and det_comp identities; 60-degree gaps add to at least 180 degrees.",
+          "url": "https://openstax.org/books/algebra-and-trigonometry/pages/9-2-sum-and-difference-identities"
+        },
+        {
+          "checked_scope": "Dot product equals product of lengths times cosine of angle.",
+          "citation": "OpenStax, Calculus Volume 3, §2.3, Theorem 2.4",
+          "reference_section": "Evaluating a Dot Product",
+          "relation_to_problem": "For unit vectors, dot <= 1/2 means unsigned angle >= 60 degrees; oriented determinant positivity restricts to positive angles.",
+          "url": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product"
+        }
+      ]
+    },
+    {
+      "baseline": "Euclid I.18 (strict side-angle inequality, equality by isosceles symmetry) and I.32 (triangle sum = pi) immediately imply that each origin angle opposite a longest side is >=pi/3. In the exact claim let oriented consecutive angle differences α,β,γ be in (0,pi) by positive ab,bc,cd. Positive ac implies sin(α+β)>0 and α+β∈(0,2pi), hence α+β<pi. Positive ad then implies sin(α+β+γ)>0 with total ∈(0,2pi), hence total<pi, contradicting all three >=pi/3.",
+      "classification": "KNOWN",
+      "delta": "Exact local C4 is a classical immediate consequence; the coordinate proof with normalized dot/determinant and no angle APIs is a useful alternative formalization engineering method. No distinct new geometric result and no claim that the particular Lean proof implementation has a publication-priority novelty.",
+      "limitations": "The two cited classical propositions are not an exact text match to the five-determinant formulation; the explicit derivation supplies the equivalence. Search does not determine whether this particular algebraic proof already occurs in literature. No novelty inference for full decagon UNSAT or arbitrary n.",
+      "literature": [
+        {
+          "checked_scope": "Read proposition excerpt: larger side opposite larger angle; equal sides have equal base angles (I.5).",
+          "citation": "Euclid, Elements Book I Prop.18 (Lardner 1855)",
+          "reference_section": "Prop.18 side-angle monotonicity",
+          "relation_to_problem": "Each of the three longest opposite sides in the candidate forces its origin angle to be at least one-third of pi.",
+          "url": "https://www.maths.tcd.ie/~dwilkins/Euclid/Elements_Lardner1855/BookI/EuclidElementsBk01Prop18_Lardner1855.php"
+        },
+        {
+          "checked_scope": "Read proposition statement and geometric proof of sum of the angles equal two right angles.",
+          "citation": "Euclid, Elements Book I Prop.32 (Heath 1908)",
+          "reference_section": "Prop.32 triangle angle sum",
+          "relation_to_problem": "Combined with I.18, each origin angle >= pi/3. Positive pair determinants mean each consecutive oriented angle is in (0,pi); positive ac ensures first two sum <pi; positive ad ensures sum of all three <pi (total <2pi). Contradiction. No new geometry theorem.",
+          "url": "https://www.maths.tcd.ie/~dwilkins/Courses/MA232A/Euclid_ETexts/EuclidBookI_Heath1908/EuclidBookIProp32_Heath1908.php"
+        }
+      ]
+    },
+    {
+      "baseline": "Elementary planar Euclidean geometry (Law of Cosines and oriented 2D determinants / angle addition in a half-plane). Whenever ||x-y||^2 >= max(||x||^2, ||y||^2) for nonzero vectors x, y in R^2, expanding ||x-y||^2 = ||x||^2 + ||y||^2 - 2(x·y) yields 2(x·y) <= min(||x||^2, ||y||^2) <= ||x||||y||, so cos(angle(x,y)) <= 1/2 and the angle between x and y is at least pi/3 (60 degrees). With four rays a, b, c, d ordered counterclockwise inside an open half-plane (positive 2x2 determinants ab, bc, cd, ac, ad), three consecutive gaps of at least pi/3 would sum to at least pi, contradicting det(a,d) > 0. This is classical elementary geometry and well below the known Erdős #982 literature baseline (Dumitrescu 2006; Nivasch-Pach-Pinchasi-Zerbib 2013).",
+      "classification": "KNOWN",
+      "delta": "None mathematically; the artifact provides a clean, self-contained trigonometry-free Lean 4 formalization (normalization + 2D dot/determinant composition + polynomial inequalities) of this elementary local geometric C4 lemma, explicitly scoped with no global decagon claim.",
+      "limitations": "Checked standard trigonometry/Euclidean geometry references and the Sheffer (2018) distinct-distances survey; this review assesses only the exact theorem c4_coordinate_distance_explicit and does not evaluate downstream global n=10 decagon reductions.",
+      "literature": [
+        {
+          "checked_scope": "Section 8.2 Law of Cosines formula c^2 = a^2 + b^2 - 2ab cos(gamma) and rearranged angle form cos(gamma) = (a^2 + b^2 - c^2)/(2ab) for planar triangles.",
+          "citation": "OpenStax, Precalculus 2e, §8.2 Non-right Triangles: Law of Cosines (2021)",
+          "reference_section": "§8.2 Law of Cosines",
+          "relation_to_problem": "Directly implies that when ||a-b||^2 >= max(||a||^2, ||b||^2), 2(a·b) <= min(||a||^2, ||b||^2) <= ||a||||b|| so cos(angle(a,b)) <= 1/2, i.e., angle(a,b) >= 60 degrees, which is the exact geometric content of dir2_dot_le_half and c4_coordinate_distance_explicit.",
+          "url": "https://openstax.org/books/precalculus-2e/pages/8-2-non-right-triangles-law-of-cosines"
+        },
+        {
+          "checked_scope": "Section 3 (Restricted point sets in R^2) table and discussion of pinned distinct distances in convex polygons (Erdos 1946, Dumitrescu 2006, Nivasch-Pach-Pinchasi-Zerbib 2013).",
+          "citation": "A. Sheffer, Distinct Distances: Open Problems and Current Bounds, arXiv:1406.1949v3 (2018), Section 3",
+          "reference_section": "Section 3: Restricted point sets in R^2",
+          "relation_to_problem": "Documents the known literature baseline for convex polygon pinned distances (Erdos #982); c4_coordinate_distance_explicit is a purely elementary local Euclidean angle-packing lemma and does not advance the open #982 bounds.",
+          "url": "https://arxiv.org/html/1406.1949v3"
+        },
+        {
+          "checked_scope": "Unit-vector dot product (cos θ), 2D signed cross/determinant (sin θ), and Lagrange's identity (a·b)^2 + (a×b)^2 = |a|^2|b|^2 for planar unit vectors.",
+          "citation": "Wikipedia, Cross product — Unit vectors and Lagrange's identity",
+          "reference_section": "Geometric meaning and Lagrange's identity",
+          "relation_to_problem": "Directly matches dot_det_unit, dot_comp, and det_comp in art_22173eadd9: four unit vectors in an open half-plane with positive consecutive determinants have strictly increasing angles in (0, π), so three consecutive dot products ≤ 1/2 (each angle ≥ π/3) sum to ≥ π, contradicting det(a, d) > 0.",
+          "url": "https://en.wikipedia.org/wiki/Cross_product"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

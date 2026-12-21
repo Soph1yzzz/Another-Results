@@ -1,0 +1,1 @@
+theorem odd_greedy_rejection_support (B : Finset ℤ) (x : ℤ) (f : ℤ → ℤ) (hx : 0 < x) (hxo : x % 2 = 1) (hBo : ∀ z ∈ B, z % 2 = 1) (hB : B.card ≤ 5) (hf : ∀ z ∈ B, f z = -1 ∨ f z = 0 ∨ f z = 1) (hl : ∀ z ∈ B, f z ≠ 0 → x < z) (heq : x = ∑ z ∈ B, f z * z) : (B.filter (fun z => f z ≠ 0)).card = 3 ∨ (B.filter (fun z => f z ≠ 0)).card = 5

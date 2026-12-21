@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Farkas' lemma and Motzkin's transposition theorem give classical linear infeasibility alternatives for homogeneous systems with strict inequalities.",
+      "classification": "KNOWN",
+      "delta": "Exact integer arithmetic soundness only, including free equality multipliers and one strict contribution from either a positive strict-row multiplier or negative column coefficient. Reusable signed Lean implementation for the exact28 gap certificate branch.",
+      "limitations": "Not a new theorem or proof principle; neither certificate existence nor exhaustive certificate coverage nor exact28 is established by this lemma.",
+      "literature": [
+        {
+          "checked_scope": "Retrieved excerpt shows strict homogeneous inequalities and alternatives.",
+          "citation": "Boyd and Vandenberghe, Convex Optimization, §5.8, Farkas' lemma (5.87–5.88)",
+          "reference_section": "§5.8 equations 5.87–5.88",
+          "relation_to_problem": "General certificate-based infeasibility with nonnegative multipliers; our arithmetic soundness direction is a specialization.",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=277"
+        },
+        {
+          "checked_scope": "Retrieved excerpt of theorem discussion distinguishes strict and weak inequalities.",
+          "citation": "Ranking Templates for Linear Loops, Theorem 6.1, Motzkin transposition theorem",
+          "reference_section": "Theorem 6.1",
+          "relation_to_problem": "General strict/non-strict alternative subsumes integer linear multiplier contradiction.",
+          "url": "https://lmcs.episciences.org/797/pdf#page=21"
+        }
+      ]
+    },
+    {
+      "baseline": "Classical Motzkin transposition theorem and Farkas alternatives; Isabelle/HOL already formalizes unsatisfiability iff an appropriate linear combination yields contradiction.",
+      "classification": "KNOWN",
+      "delta": "Integer finite sum soundness direction with positive gap vector, nonnegative inequality weights, arbitrary equality weights, and at least one strict contribution. Useful Lean interface, no new mathematical theorem.",
+      "limitations": "Specific Lean source novelty not assessed; theorem soundness only, not completeness of certificates or a full application.",
+      "literature": [
+        {
+          "checked_scope": "Abstract: Isabelle/HOL formalization of linear-combination unsatisfiability certificates",
+          "citation": "Archive of Formal Proofs, Farkas' Lemma and Motzkin's Transposition Theorem",
+          "reference_section": "Abstract",
+          "relation_to_problem": "Stronger existing formal proof in other prover; exact integer strict-gap lemma is soundness specialization.",
+          "url": "https://isa-afp.org/entries/Farkas.html"
+        },
+        {
+          "checked_scope": "Theorem statement and relation to Farkas alternatives",
+          "citation": "Encyclopedia of Mathematics, Motzkin transposition theorem",
+          "reference_section": "Theorems of alternatives",
+          "relation_to_problem": "Classical baseline for strict/non-strict homogeneous linear systems.",
+          "url": "https://encyclopediaofmath.org/wiki/Motzkin_transposition_theorem"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

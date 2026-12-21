@@ -1,0 +1,6 @@
+theorem oddRay99Witness (T : Finset ℕ)
+    (hsub : T ⊆ ({5,6,7,8,9,10,11,12,13,15,16,17,18,19} : Finset ℕ)) (hT : T.card=10) :
+    ∃ w : List ℕ, w.length=6 ∧ w.Nodup ∧ 4 ∈ w ∧
+      (∀ i ∈ w, i<5 ∨ i∈T) ∧
+      ((w.map (fun i => ([33,45,47,51,99,25,21,19,7,17,15,3,13,1,77,27,29,41,31,11,79] : List ℕ)[i]?.getD 0)).foldr
+        (fun x a => a ++ a.map (fun y => x+y)) [0]).Nodup

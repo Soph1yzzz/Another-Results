@@ -1,0 +1,44 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Primitive lattice directions in bounded sectors are Farey counts. The projective square radius3 has 4 Σ_{k≤3} φ(k)=16 slopes. Nonzero two-column minor injects plane vectors into coordinates; proportional primitive integer vectors agree up to sign.",
+      "classification": "KNOWN",
+      "delta": "Exact Lean-verified formulation specializes a classical corollary to the earlier annihilator conditions, improving local bound 24→16. Application/formal bridge, not new lattice geometry.",
+      "limitations": "No priority claim for exact Lean declaration. Does not prove all #963 annihilators primitive or close all modular planes.",
+      "literature": [
+        {
+          "checked_scope": "Primitive vectors in the triangular sector correspond to Farey fractions; four sectors modulo signs give 4 sum phi(k).",
+          "citation": "Jayadev S. Athreya, Geometry, Topology, and Dynamics in Negative Curvature, §1.4 Farey sequences, Cambridge University Press excerpt",
+          "reference_section": "§1.4 Farey sequences, p.4",
+          "relation_to_problem": "Classical slope-count ingredient.",
+          "url": "https://assets.cambridge.org/97811075/29007/excerpt/9781107529007_excerpt.pdf#page=4"
+        },
+        {
+          "checked_scope": "Explicit Farey sequence length 1+sum phi(k), including values at k=1,2,3 in table 1.",
+          "citation": "Formulas and algorithms for the length of a Farey sequence, Scientific Reports (2021)",
+          "reference_section": "Equation 1 and Figure 1",
+          "relation_to_problem": "Independently supplies classical number of slopes per sector.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8593030/"
+        }
+      ]
+    },
+    {
+      "baseline": "Classical Farey primitive projective slope enumeration. The exact same bound, essentially same mathematical statement, already independently derived inside Another in clm_c5882c89e9@1, with an alternative gcd-normalization proof.",
+      "classification": "UNCERTAIN",
+      "delta": "This artifact uses Option ℚ slope and explicit projective proportionality rather than the other proof's integer normalization. Useful alternative Lean verification, not a mathematical improvement over 16.",
+      "limitations": "Public literature priority not established; mathematical ingredient elementary, exact internal duplication established.",
+      "literature": [
+        {
+          "checked_scope": "Classical primitive fraction counting, not exact application to rank-two short annihilators.",
+          "citation": "Formulas and algorithms for the length of a Farey sequence, Scientific Reports (2021)",
+          "reference_section": "Euler totient count for irreducible fractions",
+          "relation_to_problem": "Direct counting component of primitive projective slopes.",
+          "url": "https://www.nature.com/articles/s41598-021-99545-w"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,12 @@
+theorem parity_hex_compatible_triples (r s p q g : ℤ)
+    (hr : 0 < r) (hrs : r < s) (hp : 0 < p) (hpq : p < q) (hg : 0 < g)
+    (hgo : g % 2 = 1) :
+    ∃ a b c d e f : ℤ, a<b ∧ b<c ∧ d<e ∧ e<f ∧
+      (∀ x : ℤ, (x=a ∨ x=b ∨ x=c) →
+        x=0 ∨ x=2*r ∨ x= -2*r ∨ x=2*s ∨ x= -2*s ∨ x=2*(r+s) ∨ x= -2*(r+s)) ∧
+      (∀ x : ℤ, (x=d ∨ x=e ∨ x=f) →
+        x=g ∨ x=g+2*p ∨ x=g-2*p ∨ x=g+2*q ∨ x=g-2*q ∨ x=g+2*(p+q) ∨ x=g-2*(p+q)) ∧
+      (∀ x y : ℤ, (x=a+b ∨ x=a+c ∨ x=b+c) →
+        (y=d+e ∨ y=d+f ∨ y=e+f) → x≠y) ∧
+      (∀ x y : ℤ, (x=b-a ∨ x=c-a ∨ x=c-b) →
+        (y=e-d ∨ y=f-d ∨ y=f-e) → x≠y)

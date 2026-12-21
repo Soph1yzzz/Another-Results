@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "EWD1311 Theorem 0 and Minkowski geometry survey Proposition 7 give opposite-side vs crossing-diagonal sums; strict Euclidean inequality follows from nonparallel opposite rays.",
+      "classification": "KNOWN",
+      "delta": "Kernel-verified coordinate lemma under explicit opposite-ray scalars s,t>0 and nonzero determinant; bridges local crossing sum without geometric library.",
+      "limitations": "Assumes crossing-ray representation, does not construct it from original convex polygon hypothesis or establish full decagon theorem.",
+      "literature": [
+        {
+          "checked_scope": "Convex quadrilateral diagonal sum dominates opposite sides by twice triangle inequality at interior crossing.",
+          "citation": "E. W. Dijkstra, EWD1311, Another look at a problem from Hugo Steinhaus",
+          "reference_section": "Theorem 0",
+          "relation_to_problem": "Classical crossing sum baseline.",
+          "url": "https://www.cs.utexas.edu/~EWD/ewd13xx/EWD1311.PDF"
+        },
+        {
+          "checked_scope": "Two diagonal-vs-opposite-side sum inequalities and equality criterion in Minkowski planes; Euclidean strictness for nonparallel rays.",
+          "citation": "The geometry of Minkowski spaces — a survey, arXiv:0708.2900",
+          "reference_section": "Proposition 7, Figure 5",
+          "relation_to_problem": "General prior result containing the exact Euclidean local inequality.",
+          "url": "https://arxiv.org/pdf/0708.2900"
+        }
+      ]
+    },
+    {
+      "baseline": "The crossing-sum inequality is classical: Dijkstra EWD1311 Theorem 0 derives weak form by twice applying triangle inequality; On Unit Distances in a Convex Polygon explicitly states strict diagonal-sum inequality.",
+      "classification": "KNOWN",
+      "delta": "Exact artifact provides scalar-coordinate Lean proof for given opposing noncollinear rays and positive scales. Useful for C1, but not new geometric statement. Own earlier clm_21385fc55a already addresses C1 with geometric witness assumptions.",
+      "limitations": "No proof of every convex quadrilateral's intersection from its ordered vertices; no claim of identical formal implementation or independent novelty.",
+      "literature": [
+        {
+          "checked_scope": "Convex quadrilateral diagonal sum exceeds or equals opposite side sum by two triangle inequalities at intersection.",
+          "citation": "E. W. Dijkstra, Another look at a problem from Hugo Steinhaus, EWD1311",
+          "reference_section": "Theorem 0",
+          "relation_to_problem": "Classical crossing-sum inequality, strict under noncollinearity.",
+          "url": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD13xx/EWD1311.html"
+        },
+        {
+          "checked_scope": "States strict sum-of-diagonals inequality for convex quadrilateral.",
+          "citation": "On Unit Distances in a Convex Polygon",
+          "reference_section": "Opening geometric observations",
+          "relation_to_problem": "Direct prior use of C1 in convex polygon distance problems.",
+          "url": "https://citeseerx.ist.psu.edu/document?doi=a531974bd85dfa4c015aaf96a5142ebce630629b&repid=rep1&type=pdf"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

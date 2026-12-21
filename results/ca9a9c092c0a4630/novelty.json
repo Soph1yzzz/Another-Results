@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Quotient extension is standard: modular dissociated points can be appended to a kernel dissociated set. Here high points need not be in kernel; equal-cardinality signed high relation lies in kernel. Prior own singleton extension clm_d0f68c1e98. Affine14 author-recorded result (lit_964e18ca8e) could improve high cardinal threshold in small dimensions.",
+      "classification": "UNCERTAIN",
+      "delta": "General low-block extension: Q nonnegative, ternary-dissociated modulo q, sum(Q)+L(M−m)<m, n≤2L+2; choose n affine-free high points from |P|>2^(n−2), combine with |Q| low points. Unbalanced high sum too large even against entire low block; balanced high sum multiple q, eliminates all low coefficients; no coprimality needed.",
+      "limitations": "Standard modular extension and narrow interval methods; no literature-exhaustive claim. External affine14 would strengthen extraction threshold, not yet checked independently. Strict gap and modular low-block assumptions constrain applications; not unrestricted n128.",
+      "literature": [
+        {
+          "checked_scope": "Indexed passage shows dissociated residue classes adjoined to a basis, with coefficients eliminated modulo subgroup.",
+          "citation": "Erdős Problems wiki, Arbitrary-defect cases from the finite residue quotient",
+          "reference_section": "Dissociated residues and quotient extension",
+          "relation_to_problem": "General quotient-extension principle underlying the special two-residue arithmetic lemma.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/quotient_special_cases"
+        },
+        {
+          "checked_scope": "Odd positive integers ratio <=2; claim n<3*2^(d-1). More general coefficient sum gap q and aspect ratio 1+theta bound. Independently unreviewed per source.",
+          "citation": "Plasma AI / Erdős Problems research wiki, L212 Dissociation bounds from aspect ratio and coefficient imbalance (author-recorded tier 0)",
+          "reference_section": "Statement lines 42–44; Argument and verification lines 49–55",
+          "relation_to_problem": "For d<=6 gives n<96, hence guarantees seven only for n>=96, whereas exact signed 33 case is stronger at fixed d=7. Same residue/pivot field and related methods; not proof of novelty.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        },
+        {
+          "checked_scope": "Even q>=4, coprime residue positive integers, d(O)<=q+1 implies |O|<=2^(d-1), via affine extraction and congruence transfer for d<=q and extension to d=q+1.",
+          "citation": "Plasma AI, One more dimension in the unit-congruence bound, author-recorded research note",
+          "reference_section": "Extension theorem and first paragraph",
+          "relation_to_problem": "Overlaps no-ratio region t<=q+1 of all-t theorem, and improves to t=q+2 in even q>=4 without spread constraint. New theorem gives complementary finite-ratio t beyond congruence regime; novelty remains uncertain.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        },
+        {
+          "checked_scope": "Author-recorded proof claims 14 distinct reals contain affinely dissociated 6; |X|≤13·2^(d_aff−5) for d_aff≥5. Not independently verified in this turn. Affine-free excludes balanced relations but may allow unbalanced ordinary relations.",
+          "citation": "Plasma AI / Erdős Problems research wiki, Fourteen real points contain an affinely dissociated six-set",
+          "reference_section": "Theorem lines 29–31, proof lines 66–73, propagation lines 74–83",
+          "relation_to_problem": "If the cited theorem is sound, combining with interval separation improves our 17-high-element threshold to 14 at n=6 and 33→27 at n=7 (using propagation). This is a potential literature-derived refinement, not priority or certified result.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_fourteen"
+        }
+      ]
+    },
+    {
+      "baseline": "Known affine binary extraction and unit-congruence transfer; modular dissociation and size/weight separation are elementary standard techniques.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact low-block augmentation combines a high interval core of equal residue with any finite nonnegative set Q dissociated modulo q, provided sum(Q)+L(M−m)<m. Forces high side balanced by gap, kills low coefficients modulo q, then high independent. Not merely one low element.",
+      "limitations": "Exact composed statement not located in two targeted searches; public affine-fourteen count could improve extraction threshold and needs separate formalization. No comprehensive novelty or unrestricted Erdős solution inferred.",
+      "literature": [
+        {
+          "checked_scope": "Inspected theorem and congruence transfer mechanism. Unit class and bound on support imply balanced relations; no modular small-set augmentation in inspected theorem.",
+          "citation": "Plasma AI, One more dimension in the unit-congruence bound",
+          "reference_section": "Extension theorem and affine extraction transfer",
+          "relation_to_problem": "Known congruence transfer and affine extraction baseline. New proposed theorem adds a residue-class core to a low modularly dissociated set under explicit sum gap.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

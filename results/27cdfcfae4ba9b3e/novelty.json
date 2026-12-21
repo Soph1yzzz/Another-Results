@@ -1,0 +1,44 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Primitive integer sublattices admit basis extension. A 2-saturated lattice has odd index in its full saturation, so reduction mod two gives the same subspace; extension of a mod-2 annihilating functional to an integral functional vanishing on its saturation establishes the result by standard lattice theory.",
+      "classification": "UNCERTAIN",
+      "delta": "The exact statement only assumes closure under integral combinations and half-closure, not full saturation. The submitted proof uses constructive odd pivot elimination and induction instead of Smith normal form, and has signed Lean verification. It supplies reusable odd integer model existence for the odd-layer analysis.",
+      "limitations": "Likely standard consequence of lattice saturation and elementary module theory; no historical novelty claim. Does not yield an odd height bound or solve the 128-element question.",
+      "literature": [
+        {
+          "checked_scope": "Search result excerpt, saturation and basis extension only.",
+          "citation": "Algebraic and Geometric Properties of the ... (Library and Archives Canada thesis), Definition 2.4.1, Remark 2.4.2",
+          "reference_section": "Definition 2.4.1, Remark 2.4.2",
+          "relation_to_problem": "Standard full saturation gives primitive basis extension; our 2-saturated-only hypothesis permits lifting the mod-2 annihilator through odd-index saturation. Orthogonal splitting over integers is not assumed.",
+          "url": "https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/QMM/TC-QMM-132650.pdf#page=36"
+        }
+      ]
+    },
+    {
+      "baseline": "By standard Smith normal form / finitely generated Z-module theory (e.g., Stanley, arXiv:1602.00166v2, Section 2.2, Theorem 2.3), any subgroup W subset Z^n closed under halving of coordinatewise-even rows (2-saturated / 2-pure) has no 2-torsion in Z^n/W, so all invariant factors of W are odd. Consequently, the dual quotient map Z^n -> Hom(W, Z) surjects onto mod-2 homomorphisms, equivalently (W^perp mod 2) = (W mod 2)^perp in F_2^n. Thus the all-ones vector lies in (W mod 2)^perp (every row of W has even coordinate sum) if and only if W^perp contains an all-odd integer vector.",
+      "classification": "KNOWN",
+      "delta": "The mathematical theorem itself is a direct elementary consequence of standard lattice/SNF theory rather than a novel mathematical theorem. Its value here is engineering/formalization: it states the sharp 2-saturation (half-closure only, not full saturation) hypothesis over an arbitrary Fintype index set and provides a compact, self-contained constructive Lean 4 proof via odd-pivot elimination and strong induction on support cardinality without invoking Smith normal form, serving as a reusable parity component for the Erdős #963 odd-layer lane.",
+      "limitations": "Checked standard SNF/sublattice literature (arXiv:1602.00166v2 and Erdős #963 problem statement); did not conduct an exhaustive search of Mathlib PRs or older abelian-group textbooks for this exact phrasing. The lemma does not by itself bound odd-layer height or resolve Erdős #963 for n = 128.",
+      "literature": [
+        {
+          "checked_scope": "Abstract, Section 1 (Introduction), and Section 2.2 (Algebraic interpretation, Theorem 2.3) of arXiv:1602.00166v2 on Smith normal form and free Z-module quotients.",
+          "citation": "Richard P. Stanley, Smith Normal Form in Combinatorics, arXiv:1602.00166v2 (2016)",
+          "reference_section": "Section 1 and Section 2.2 (Algebraic interpretation, Theorem 2.3)",
+          "relation_to_problem": "Standard algebraic characterization of sublattices of Z^n via Smith normal form: a 2-saturated (half-closed) subgroup W subset Z^n has no 2-torsion in Z^n/W (all invariant factors odd), so reduction modulo 2 identifies W^perp mod 2 with (W mod 2)^perp, making the existence of an all-odd integral annihilator equivalent to even coordinate sums on W.",
+          "url": "https://arxiv.org/abs/1602.00166v2"
+        },
+        {
+          "checked_scope": "Erdős Problems #963 canonical problem page and linked commentary on dissociated subsets and finite thresholds.",
+          "citation": "Thomas Bloom, \"Erdős Problem #963,\" erdosproblems.com/963.",
+          "reference_section": "Problem statement and known bounds for f(n) (largest dissociated subset in any n-element set of reals).",
+          "relation_to_problem": "Canonical formulation of Erdős Problem #963 (whether f(n) >= floor(log_2 n) for all n, including n=128, k=7); does not contain our Farkas-filtered pair-row Gram bound G_3 = 31,713 or primitive odd height cutoff max O <= 17,451 for |O| >= 33.",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

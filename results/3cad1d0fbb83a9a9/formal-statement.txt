@@ -1,0 +1,6 @@
+theorem regular_decagon_coordinate_witness :
+    ∃ x y : Fin 10 → ℝ,
+      (∀ i j k : Fin 10, i < j → j < k →
+        0<(x j-x i)*(y k-y i)-(y j-y i)*(x k-x i)) ∧
+      (∀ i j : Fin 10, i ≠ j → ∃ k : Fin 5,
+        (x j-x i)^2+(y j-y i)^2 = 2-2*Real.cos ((k.val+1:ℕ)*(Real.pi/5)))

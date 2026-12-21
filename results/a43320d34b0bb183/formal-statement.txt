@@ -1,0 +1,15 @@
+theorem mixedParityEvenFive :
+    (∀ (A : Finset ℤ) (t : ℤ), A.card=9 →
+      (∃ x ∈ A, x%2=0) → (∃ x ∈ A, x%2=1) → t%2=0 →
+       ∃ S : Finset ℤ, 5 ≤ S.card ∧ ∀ w ∈ S,
+         ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, ∃ d ∈ A, ∃ e ∈ A,
+  a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ a ≠ e ∧ b ≠ c ∧ b ≠ d ∧ b ≠ e ∧ c ≠ d ∧ c ≠ e ∧ d ≠ e ∧
+  (a+b≠c+d ∧ a+c≠b+d ∧ a+d≠b+c) ∧ (a+b≠c+e ∧ a+c≠b+e ∧ a+e≠b+c) ∧ (a+b≠d+e ∧ a+d≠b+e ∧ a+e≠b+d) ∧ (a+c≠d+e ∧ a+d≠c+e ∧ a+e≠c+d) ∧ (b+c≠d+e ∧ b+d≠c+e ∧ b+e≠c+d) ∧
+  a+b+c+d ≠ t ∧ a+b+c+e ≠ t ∧ a+b+d+e ≠ t ∧ a+c+d+e ≠ t ∧ b+c+d+e ≠ t ∧
+  a+b+c+d+e=w) ∧
+    (∀ a b c d e : ℝ, a<b → b<c → c<d → d<e →
+      ((  (if b+e ≠ c+d then 1 else 0) +
+  (if a+e ≠ c+d then 1 else 0) +
+  (if a+e ≠ b+d then 1 else 0) +
+  (if a+e ≠ b+c then 1 else 0) +
+  (if a+d ≠ b+c then 1 else 0) : ℕ) = 2 ↔ a+c=2*b ∧ b+d=2*c ∧ c+e=2*d))

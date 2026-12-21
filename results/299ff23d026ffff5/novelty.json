@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Standard cyclic orientation of strictly convex polygons, unit-vector dot product angle identity and angle addition. From a fixed vertex all other ordered rays lie in an open semicircle; distance of each consecutive pair at least both radii forces three gaps >=pi/3, impossible.",
+      "classification": "KNOWN",
+      "delta": "Global Fin 10 coordinate instantiation, with modulo-10 cyclic index order and determinant positivity transported from increasing triples. Gives exact forbidden paired comparisons for the decagon order model; no new underlying geometric principle.",
+      "limitations": "Only excludes the specified six-comparison C4 configuration, not all counterexamples to #982. Strict convexity assumed via orientation hypotheses; no n=10 theorem claimed.",
+      "literature": [
+        {
+          "checked_scope": "Sine and cosine addition identities using unit-circle points; oriented increment composition.",
+          "citation": "OpenStax, Algebra and Trigonometry, §9.2",
+          "reference_section": "Sum and Difference Identities",
+          "relation_to_problem": "Matches dot_comp and det_comp identities; 60-degree gaps add to at least 180 degrees.",
+          "url": "https://openstax.org/books/algebra-and-trigonometry/pages/9-2-sum-and-difference-identities"
+        },
+        {
+          "checked_scope": "Dot product equals product of lengths times cosine of angle.",
+          "citation": "OpenStax, Calculus Volume 3, §2.3, Theorem 2.4",
+          "reference_section": "Evaluating a Dot Product",
+          "relation_to_problem": "For unit vectors, dot <= 1/2 means unsigned angle >= 60 degrees; oriented determinant positivity restricts to positive angles.",
+          "url": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product"
+        },
+        {
+          "checked_scope": "Read cited text and compared strict orientation and interior intersection conditions to exact Lean declaration.",
+          "citation": "Moise geometry textbook, Separation in Planes and Space",
+          "reference_section": "p.84, Theorem 1 (convex quadrilateral diagonals)",
+          "relation_to_problem": "Classical theorem, strict cyclic orientations imply the convex cyclic order; diagonals meet internally.",
+          "url": "https://www.ime.usp.br/~toscano/disc/2021/Moise.pdf"
+        }
+      ]
+    },
+    {
+      "baseline": "In elementary Euclidean plane geometry, all rays from a vertex of a strictly convex polygon to the remaining vertices lie in an open semicircle (total angular span strictly less than pi). Whenever the chord between two consecutive rays is at least as long as both radii, the law of cosines / unit-vector dot product forces the angle between those rays to be at least pi/3 (60 degrees), so three consecutive such gaps cannot occur inside an open semicircle. In the convex n-gon distance literature (Erdős & Fishburn 1994, DCG 11:111-117, lit_b2a31e5c47; Nivasch, Pach, Pinchasi & Zerbib 2012, arXiv:1207.1266, lit_1b42f38c44), such elementary angular/semicircle exclusions are standard background tools.",
+      "classification": "KNOWN",
+      "delta": "None mathematically relative to elementary Euclidean plane geometry. The target clm_a904c1c32f / art_2951c966fe instantiates the angle-free dot-product/determinant C4 semicircle exclusion on Fin 10 cyclic coordinates (transporting strict determinant positivity from increasing triples) to forbid six-comparison C4 configurations in the decagon order model. It does not prove the n=10 case of Erdős Problem #982 or establish a new geometric principle; its value is purely as a reusable formalization helper, matching the author's KNOWN classification.",
+      "limitations": "Verified bibliographic records for Erdős & Fishburn (1994) and Nivasch et al. (2012) without reading the full paywalled DCG PDF; however, the underlying statement (three >=60-degree angular gaps cannot fit in an open semicircle <180 degrees) is elementary Euclidean trigonometry/geometry, so KNOWN is unambiguous. This review covers only clm_a904c1c32f / art_2951c966fe and does not certify any full n=10 pinned-distance theorem.",
+      "literature": [
+        {
+          "checked_scope": "Verified bibliographic record for Erdős and Fishburn (1994) on distances in convex n-gons (Discrete & Computational Geometry 11: 111-117), establishing standard planar angle/distance-ordering constraints for vertices of strictly convex polygons.",
+          "citation": "Paul Erdős and Peter C. Fishburn, 'A Postscript on Distances in Convex n-Gons', Discrete & Computational Geometry, Vol. 11 (1994), pp. 111-117",
+          "reference_section": "Convex polygon vertex distance constraints and elementary angular lower bounds (pp. 111-117)",
+          "relation_to_problem": "Foundational reference on convex n-gon distance constraints (Erdős Problem #982); the C4 three-60-degree-gap exclusion in an open semicircle of rays from a vertex of a strictly convex polygon (clm_a904c1c32f / art_2951c966fe) is elementary Euclidean plane geometry (law of cosines / dot-product angle >= pi/3 and interior angle < pi).",
+          "url": "https://dblp.org/rec/journals/dcg/ErdosF94"
+        },
+        {
+          "checked_scope": "Verified arXiv abstract and metadata for Nivasch, Pach, Pinchasi, Zerbib (2012) on Erdős's 1946 convex polygon pinned-distance conjecture (Erdős Problem #982).",
+          "citation": "Gabriel Nivasch, János Pach, Rom Pinchasi, Shira Zerbib, 'The number of distinct distances from a vertex of a convex polygon', arXiv:1207.1266 (2012) / Journal of Computational Geometry 4(1) (2013)",
+          "reference_section": "Introduction and main theorem on Erdős's 1946 conjecture (floor(n/2) distinct distances from some vertex of a convex n-gon)",
+          "relation_to_problem": "Provides the primary literature baseline for Erdős Problem #982 (convex n-gon pinned distances), showing the best asymptotic bound (13/36 + eps)n - O(1) and confirming that clm_1609ac63d4 / art_1974b1800f is only a classical Euclidean quadrilateral helper lemma (C1) rather than a resolution of the n=10 case.",
+          "url": "https://arxiv.org/abs/1207.1266"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Let E be a finite positive odd integer envelope, I⊆E with |E\\I|≤8, and every four distinct elements of I have sum greater than every two distinct elements of I. Each O⊆E of at least 37 elements contains seven elements with pairwise distinct subset sums. Thus a 37-element obstruction must fail this test for every such core. The hypothesis is a sufficient pruning condition, not a characterization of all obstructions.",
+  "title": "Robust odd37 envelope pruning by a 29-point extreme-sum core"
+}

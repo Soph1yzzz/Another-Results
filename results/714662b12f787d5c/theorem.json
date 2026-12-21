@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Given a pair of normalized pivot columns (1,0) and (0,1), a vector lies in the row span if and only if each nonpivot coordinate equals the linear combination with coefficients given by its two pivot entries. For F5^6 this reduces exact plane membership to four modular equalities, with no scalar search. Generic checker interface only, not concrete certificate or full archive closure.",
+  "title": "Direct RREF nonpivot membership test for rank-two planes"
+}

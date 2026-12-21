@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every ordered sextuple of integers in [0,6] with gcd one and even total that satisfies the explicit upper support inequality H has sum of squares at most 140. This formal statement certifies the finite arithmetic test in clm_1bd4f4b17c, not the analytic support-function or cofactor reduction.",
+  "title": "Exact sorted primitive magnitude support-bound arithmetic (140)"
+}

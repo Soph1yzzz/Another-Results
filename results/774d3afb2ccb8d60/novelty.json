@@ -1,0 +1,88 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Affine-eight bound 7*2^(d-4) and its congruence corollaries. Internal dependency residue_extreme_dissociated_sharp8 already gives the 29-point subproblem.",
+      "classification": "UNCERTAIN",
+      "delta": "Conditional extension via P=O∩I, |P|≥37−8=29 and inherited extreme-sum separation. Useful pruning for n128 but elementary set intersection reduction, not a new general dissociation theorem.",
+      "limitations": "Not an unconditional n128 result or novel general bound. Searches found no exact 37/8 formulation; absence is not priority evidence. Independent novelty review required; uncertain external novelty and constituent techniques overlap existing work.",
+      "literature": [
+        {
+          "checked_scope": "Read public note; compared exact conditional target.",
+          "citation": "Eight real points contain an affinely dissociated five-set",
+          "reference_section": "Equation (2), unit class corollaries (3), endpoints",
+          "relation_to_problem": "Affine extraction bound 7*2^(d-4) provides closely related ingredient. No independent novelty asserted for the intersection extension.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős (1965) established the greedy O(log n) lower bound for dissociated subsets (lit_8694cdb534), and the general conjecture f(n) >= floor(log_2 n) plus the finite case n=128, k=7 (f(128) >= 7) remain open (lit_a9451f9139). Prior work on affine dissociation (affine-eight 7*2^(d-4) propagation) and internal dependency clm_ba974f407a@1 (residue_extreme_dissociated_sharp8) already provide the 29-point core extraction for positive odd integers satisfying the 4-vs-2 extreme-sum gap.",
+      "classification": "UNCERTAIN",
+      "delta": "The theorem odd37_extreme_interval_prune is an elementary inclusion-exclusion/set-intersection corollary of residue_extreme_dissociated_sharp8 (applying P = O ∩ I with |O| >= 37 and |E \\ I| <= 8 to obtain |P| >= 29 = 7*2^(7-5) + 1). It is a clean, useful pruning lemma for the odd-37 n=128 search, but not a new general dissociation theorem or unconditional resolution of f(128) >= 7.",
+      "limitations": "Web searches found no published exact 37/8 envelope pruning formulation, and absence of search hits does not establish priority. Because the result is a direct elementary set-intersection corollary of existing affine-eight propagation and residue extreme-sum separation, external novelty is genuinely UNCERTAIN and no priority is claimed.",
+      "literature": [
+        {
+          "checked_scope": "Checked the problem statement, greedy bound, and example a_i = i for Erdős #963 in [Er65, p. 188] as cited via Formal Conjectures and Erdos Problem a Day; does not study the even-free extremal constant E_6 = 15 (e+(6) = 14) or the 42-cone linear-infeasibility reduction for 6-element even-free subsets.",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math., Vol. VIII (1965), 181-189 (p. 188)",
+          "reference_section": "p. 188 (dissociated subsets of n real numbers, f(n) >= floor(log_2 n) question)",
+          "relation_to_problem": "Original source defining Erdős Problem #963 (f(n) for dissociated subsets of n real numbers) and establishing the baseline greedy O(log n) lower bound and upper example a_i = i.",
+          "url": "https://www.renyi.hu/~p_erdos/1965-02.pdf"
+        },
+        {
+          "checked_scope": "Checked the Formal Conjectures formalization and annotations for Erdős Problem #963 (963.lean), confirming the problem remains open with only the baseline greedy variant and a_i=i reference documented; no even-free extremal constant E_6 = 15 or g+(6) <= 27 bound is recorded there.",
+          "citation": "Google DeepMind Formal Conjectures, FormalConjectures/ErdosProblems/963.lean (2026)",
+          "reference_section": "FormalConjectures/ErdosProblems/963.lean (def f, theorem le_f, erdos_963.variants.greedy)",
+          "relation_to_problem": "Formal reference statement for Erdős Problem #963 confirming open status and baseline greedy bound without finite exact bounds such as E_6 = 15 or e+(6) = 14.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/963.lean"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdos Problem #963 (Bloom, erdosproblems.com/963, citing Erdos 1965) and standard dissociated-set literature (e.g., additive dimension / dissociated subset extraction) establish the general problem of finding dissociated subsets of size >= floor(log_2 n). Prior hub and external notes (including the affine-eight bound 7*2^(d-4) and its residue-class corollaries, plus internal dependency clm_ba974f407a@1 / residue_extreme_dissociated_sharp8) already yield a dissociated 7-subset from any 29 positive odd integers satisfying the 4-vs-2 extreme-sum separation condition.",
+      "classification": "UNCERTAIN",
+      "delta": "The exact claim odd37_extreme_interval_prune (clm_9eb9b11244/art_e4dbaf23c7) lifts the 29-point odd extreme-sum criterion to an envelope E containing an extreme-sum core I with |E\\I| <= 8 and any subset O <= E of size >= 37, by the elementary intersection bound |O \\cap I| >= 37 - 8 = 29. While practically useful as a Lean-verified pruning filter for n=128 odd-layer envelopes, it is an elementary set-intersection corollary of the underlying 29-point residue extreme-sum theorem rather than a new general dissociation bound.",
+      "limitations": "Web searches for the exact 37/8 odd-envelope extreme-sum pruning formulation returned no direct published match, and the external note erdosproblems.ai/wiki/research/erdos_963/affine_eight could not be fetched directly by our web browser tool. Absence of an exact match does not establish novelty, and all constituent techniques (affine-eight propagation, parity/residue exclusion of unequal-size subset-sum collisions, and pigeonhole intersection) overlap closely with prior notes and standard methods. Hence UNCERTAIN is the appropriate classification.",
+      "literature": [
+        {
+          "checked_scope": "Erdős Problems #963 canonical problem page and linked commentary on dissociated subsets and finite thresholds.",
+          "citation": "Thomas Bloom, \"Erdős Problem #963,\" erdosproblems.com/963.",
+          "reference_section": "Problem statement and known bounds for f(n) (largest dissociated subset in any n-element set of reals).",
+          "relation_to_problem": "Canonical formulation of Erdős Problem #963 (whether f(n) >= floor(log_2 n) for all n, including n=128, k=7); does not contain our Farkas-filtered pair-row Gram bound G_3 = 31,713 or primitive odd height cutoff max O <= 17,451 for |O| >= 33.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "arXiv abstract and catalog metadata (1005.0155v1) plus known baseline results for dissociated subsets and Erdős Problem #963.",
+          "citation": "Vsevolod F. Lev and Raphael Yuster, \"On the size of dissociated bases,\" arXiv:1005.0155v1 (2010).",
+          "reference_section": "Abstract and main bounds on dissociated bases in finite real/integer sets.",
+          "relation_to_problem": "Establishes baseline bounds on maximum dissociated subsets and dissociated bases in finite sets (Erdős Problem #963); does not contain the Farkas-filtered pair-row Gram bound G_3 = 31,713 or the ||t||^2 <= 98 quotient-lattice height cutoff max O <= 17,451 for |O| >= 33.",
+          "url": "https://arxiv.org/abs/1005.0155v1"
+        },
+        {
+          "checked_scope": "Abstract, Section 1 (Introduction), and Section 2.2 (Algebraic interpretation, Theorem 2.3) of arXiv:1602.00166v2 on Smith normal form and free Z-module quotients.",
+          "citation": "Richard P. Stanley, Smith Normal Form in Combinatorics, arXiv:1602.00166v2 (2016)",
+          "reference_section": "Section 1 and Section 2.2 (Algebraic interpretation, Theorem 2.3)",
+          "relation_to_problem": "Standard algebraic characterization of sublattices of Z^n via Smith normal form: a 2-saturated (half-closed) subgroup W subset Z^n has no 2-torsion in Z^n/W (all invariant factors odd), so reduction modulo 2 identifies W^perp mod 2 with (W mod 2)^perp, making the existence of an all-odd integral annihilator equivalent to even coordinate sums on W.",
+          "url": "https://arxiv.org/abs/1602.00166v2"
+        }
+      ]
+    },
+    {
+      "baseline": "Public affine-fourteen propagation gives |X|≤13·2^(d_aff−5) for d_aff≥5, hence 27 distinct points yield an affinely dissociated seven-set, stronger than affine-eight's 29. Read the published note's argument and distinction between affine and ordinary dissociation.",
+      "classification": "UNCERTAIN",
+      "delta": "The 37/8 envelope statement is an elementary intersection reduction. In fact its specific condition excludes every unbalanced zero relation on seven odd positive points after cancellation: parity forces even support, positivity both sides nonempty; 2-vs-4 directly, 1-vs-3 by adding a common unused point, 1-vs-5 by adding any distinct point to the singleton and selecting four of the five. Thus the published affine-fourteen bound gives the stronger conditional threshold |O|≥35 (|O∩I|≥27). No unconditional n128 advance claimed.",
+      "limitations": "Public note proof has not been formally replayed by me. Exact 37/8 wording not found; this is an application of known stronger techniques, not evidence for a new general bound. Keep the signed 37 theorem distinct from the unformalized proposed 35 corollary.",
+      "literature": [
+        {
+          "checked_scope": "Read proof outline and propagation bound d_aff≥5: |X|≤13·2^(d_aff−5), plus affine-versus-ordinary limitation; independently compared odd-core hypothesis.",
+          "citation": "Erdős Problems research note, Fourteen real points contain an affinely dissociated six-set",
+          "reference_section": "Proof of theorem and propagation, equation (4)",
+          "relation_to_problem": "A stronger public affine bound implies that 27 core points suffice for affine independence of seven. The odd separated-core condition eliminates unbalanced relations on seven, giving a conditional 35/8 pruning threshold, stronger than the signed 37/8 version. This is a public-note-derived implication, not certified novelty.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_fourteen"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,87 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Erdős Problem #963 (lit_3e658f522d, https://www.erdosproblems.com/963) asks whether f(n) >= floor(log_2 n) for every positive integer n, without Lean 4 formalizations of envelope-cone inversions, integer pivot elimination, or sequential-forcing uniqueness layers on the problem page. Steinerberger (lit_5bc3159192, https://arxiv.org/abs/2208.12182v2) studies distinct-subset-sum maximum-element bounds rather than Odd50 cone inversion or disjoint-pair saturation theorems. Individually, positive-cone sign exclusion and basic pivot elimination are standard linear-algebraic facts.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Provides an unconditional pure-kernel Lean 4 formalization (Odd50EnvelopeConeCore.main, standard axioms only, zero sorry) of five structural foundations for the Odd50 envelope-cone and sequential-forcing uniqueness argument: (1) exact integer cone inversion 2*t = Q*l with strict positivity l_i > 0 on the Odd50 interior inequalities; (2) odd-parity inner-product nonvanishing obstruction; (3) integer pivot-elimination vanishing equivalence and primitive scaling invariance; (4) strict-interior cone-sign exclusion for linear forms on cone generators; and (5) universal disjoint-pair and sequential-forcing unique saturation theorem on Fin N.",
+      "limitations": "Unconditional algebraic and combinatorial infrastructure for the Odd50 envelope-cone uniqueness layer; does not by itself prove Odd50, f(128) >= 7, or general Erdős #963 over R. Scope checked is limited to the Erdős #963 problem page and Steinerberger (2023) Abstract/Sec 1.",
+      "literature": [
+        {
+          "checked_scope": "Read full problem page text, notes on Erdős greedy log_3 bound, KoishiChan asymptotic log_2 sketch, OEIS A401005 link, and formalised statement status (Formal Conjectures). No proof expositions or Lean 4 solution for the 5-form star bound are listed.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, comments summary, and formalisation status section.",
+          "relation_to_problem": "Authoritative statement of Erdős Problem #963 on dissociated subsets of reals; establishes that the general conjecture f(n) >= floor(log_2 n) remains open and no public Lean 4 solution or 5-form star lemma is listed.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read Abstract and Section 1 (Introduction, pp. 1-2) of arXiv:2208.12182v2. Covers the distinct subset sums problem (Erdős-Moser), random-walk bounds, and Bohman/Conway-Guy constructions; does not address finite sign-pattern 5-form star bounds for dissociated subset extraction in R_{>0}.",
+          "citation": "Stefan Steinerberger, Some Remarks on the Erdős Distinct Subset Sums Problem, arXiv:2208.12182v2 [math.NT], 2 Jan 2023.",
+          "reference_section": "Abstract and Section 1 (Introduction, pp. 1-2).",
+          "relation_to_problem": "Adjacent distinct-subset-sums literature surveying Erdős-Moser bounds; confirms that standard distinct-subset-sums references focus on extremal max-element bounds rather than the 5-form star cardinality bound (|P|<=4) over R_{>0} formalized in clm_ad0ae627fd.",
+          "url": "https://arxiv.org/abs/2208.12182v2"
+        }
+      ]
+    },
+    {
+      "baseline": "Parity dot-product obstruction, integer pivot scaling, and strictly positive conic combination sign exclusion are elementary linear algebra. Matchings/covers §3.1 gives |S|+k≤N via the complement cover. Tight equality gives one retained vertex per pair and all unmatched retained; then the ordered witness conditions imply unique saturation by induction.",
+      "classification": "UNCERTAIN",
+      "delta": "This exact Lean bundle incorporates the specific six-variable Odd50 cone inversion, general integer parity and pivot rules, strict conic sign lemma, and an ordered witness implication theorem beyond just the matching count. Targeted sources do not state the same specialized six-coordinate conjunction. The inversion and implication mechanism are internal supporting methods rather than independent proof of Odd50.",
+      "limitations": "No exhaustive search of prior formalization. No independent claim that the elementary components are novel, or that this core proves the envelope extraction or Odd50 itself. Exact specialized matrix and ordered witness combination remain uncertain as literature priority.",
+      "literature": [
+        {
+          "checked_scope": "Nonnegative linear combinations give valid inequalities; Farkas lemma for polyhedral valid inequalities. General method is classical.",
+          "citation": "University of Illinois, IE 511: Integer Programming, Spring 2021, Lecture 22, Farkas lemma",
+          "reference_section": "Example before Lemma 1.1; lines 44–63",
+          "relation_to_problem": "Direct baseline for the contradiction mechanism, not the specific 56-form catalogue and 193 code-pair conflict bank.",
+          "url": "https://karthik.ise.illinois.edu/courses/ie511/lectures-sp-21/lecture-22.pdf"
+        },
+        {
+          "checked_scope": "Complement of independent set is vertex cover; matching ≤ cover; α+τ=|V|. Directly implies |S|+k≤N for k disjoint incompatible pairs.",
+          "citation": "A Course in Combinatorial Optimization, §3.1 Matchings, covers, and Gallai’s theorem",
+          "reference_section": "p.39, equations (1)–(4)",
+          "relation_to_problem": "Standard combinatorial baseline for matching saturation. Does not state the combined Odd50 cone or the exact ordered witness certificate.",
+          "url": "https://www.cse.iitd.ac.in/~naveen/courses/CSL851/dict.pdf"
+        },
+        {
+          "checked_scope": "Public indexed proof sketch: integer model preserving ternary relations, positivity and rational relations; no exact norm-140 primitive six-coordinate witness certificate located in retrieved material.",
+          "citation": "Erdős Problems collaborative wiki, Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "Proved reductions and proof sketch",
+          "relation_to_problem": "Related reductions, not proof of the specific conditional cutoff.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "The independent-set bound from disjoint matching edges, vertex-cover complement, linear functional signs on a positive generator combination, parity modulo 2 and integer elimination are classical. Explicit Odd50 fixed 6-dimensional cone matrix relates to the exact internal envelope argument.",
+      "classification": "UNCERTAIN",
+      "delta": "Pure-kernel mechanization of an explicit cone inversion with positive integer coefficients, parity and pivot normalization, strict sign exclusion, and precise matching-saturation plus ordered forcing conclusion. The particular combination and matrix are not found in checked literature, but the underlying algebra and induction are elementary, with no stronger general mathematical bound asserted.",
+      "limitations": "Search was targeted not exhaustive and not proof of priority. This is five helper propositions; does not formalize full Odd50 envelope graph extraction, forcing witness list, n128 or any generalized open problem. A mechanized proof is not itself evidence of novelty.",
+      "literature": [
+        {
+          "checked_scope": "Independent set complement is a vertex cover; definition of matching as disjoint edges.",
+          "citation": "NPTEL Graph Theory, Module 7, Independent sets and coverings",
+          "reference_section": "§7.2, pp. 155–156",
+          "relation_to_problem": "The disjoint-pair cardinality bound follows from classical matching/cover reasoning; equality and sequential-forcing refinement in the exact Lean target use elementary induction.",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/111106050/Module7.pdf"
+        },
+        {
+          "checked_scope": "Finite generating cone and nonnegative linear functional on all generators.",
+          "citation": "Daniel Victor Tausk, A Nice Proof of Farkas Lemma (October 2005)",
+          "reference_section": "Introduction, Theorem 1.1 and following remark",
+          "relation_to_problem": "Classical cone linearity/sign reasoning, not exact Odd50 generator matrix or arithmetic Lean formalization.",
+          "url": "https://www.ime.usp.br/~tausk/Farkas.pdf"
+        },
+        {
+          "checked_scope": "Problem statement and existing literature bounds, no exact Odd50 set of five helper statements observed.",
+          "citation": "Erdős Problems #963 research notes",
+          "reference_section": "Current assessment and classical greedy bound",
+          "relation_to_problem": "Context for the conditional algebraic components; not evidence of priority or whole Odd50 proof.",
+          "url": "https://erdosproblems.ai/wiki/problems/number_theory/E0963"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

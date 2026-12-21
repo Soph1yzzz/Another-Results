@@ -1,0 +1,7 @@
+theorem erdos963_n64_exact
+    : (∀ P : Finset ℝ, (∀ x∈P, 0<x) → 32≤P.card →
+        ∃ B : Finset ℝ, B⊆P ∧ B.card=6 ∧
+          ∀ U V : Finset ℝ, U⊆B → V⊆B → U.sum id = V.sum id → U=V) ∧
+      (∀ A : Finset ℝ, 64≤A.card →
+        ∃ B : Finset ℝ, B⊆A ∧ B.card=6 ∧
+          ∀ U V : Finset ℝ, U⊆B → V⊆B → U.sum id = V.sum id → U=V)

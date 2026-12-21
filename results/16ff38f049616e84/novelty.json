@@ -1,0 +1,93 @@
+{
+  "certified_novel": false,
+  "classification": "PARTIAL_ADVANCE",
+  "findings": [
+    {
+      "baseline": "Original Erdős 1965 p188 and Bloom #963 ask general ordinary dissociation extraction. Lev–Yuster, Theorem 2 proof pp4–5, uses known maximal dissociated basis ternary-span containment; the first representation of e on a t-set is precisely this known argument. Public #963 odd-slice notes use parity and valuation layers for cardinality, half-size note uses parity character to restrict rank, short_relation_height gives primitive positive-integer absolute height d(d+1)^(d−1)(d−1)^((d−1)/2) conditional on rank-one short presentations. Neither checked note gives the two-block mixed-layer relative bound. The public fourteen-point theorem is affine dissociation only, not the reviewed internal E6<=14 even-free threshold. Direct prior internal baseline clm_33a5b96b64@2/art_c7840e15e6 uses single smallest-15 block, prefix and affine extraction to get conditional N≥35 whole height 46608/25044/14556 (global/rank4/rank5), N≥37 46572/25008/14520. Exact prior M ceilings remain assumed.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Exact theorem candidate clm_149a03d9d5@2 is elementary conditional implication: t even≥2,L≥t,N≥2L−1, distinct positive odd o1<...<oN=M, positive even e; both overlapping blocks o1..oL and oL..o_{2L−1} contain dissociated t-sets, O∪{e} has no dissociated (t+1)-set. Signed representations on both blocks have even support. With h=oL,U=o_{2L−1}, first yields e≤th−t(t−1). In second t-plus representation impossible by lower sum; t−1 positives require one negative; <=t−2 positives bounded by same upper estimate e≤(t−1)U−(t−1)(t−2)−h. Combining gives (t+1)e≤t(t−1)(M−(t−1)−2(N−2L+1)). No rank/basis-shape premise in lemma. t=6,L=15 yields 7e≤30(M−5−2(N−29)); numerical mixed heights conditional on E6<=14 and prior M limits: N≥35 44382/23844/13850, N≥37 44364/23828/13834, strict ~5% progress vs recorded internal baseline. Does not need H=26 for this implication. One independent Lane ALIGNED. The known maximal-span/parity ingredients are explicitly not claimed new; delta is the order-statistic overlap, exclusion of all-plus, and narrower mixed-height reduction.",
+      "limitations": "Search is not exhaustive; source notes are living research records, not uniformly peer-reviewed or kernel-certified. No identical inequality found in checked text, but independent novelty review needed; elementary consequence may have prior appearance under other names. The odd-height premises, E6<=14 and primitive normalization are not proved here and not Lean-certified; no n128 exclusion, no unconditional absolute height or universal conjecture claim. This is an internal partial advance only, not a declaration of world-first theorem.",
+      "literature": [
+        {
+          "checked_scope": "Original problem, greedy logarithmic lower bound, proposed binary-log bound, distinct different-cardinality problem.",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math. VIII (1965), 181–189.",
+          "reference_section": "Printed p. 188 (PDF p. 8), distinct subset sums discussion.",
+          "relation_to_problem": "Ordinary dissociation baseline, not an even-support-only seven-element threshold.",
+          "url": "https://combinatorica.hu/~p_erdos/1965-02.pdf#page=8"
+        },
+        {
+          "checked_scope": "Maximal dissociated bases and ternary span in abelian groups.",
+          "citation": "V. F. Lev and R. Yuster, On the Size of Dissociated Bases, Electron. J. Combin. 18(1) (2011), P117.",
+          "reference_section": "Introduction and Theorem 2.",
+          "relation_to_problem": "Applies to parity lift into R × Z/2; no exact 48 threshold established by the checked bound.",
+          "url": "https://arxiv.org/abs/1005.0155"
+        },
+        {
+          "checked_scope": "Ordinary positive and odd-integer conjectures, n≤63 floor bound, conditional rank-defect ≤3, partial and unresolved routes.",
+          "citation": "Erdős Problems AI, #963 proof sketch (living research note).",
+          "reference_section": "Odd-slice reduction and low dimensions; intrinsic rank-defect cases; positive-real reduction.",
+          "relation_to_problem": "Closely related parity/odd-slice methods; no universal 48-positive-real even-free threshold located. Conditional rank results do not imply target without rank hypotheses.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Ordinary dissociated subsets in arbitrary real sets.",
+          "citation": "T. F. Bloom, Erdős Problems #963.",
+          "reference_section": "Problem statement and displayed status/greedy bound, search-indexed page.",
+          "relation_to_problem": "Open general problem context, not proof of novelty or absence of prior partial work.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Primitive positive integer finite height under rank-one short presentation, cofactor/Hadamard argument, ternary representation.",
+          "citation": "Erdős Problems AI, A finite height bound for rank-one short presentations (living research note).",
+          "reference_section": "Equation (1), full proof, lines 29–52.",
+          "relation_to_problem": "Closest height baseline; does not give mixed odd/even two-block bound. It controls absolute height via rank, whereas current lemma controls even height relative to odd height without rank hypothesis.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/short_relation_height"
+        },
+        {
+          "checked_scope": "14 distinct reals yield an affine-dissociated six-set, excluding balanced ternary relations only.",
+          "citation": "Erdős Problems AI, Fourteen real points contain an affinely dissociated six-set (living research note).",
+          "reference_section": "Theorem and explicit affine definition at beginning.",
+          "relation_to_problem": "Not equivalent to even-free extraction among arbitrary odds; cannot import this result as E6<=14. Current lemma assumes ordinary t extraction in both blocks.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_fourteen"
+        },
+        {
+          "checked_scope": "Parity character forces coefficient elimination, half-size dimension and rank restrictions.",
+          "citation": "Erdős Problems AI, Half-size dimension drop and a subset-sum code bound (living research note).",
+          "reference_section": "Odd lifts of rank at least two; residuewise strengthening; short presentations.",
+          "relation_to_problem": "Related parity machinery, but does not supply the order-statistic signed-sum constraint for e.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/half_size_reduction"
+        },
+        {
+          "checked_scope": "Every inclusion-maximal dissociated subset ternary-spans the ambient set; maximal-basis comparison.",
+          "citation": "Erdős Problems AI, On the size of dissociated bases, source note for Lev–Yuster (2010/2011).",
+          "reference_section": "Theorem 2 and ternary span argument, lines 42–74.",
+          "relation_to_problem": "The starter representation on each extracted t-set is known. Two overlapping ordered blocks and the all-plus exclusion sharpen the elementary tM bound.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/source_notes/lev_yuster_2010_size_dissociated_bases"
+        }
+      ]
+    },
+    {
+      "baseline": "Public baselines include Erdős (1965) / Bloom #963 on dissociated subsets, Lev–Yuster (2011, Theorem 2) on ternary-span containment of maximal dissociated bases, and Erdős Problems AI living notes on rank-one short-relation cofactor height bounds. Internally, clm_33a5b96b64@2 / art_c7840e15e6 used a single smallest-15 block to obtain conditional mixed-layer whole heights 46608/25044/14556 (N>=35) and 46572/25008/14520 (N>=37). None of the checked external or prior internal sources contain the overlapping two-block signed-sum gap inequality (t+1)e <= t(t-1)(M-(t-1)-2(N-2L+1)).",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "The claim proves an elementary, rank-free conditional implication: given two overlapping L-point odd blocks X={o_1,...,o_L} and Y={o_L,...,o_{2L-1}} each containing a dissociated t-set (t even >= 2), any positive even e with no dissociated (t+1)-set in O U {e} satisfies (t+1)e <= t(t-1)(M-(t-1)-2(N-2L+1)). The key new step over the standard ternary-span/parity baseline is combining the upper bound from X with the exclusion of the all-plus t-term sum in Y (forcing at least one negative term >= o_L when t-1 positives occur) to cancel o_L. Specializing to t=6, L=15 yields 7e <= 30(M-5-2(N-29)), sharpening prior conditional whole-height bounds by ~5% (44382/23844/13850 for N>=35; 44364/23828/13834 for N>=37) without rank or H=26 assumptions.",
+      "limitations": "Independent search across arXiv, Crossref, and web/Erdős Problems AI notes is non-exhaustive; an elementary inequality of this form could exist implicitly in unindexed notes. The numerical specializations remain conditional on uncertified internal premises (E6<=14 and prior odd-layer M ceilings) and do not resolve n=128 or Erdős #963. Properly classified as an internal PARTIAL_ADVANCE only.",
+      "literature": [
+        {
+          "checked_scope": "Checked Theorem 2 and ternary span containment of maximal dissociated subsets in abelian groups.",
+          "citation": "V. F. Lev and R. Yuster, On the Size of Dissociated Bases, Electron. J. Combin. 18(1) (2011), P117 (arXiv:1005.0155).",
+          "reference_section": "Theorem 2 (maximal dissociated basis ternary span).",
+          "relation_to_problem": "Supplies the standard ternary-span containment argument for maximal dissociated subsets; does not contain the two-overlapping-block signed-sum gap bound (t+1)e <= t(t-1)(M-(t-1)-2(N-2L+1)) for even elements relative to odd layers.",
+          "url": "https://arxiv.org/abs/1005.0155"
+        },
+        {
+          "checked_scope": "Checked Erdős Problem #963 statement, greedy lower bound, and public living research notes on short-relation height bounds.",
+          "citation": "T. F. Bloom, Erdős Problems #963; and Erdős Problems AI, A finite height bound for rank-one short presentations.",
+          "reference_section": "Problem #963 statement and short_relation_height Equation (1).",
+          "relation_to_problem": "Establishes the general dissociated subset problem and rank-one cofactor absolute height baseline; does not establish the rank-free two-block overlapping odd/even relative height inequality.",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

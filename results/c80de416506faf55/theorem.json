@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For any property Good on finite integer sets and descending list xs, an initial Good set B0 strictly above xs extends to a Good B inside B0∪xs. Each rejected x has a witness prefix C⊆B consisting strictly of larger values, with not Good(insert x C). No hereditary assumption needed. This is a generic formal bridge for ternary/even-support envelopes, not the complete n64 theorem.",
+  "title": "Generic descending greedy extraction with strict-larger rejection witnesses"
+}

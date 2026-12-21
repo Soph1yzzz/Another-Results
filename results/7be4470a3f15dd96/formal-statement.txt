@@ -1,0 +1,8 @@
+theorem odd_ternary_zero_support_even_ge4 (n : ℕ) (z f : Fin n → ℤ)
+    (hp : ∀ i, 0 < z i) (ho : ∀ i, z i % 2 = 1)
+    (hinj : Function.Injective z)
+    (hf : ∀ i, f i = -1 ∨ f i = 0 ∨ f i = 1)
+    (hnz : ∃ i, f i ≠ 0)
+    (hs : ∑ i, f i * z i = 0) :
+    4 ≤ (Finset.univ.filter (fun i => f i ≠ 0)).card ∧
+      (Finset.univ.filter (fun i => f i ≠ 0)).card % 2 = 0

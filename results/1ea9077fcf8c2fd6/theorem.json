@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Conditional auxiliary proof candidate over five integers: assuming increasing positive odd basis, 33 explicit nonvanishing constraints and the disjunction of the 142 distinct primitive relations from exact six-column root [0,1,2,4,8,10], derive the 18-row root disjunction of the immutable Odd19 rank certificate. This checks filter logic only; derivation of the 142 raw alternatives from non-dissociation and nonzero constraints from the actual 19-label envelope remain separate.",
+  "title": "Odd19 certificate root disjunction: parity/order/nonzero filtering"
+}

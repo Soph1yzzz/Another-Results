@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every Finset A of real numbers with at least 32 elements contains a Finset B⊆A with exactly 5 elements and pairwise distinct subset sums, including the empty subset. This directly proves f(n)≥5 for 32≤n≤63 if kernel verified; uses known parity-layer route, not the archived sharp 28-real result. No claim of new mathematical discovery or general conjecture.",
+  "title": "Erdős #963 finite case n=32 in original distinct subset sums formulation"
+}

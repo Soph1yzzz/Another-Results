@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "If every x in a finite integer set X is positive and a signed sum of three increasing labels of B all strictly larger than x, with all signs ±1, then |X|≤choose(|B|,3).",
+  "title": "Counting distinct positive smaller signed triple values by basis triples"
+}

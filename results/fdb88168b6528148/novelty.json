@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public 8→5 affine extraction and propagation are established, and public 14→6 is stronger. Author's earlier extreme-sum residue bridge is signed but novelty unsettled.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact Lean composition of the extreme-sum bridge with known 8→5 extraction improves the previous internal formal threshold from 33 to 29 at t=7, with identical hypotheses. Not a best known unconditional mathematical bound; using the public stronger 14→6 result yields 27 after the same bridge.",
+      "limitations": "Only formalization progress and a useful hypothesis-specific statement; no claim of a new affine bound. Exact prior articulation of extreme-sum conditions uncertain, and 14 seed not formalized here.",
+      "literature": [
+        {
+          "checked_scope": "Claims 14→6 affine extraction and |X|≤13·2^(d−5) for affine dimension d≥5. Manual audit performed, no trusted Lean proof obtained for that source.",
+          "citation": "Erdős Problems research wiki, Fourteen real points contain an affinely dissociated six-set",
+          "reference_section": "Proof of theorem; propagation and exact limitation",
+          "relation_to_problem": "Stronger affine seed implies 27 for t=7 after same balanced-relation bridge; our 29 is not best known mathematical bound.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_fourteen"
+        },
+        {
+          "checked_scope": "Known 8→5 and binary affine extraction propagation.",
+          "citation": "Erdős Problems research wiki, Eight real points contain an affinely dissociated five-set",
+          "reference_section": "Main theorem; propagation",
+          "relation_to_problem": "Exact affine component of sharp8 residue result is known.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        }
+      ]
+    },
+    {
+      "baseline": "Known affine-eight 8→5 extraction and mod-2 affine recursion; public literature includes congruence class bounds, but exact arbitrary L,q,t extreme-sum condition not established by searches.",
+      "classification": "UNCERTAIN",
+      "delta": "Combines 7·2^(t−5) strict cardinality threshold with extreme adjacent cardinal sums to exclude unequal-size subset collisions. Independently tested 3,667 qualifying strict instances, including 2,346 outside previous threshold; no collisions. Signed Lean theorem establishes conditional result.",
+      "limitations": "No exhaustive literature search; known affine extraction is not novel. Does not settle n64/n128 or general conjecture.",
+      "literature": [
+        {
+          "checked_scope": "Known 8→5 affine extraction and congruence fiber cardinality bounds. Does not state exact extreme-sum hypothesis and arbitrary q,L,t threshold.",
+          "citation": "Plasma AI, Eight real points contain an affinely dissociated five-set",
+          "reference_section": "Eight-point theorem and proportional congruence range",
+          "relation_to_problem": "Direct baseline for sharpened residue extraction.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        },
+        {
+          "checked_scope": "Search-indexed theorem context and lemma statement: maximal dissociated set spans ambient set in signed cube.",
+          "citation": "On Unique Sums in Abelian Groups, Combinatorica (2023), Lemma 3",
+          "reference_section": "Additive dimension and maximal dissociated subset span",
+          "relation_to_problem": "Standard underlying maximal dissociation concept; does not identify exact ordered greedy Lean statement as new.",
+          "url": "https://link.springer.com/article/10.1007/s00493-023-00069-w"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Standard maximal dissociated basis signed span and descending greedy representation. Odd summands imply odd support parity, and a representation by only one strictly larger positive label is impossible.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact machine-checked support cardinality classification (3 or 5) for rejected odd label with at most five strictly larger nonzero odd basis labels. This is a formal adapter for the Odd19 extraction, not a standalone improvement of dissociation bounds.",
+      "limitations": "Elementary implication; exact prior formulation not found in nonexhaustive search. It does not bound the number of five-support representations without further geometric/counting lemmas. No novelty or full Odd19 claim.",
+      "literature": [
+        {
+          "checked_scope": "Search-indexed theorem context and lemma statement: maximal dissociated set spans ambient set in signed cube.",
+          "citation": "On Unique Sums in Abelian Groups, Combinatorica (2023), Lemma 3",
+          "reference_section": "Additive dimension and maximal dissociated subset span",
+          "relation_to_problem": "Standard underlying maximal dissociation concept; does not identify exact ordered greedy Lean statement as new.",
+          "url": "https://link.springer.com/article/10.1007/s00493-023-00069-w"
+        },
+        {
+          "checked_scope": "Indexed text explicitly states a maximal dissociated set spans A and adding an element outside signed sumset preserves dissociation.",
+          "citation": "Wolfram MathWorld, Dissociated Set (citing Tao and Vu 2006)",
+          "reference_section": "Maximal dissociated sets and signed span",
+          "relation_to_problem": "Contrapositive is the standard signed representation step.",
+          "url": "https://mathworld.wolfram.com/DissociatedSet.html"
+        },
+        {
+          "checked_scope": "Indexed statement explicitly invokes the identical parity and two-term exclusion principle in modular dissociation.",
+          "citation": "Erdős Problems wiki, Checked finite-group observations",
+          "reference_section": "Odd-support exclusion by parity and two-term exclusion by distinct signed classes",
+          "relation_to_problem": "Mathematical argument elementary and standard; six-label Lean formulation is reusable formal infrastructure, not a new result.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/finite_group_observations"
+        }
+      ]
+    },
+    {
+      "baseline": "Known signed-span greedy mechanism and parity exclusion of odd-support zero relations. Moving x to opposite side forces odd support in its representation; singleton impossible by strict descending inequality.",
+      "classification": "KNOWN",
+      "delta": "A small exact formal support-count lemma for at most five basis labels, immediate from known mechanisms; no new extraction threshold.",
+      "limitations": "Exact parameterized statement not identified verbatim in peer-reviewed literature; classification concerns elementary mathematical content, not formalization priority.",
+      "literature": [
+        {
+          "checked_scope": "Parity excludes odd-support zero relations on all-odd representatives; distinctness excludes two-term relations.",
+          "citation": "Checked finite-group observations",
+          "reference_section": "Odd-support exclusion by parity",
+          "relation_to_problem": "Target's odd representation is a zero relation after moving the rejected odd x to other side; parity and ordered singleton exclusion yield 3/5.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/finite_group_observations"
+        },
+        {
+          "checked_scope": "Maximal dissociated basis ternary spans every rejected element.",
+          "citation": "Problem 963 research overview",
+          "reference_section": "Greedy ternary span bound",
+          "relation_to_problem": "Standard underlying signed representation; exact descending 3/5 statement not explicitly identified in this source.",
+          "url": "https://erdosproblems.ai/wiki/problems/number_theory/E0963"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

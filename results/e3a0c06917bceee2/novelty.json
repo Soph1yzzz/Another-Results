@@ -1,0 +1,44 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Classical greedy ternary signed-sum covering and prior local envelope saturation; external n64 results concern existence/cardinality rather than this exact conditional labelwise bound.",
+      "classification": "UNCERTAIN",
+      "delta": "Lean proof upgrades exact 19-point saturation to all ten specific triple magnitude inequalities |u+v-w|<u and positivity, via full-cardinality filtered list. This supplies inequalities for sign chamber dispatcher.",
+      "limitations": "Conditional on normalized envelope hypotheses; not standalone full odd19 contradiction or n64 theorem. No exact prior labelwise match was established.",
+      "literature": [
+        {
+          "checked_scope": "Search-indexed theorem context and lemma statement: maximal dissociated set spans ambient set in signed cube.",
+          "citation": "On Unique Sums in Abelian Groups, Combinatorica (2023), Lemma 3",
+          "reference_section": "Additive dimension and maximal dissociated subset span",
+          "relation_to_problem": "Standard underlying maximal dissociation concept; does not identify exact ordered greedy Lean statement as new.",
+          "url": "https://link.springer.com/article/10.1007/s00493-023-00069-w"
+        },
+        {
+          "checked_scope": "Indexed text explicitly states a maximal dissociated set spans A and adding an element outside signed sumset preserves dissociation.",
+          "citation": "Wolfram MathWorld, Dissociated Set (citing Tao and Vu 2006)",
+          "reference_section": "Maximal dissociated sets and signed span",
+          "relation_to_problem": "Contrapositive is the standard signed representation step.",
+          "url": "https://mathworld.wolfram.com/DissociatedSet.html"
+        }
+      ]
+    },
+    {
+      "baseline": "Existing internal Odd19 envelope clm_4f0063ea2d@1 gives 5+10+4 saturation; previous sign-chamber work already uses strict triple bounds. Public #963 work studies ternary spanning and maximal dissociation, but exact triple saturation statement was not located.",
+      "classification": "UNCERTAIN",
+      "delta": "The contribution is an explicit signed formal derivation of each strict triple inequality using ten filtered magnitude/minimum slots. It is a direct consequence of existing internal envelope count and h3, not an independent proof of Odd19.",
+      "limitations": "Internal mathematical implication is elementary and already implicit; external chronology and exact formulation unresolved. No new theorem about arbitrary 19 odds asserted.",
+      "literature": [
+        {
+          "checked_scope": "Public argument identifies limitations of ternary span and optimal exchange and a seventeen-element example. No exact Odd19 triple-slot saturation theorem found.",
+          "citation": "Erdős Problems research wiki, Dissociated subsets: current argument",
+          "reference_section": "Odd five-basis maximum-sum obstruction",
+          "relation_to_problem": "Related methods, not evidence that this precise conditional lemma is externally new.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

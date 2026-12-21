@@ -1,0 +1,1 @@
+theorem crossing_sum_from_opposite_rays (a b c d s t : ℝ) (hs : 0 < s) (ht : 0 < t) (hdet : a*d ≠ b*c) : Real.sqrt ((a-c)^2+(b-d)^2) + Real.sqrt ((-s*a+t*c)^2+(-s*b+t*d)^2) < (1+s)*Real.sqrt (a^2+b^2) + (1+t)*Real.sqrt (c^2+d^2) ∧ Real.sqrt ((a+t*c)^2+(b+t*d)^2) + Real.sqrt ((c+s*a)^2+(d+s*b)^2) < (1+s)*Real.sqrt (a^2+b^2) + (1+t)*Real.sqrt (c^2+d^2)

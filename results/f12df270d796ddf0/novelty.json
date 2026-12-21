@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Classical Cramer's rule for 2x2 linear systems (OpenStax College Algebra 7.8; Murty Algorithmic Linear Algebra) with nonzero determinant.",
+      "classification": "KNOWN",
+      "delta": "Solve coefficients a,b uniquely from coordinates i,j via Cramer's rule and check every coordinate by multiplying through determinant. Exact equivalence is classical elementary linear algebra, useful as trusted component for rank-two archive. No mathematical novelty.",
+      "limitations": "Only rational span membership, not integer lattice saturation or completeness of graph classifications.",
+      "literature": [
+        {
+          "checked_scope": "Cramer's rule x=Dx/D,y=Dy/D with D≠0; directly determines two coefficients from two coordinates.",
+          "citation": "OpenStax, College Algebra, §7.8 Solving Systems with Cramer's Rule",
+          "reference_section": "7.8, system of two linear equations in two variables",
+          "relation_to_problem": "Classical linear algebra underlying rank-two rational row span test; no mathematical novelty.",
+          "url": "https://openstax.org/books/college-algebra/pages/7-8-solving-systems-with-cramers-rule"
+        },
+        {
+          "checked_scope": "Unique nonsingular square system solution from determinantal ratios; historical 1750 provenance.",
+          "citation": "K. G. Murty, Algorithmic Linear Algebra, determinant ratio formula",
+          "reference_section": "Cramer's rule, p. 53 of PDF",
+          "relation_to_problem": "Classical rank-two coefficient determination; our exact formal statement checks the remaining coordinates.",
+          "url": "https://public.websites.umich.edu/~murty/books/algorithmic_linear_algebra/soph1-2.pdf"
+        }
+      ]
+    },
+    {
+      "baseline": "OpenStax explicitly gives 2x2 Cramer determinant ratios with D≠0. Standard linear algebra notes equate membership in a span with consistency of the corresponding system. Choosing two independent rows and testing remaining equations proves the exact theorem over Q by the same field algebra.",
+      "classification": "KNOWN",
+      "delta": "No new mathematical theorem: direct cleared-denominator specialization of standard Cramer's rule and linear-system consistency, with an exact Lean declaration useful for verifying a finite rank-two algorithm.",
+      "limitations": "The specific Lean implementation may be newly written, but not a novel mathematical result; no claim of rank-exclusion theorem or research priority. Author reported UNCERTAIN, so hub may preserve uncertainty under disagreement.",
+      "literature": [
+        {
+          "checked_scope": "Given invertible 2x2 coefficient matrix, solution by determinant ratios; same numerator formulas and Δ≠0.",
+          "citation": "OpenStax, Algebra and Trigonometry 2e, §11.8 Solving Systems with Cramer's Rule",
+          "reference_section": "Cramer's Rule for 2×2 Systems",
+          "relation_to_problem": "Direct standard prior result; solve the chosen two coordinates and multiply remaining row equations by Δ.",
+          "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/11-8-solving-systems-with-cramers-rule"
+        },
+        {
+          "checked_scope": "Augmented system consistent iff target vector is linear combination of matrix columns.",
+          "citation": "W. Gunther, Carnegie Mellon University linear algebra lecture notes, 2014",
+          "reference_section": "Span and consistency theorem, p.2",
+          "relation_to_problem": "Together with Cramer rule directly implies exact rational span membership theorem; rational field proof uses identical algebra.",
+          "url": "https://www.math.cmu.edu/~wgunther/241/m14/notes/week1/5.pdf"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Under increasing basis a<b<c<d<e, a positive x<a represented by all five ±1 signs equals the magnitude of one of the sixteen signed forms with at most two plus signs; that representative lies strictly between −a and a. Exact bridge to the Odd19 five-term saturation theorem.",
+  "title": "Canonical sixteen forms for a full-support five-term signed magnitude"
+}

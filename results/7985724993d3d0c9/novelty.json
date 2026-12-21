@@ -1,0 +1,44 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Finite torsion-free group subsets embed in integers, even as Freiman isomorphisms of any specified finite order (Tao Lemma 2.4). Rational linear approximation in the finite-dimensional span gives an ordered positive model.",
+      "classification": "UNCERTAIN",
+      "delta": "Signed Lean proof explicitly constructs a rational-linear map on ℝ over ℚ positive on finite points and positive pair differences, then clears denominators to produce an order-preserving positive integer model. Preserves rational zero relations in the forward direction without a finite coefficient bound.",
+      "limitations": "Likely standard rationalization argument; no novelty claim. Does not assert injectivity of global map, exact reflection of all zero relations, or the dissociated subset conjecture.",
+      "literature": [
+        {
+          "checked_scope": "Search excerpt states finite subset of torsion-free abelian group admits Freiman isomorphism into integers.",
+          "citation": "Terence Tao, Additive Combinatorics Lecture Notes, Lemma 2.4",
+          "reference_section": "Lemma 2.4",
+          "relation_to_problem": "Classical integer embedding; our construction additionally preserves order/positivity on real inputs and all vanishing rational relations.",
+          "url": "https://www.math.cmu.edu/users/af1p/Teaching/AdditiveCombinatorics/Tao.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "baseline": "Classical finite Freiman integer model principle, and order-preserving modeling via rational points in a rational subspace. The exact global Q-linear map arises by rationally approximating values on a Hamel basis with a finite positivity margin.",
+      "classification": "KNOWN",
+      "delta": "Formalized finite positive and ordered integer model via a Q-linear map plus denominator clearing; no new mathematical integer-model theorem asserted. Nonzero relations are preserved only if explicitly included among finite constraints, while zeros are preserved by linearity.",
+      "limitations": "Public source excerpts, not exhaustive proof comparison or novelty of Lean code. Does not establish the downstream dissociation theorem.",
+      "literature": [
+        {
+          "checked_scope": "Search excerpt explicitly states finite real sets admit integer Freiman isomorphisms of any fixed order",
+          "citation": "Nguyen and Vu, Optimal inverse Littlewood–Offord theorems, section on Freiman isomorphism",
+          "reference_section": "p. 11",
+          "relation_to_problem": "Standard real-to-integer finite additive modeling, though exact positivity/order differs.",
+          "url": "https://people.math.osu.edu/nguyen.1261/cikk/optimalILO-final.pdf#page=11"
+        },
+        {
+          "checked_scope": "Abstract and indexed PDF excerpt describe finite real-to-integer order-preserving modeling and rational approximation in rational subspace",
+          "citation": "Sharp order-preserving integer models for short additive equalities, arXiv:2609.08915",
+          "reference_section": "Abstract; indexed p.23 discussion",
+          "relation_to_problem": "Prior model principle and stronger bounded relation preservation, no need to claim new classical modeling.",
+          "url": "https://arxiv.org/abs/2609.08915"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,59 @@
+theorem Odd15DagBitmaskBridge.dag_and_bitmask_bridge :
+    (∀ {σ α : Type} (Actual Domain : σ → α → Prop)
+        (nodes : List (σ × List (Option (σ × (α → α)) × (α → Prop)))),
+      (∀ p ∈ nodes, ∀ cl ∈ p.2,
+        match cl.1 with
+        | none => ∀ m, Domain p.1 m → Actual p.1 m → ¬ cl.2 m
+        | some (c, f) =>
+            ∀ m, Domain p.1 m → Actual p.1 m → cl.2 m → Domain c (f m) ∧ Actual c (f m)) →
+      (∀ (pre : List (σ × List (Option (σ × (α → α)) × (α → Prop))))
+          (node : σ × List (Option (σ × (α → α)) × (α → Prop)))
+          (post : List (σ × List (Option (σ × (α → α)) × (α → Prop)))),
+        nodes = pre ++ node :: post →
+        ∀ cl ∈ node.2, ∀ c f, cl.1 = some (c, f) → c ∈ pre.map Prod.fst) →
+      (∀ p ∈ nodes, ∀ m, Domain p.1 m → ∃ cl ∈ p.2, cl.2 m) →
+      ∀ p ∈ nodes, ∀ m, Domain p.1 m → ¬ Actual p.1 m) ∧
+    (∀ (n : Nat) (S : Finset (Fin n)),
+      ∃ m : Nat, m < 2 ^ n ∧ Finset.univ.filter (fun i : Fin n => m.testBit i.val = true) = S) ∧
+    (∀ (n m₁ m₂ : Nat),
+      (∀ j, n ≤ j → m₁.testBit j = false) →
+      (∀ j, n ≤ j → m₂.testBit j = false) →
+      Finset.univ.filter (fun i : Fin n => m₁.testBit i.val = true) =
+        Finset.univ.filter (fun i : Fin n => m₂.testBit i.val = true) →
+      m₁ = m₂) ∧
+    (∀ (n m req : Nat), (∀ j, n ≤ j → req.testBit j = false) →
+      ((m &&& req) = req ↔
+        Finset.univ.filter (fun i : Fin n => req.testBit i.val = true) ⊆
+          Finset.univ.filter (fun i : Fin n => m.testBit i.val = true))) ∧
+    (∀ (n m forbid : Nat), (∀ j, n ≤ j → forbid.testBit j = false) →
+      ((m &&& forbid) = 0 ↔
+        Disjoint (Finset.univ.filter (fun i : Fin n => forbid.testBit i.val = true))
+          (Finset.univ.filter (fun i : Fin n => m.testBit i.val = true)))) ∧
+    (∀ (n m kill : Nat),
+      Finset.univ.filter (fun i : Fin n => (m &&& (m ^^^ kill)).testBit i.val = true) =
+        Finset.univ.filter (fun i : Fin n => m.testBit i.val = true) \
+          Finset.univ.filter (fun i : Fin n => kill.testBit i.val = true)) ∧
+    (∀ (n m add : Nat),
+      Finset.univ.filter (fun i : Fin n => (m ||| add).testBit i.val = true) =
+        Finset.univ.filter (fun i : Fin n => m.testBit i.val = true) ∪
+          Finset.univ.filter (fun i : Fin n => add.testBit i.val = true)) ∧
+    (∀ (n : Nat) (Actual Bad : Nat → Finset (Fin n) → Prop)
+        (nodes : List (List (Nat × Nat × Nat × Option Nat))),
+      (∀ idx, idx < nodes.length → ∀ cl ∈ nodes.getD idx [],
+        cl.1 < 2 ^ n ∧ cl.2.1 < 2 ^ n ∧ cl.2.2.1 < 2 ^ n ∧
+        match cl.2.2.2 with
+        | none =>
+            ∀ M : Finset (Fin n), Bad idx M → Actual idx M →
+              Finset.univ.filter (fun i : Fin n => cl.1.testBit i.val = true) ⊆ M →
+              Disjoint (Finset.univ.filter (fun i : Fin n => cl.2.1.testBit i.val = true)) M → False
+        | some c =>
+            c < idx ∧
+            ∀ M : Finset (Fin n), Bad idx M → Actual idx M →
+              Finset.univ.filter (fun i : Fin n => cl.1.testBit i.val = true) ⊆ M →
+              Disjoint (Finset.univ.filter (fun i : Fin n => cl.2.1.testBit i.val = true)) M →
+              Bad c (M \ Finset.univ.filter (fun i : Fin n => cl.2.2.1.testBit i.val = true)) ∧
+              Actual c (M \ Finset.univ.filter (fun i : Fin n => cl.2.2.1.testBit i.val = true))) →
+      (∀ idx, idx < nodes.length → ∀ m : Nat, m < 2 ^ n →
+        Bad idx (Finset.univ.filter (fun i : Fin n => m.testBit i.val = true)) →
+        ∃ cl ∈ nodes.getD idx [], (m &&& cl.1) = cl.1 ∧ (m &&& cl.2.1) = 0) →
+      ∀ idx, idx < nodes.length → ∀ M : Finset (Fin n), Bad idx M → ¬ Actual idx M)

@@ -1,0 +1,9 @@
+theorem cyclic_quad_crossing_sums_coordinate (L : ℝ → ℝ → ℝ → ℝ → ℝ)
+    (hL : ∀ x y u v : ℝ, L x y u v = Real.sqrt ((u-x)^2+(v-y)^2))
+    (ax ay bx bY cx cy dx dy : ℝ)
+    (hABC : 0 < (bx-ax)*(cy-ay)-(bY-ay)*(cx-ax))
+    (hABD : 0 < (bx-ax)*(dy-ay)-(bY-ay)*(dx-ax))
+    (hACD : 0 < (cx-ax)*(dy-ay)-(cy-ay)*(dx-ax))
+    (hBCD : 0 < (cx-bx)*(dy-bY)-(cy-bY)*(dx-bx)) :
+    L ax ay bx bY + L cx cy dx dy < L ax ay cx cy + L bx bY dx dy ∧
+    L ax ay dx dy + L bx bY cx cy < L ax ay cx cy + L bx bY dx dy

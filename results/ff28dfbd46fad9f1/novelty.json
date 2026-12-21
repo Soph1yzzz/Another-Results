@@ -1,0 +1,73 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public affine_fourteen proof (last paragraph of proof of theorem, line 73), uses exactly compatible triples and parity to exclude 3+1 and 3+3 support, and pair-sum/difference disjointness for 2+2. The earlier affine_eight note supplies the same parity-coloring mechanism.",
+      "classification": "KNOWN",
+      "delta": "Lean explicitly enumerates possible ternary signs and proves the exact six-point local implication; not new mathematical theorem.",
+      "limitations": "Does not establish full affine14 or ordinary dissociation; assumes existence of compatible triples.",
+      "literature": [
+        {
+          "checked_scope": "Compared exact positive additive radius triples, odd center gap, avoided ratios, disjoint sum sets, fallback shared maximum to lines 52–58.",
+          "citation": "Fourteen real points contain an affinely dissociated six-set",
+          "reference_section": "Compatible triples in parity-separated hexagons, equation (3), paragraphs preceding shared-maximum construction",
+          "relation_to_problem": "Exact prior argument is present; this is a Lean formalization of known intermediate dichotomy, not new mathematics.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_fourteen"
+        },
+        {
+          "checked_scope": "Read public note; compared exact conditional target.",
+          "citation": "Eight real points contain an affinely dissociated five-set",
+          "reference_section": "Equation (2), unit class corollaries (3), endpoints",
+          "relation_to_problem": "Affine extraction bound 7*2^(d-4) provides closely related ingredient. No independent novelty asserted for the intersection extension.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        }
+      ]
+    },
+    {
+      "baseline": "The public affine-fourteen note, final theorem proof, explicitly shows mixed parity compatible triples exclude all balanced ternary relations by pair-sum/difference incompatibility, parity excluding 3+1 and six-term support, and cardinality excluding internal quadruples. The current-argument note corroborates this as a summary of the same development, not an independent proof.",
+      "classification": "KNOWN",
+      "delta": "The standalone Lean theorem uses parity of both coefficient triples to restrict each to zero or exactly two nonzero terms and checks the 16 support branches. This is the exact already-public local argument, abstracted away from the source hexagon selection, not a new bound or new mathematical proof technique.",
+      "limitations": "The sources are public research notes from the same development rather than independent peer-reviewed papers. Exact claim is affine dissociation only; no upgrade to ordinary dissociation, proof of full affine14, or f(128)≥7 is inferred.",
+      "literature": [
+        {
+          "checked_scope": "Read the explicit compatibility lemma and final assembly: selected triples exclude mixed 2+2 additive quadruples via pair-sums/differences, 3+1 and six-term relations via parity, and internal quadruples by cardinality.",
+          "citation": "Fourteen real points contain an affinely dissociated six-set — Erdős Problems research notes",
+          "reference_section": "Compatible triples in parity-separated hexagons; Proof of the theorem",
+          "relation_to_problem": "Exact candidate abstracts the final local assembly from hexagon-specific selection; proof uses the same balanced support classification. Does not establish ordinary dissociation.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_fourteen"
+        },
+        {
+          "checked_scope": "Read overview confirming compatible triples exclude additive quadruples and parity excludes balanced six-term relations; summary of same public development, not an independent proof source.",
+          "citation": "Dissociated subsets: current argument — Erdős Problems research notes",
+          "reference_section": "Strongest current universal argument",
+          "relation_to_problem": "Corroborates local argument in affine14 and distinction between affine and ordinary dissociation.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "T. F. Bloom's Erdős Problem #963 page (erdosproblems.com/963) documents the open problem on dissociated subsets of n reals and Erdős's 1965 greedy bound, while Zixuan He's Dec 2026 Zenodo preprint (records/24797574) reports f(64) >= 6 (31 positive reals / 63 reals). The author attributes the exact six-point compatible-triple parity-separation implication to prior public notes at erdosproblems.ai/wiki/research/erdos_963/affine_fourteen and affine_eight.",
+      "classification": "UNCERTAIN",
+      "delta": "The candidate formalizes a local six-point implication in Lean 4 (ruling out balanced ternary relations via parity separation and pair-sum/difference disjointness for compatible triples). Because the two erdosproblems.ai wiki pages cited by the author (affine_fourteen and affine_eight) are not accessible via our independent web search/browse tools, we cannot directly verify line-by-line overlap against those notes and therefore conservatively classify novelty as UNCERTAIN while noting the author's own KNOWN assessment and that this is a local helper lemma rather than a standalone bound for Erdős #963.",
+      "limitations": "Independent verification of erdosproblems.ai/wiki/research/erdos_963/affine_fourteen and affine_eight was not possible because those pages are inaccessible to our retrieval tools; only erdosproblems.com/963 and the Zenodo record abstract were directly inspected. The candidate assumes compatible triples and does not prove full affine14 or ordinary dissociation bounds.",
+      "literature": [
+        {
+          "checked_scope": "Problem statement, Erdős (1965) p. 188 citation, greedy bound, and open status of f(n) >= floor(log_2 n) and the n=128, k=7 case.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős, Extremal problems in number theory, 1965, p. 188)",
+          "reference_section": "Problem statement and background notes",
+          "relation_to_problem": "Authoritative statement of Erdős Problem #963 on dissociated subsets of n real numbers; n=128, k=7 remains open.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Zenodo record metadata and reported bounds for k=6 (17 odd integers, 31 positive reals, 63 reals for dissociation dimension <= 5); does not cover k=7 or odd-layer exclusion for n=128.",
+          "citation": "Zixuan He (2026), A six-element dissociated subset of any 64 distinct real numbers, Zenodo preprint (24797574)",
+          "reference_section": "Abstract and main bounds for k=6",
+          "relation_to_problem": "Establishes the prior n=64, k=6 threshold via odd/even parity splitting; does not address k=7 or bounded odd-layer exclusion for |O| >= 37.",
+          "url": "https://zenodo.org/records/24797574"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

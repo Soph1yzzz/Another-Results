@@ -1,0 +1,65 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Previously checked Plasma AI graded pivot certificate and L212 establish ratio-two odd positive bound |O|<3*2^(d−1), at d≤6 giving |O|≤95. Known affine-pivot mechanism excludes balanced relations; known unit-congruence extension for even q≥4 does not cover q=2,t=7.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Exact Lean verified candidate gives d≤6 ⇒ |O|≤32 in ratio≤2 interval. Direct proof excludes imbalanced ternary relations on seven selected labels using parity, at most two labels on smaller side, and strict positivity/distinctness at equality. Signed evidence ev_eedbda8a726c; general mathematical statement previously registered as clm_bf3b439954.",
+      "limitations": "A relative improvement to the checked baseline, not established priority. Underlying binary pivot is known; no exhaustive literature search, cited notes not all peer reviewed; independent general novelty review UNCERTAIN. Not full n128 or sharpness. Lean verification and Lane alignment do not themselves certify novelty.",
+      "literature": [
+        {
+          "checked_scope": "Known dyadic pivot mechanism and exclusion of balanced relations; ratio-two odd bound |O|<3*2^(d−1), not independent review.",
+          "citation": "Graded pivot certificates (Plasma AI, author-recorded)",
+          "reference_section": "Graded pivot lemma and special cases",
+          "relation_to_problem": "Known dyadic pivot mechanism and exclusion of balanced relations; ratio-two odd bound |O|<3*2^(d−1), not independent review.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/pivot_certificates"
+        },
+        {
+          "checked_scope": "For odd ratio-two sets d≤6 implies |O|<96; for general positive ratio≤4/3 d≤6 implies |P|≤63. Uses aggregate relation imbalance rather than finite-support count.",
+          "citation": "Dissociation bounds from aspect ratio and coefficient imbalance (L212)",
+          "reference_section": "Statement, q/theta specialized bound",
+          "relation_to_problem": "For odd ratio-two sets d≤6 implies |O|<96; for general positive ratio≤4/3 d≤6 implies |P|≤63. Uses aggregate relation imbalance rather than finite-support count.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        },
+        {
+          "checked_scope": "Known unit-residue affine-coherence bound |O|≤2^(d−1) when q even≥4 and d≤q+1; no interval bound needed, distinct regime and overlaps our L≤0 case.",
+          "citation": "One more dimension in the unit-congruence bound",
+          "reference_section": "Extension theorem",
+          "relation_to_problem": "Known unit-residue affine-coherence bound |O|≤2^(d−1) when q even≥4 and d≤q+1; no interval bound needed, distinct regime and overlaps our L≤0 case.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős #963 general open question, greedy signed span, Plasma AI L212 author-recorded unreviewed ratio-two odd-set bound n<3*2^(d-1); their graded pivot and residue-tree extractors closely overlap in spirit.",
+      "classification": "UNCERTAIN",
+      "delta": "Signed exact 33 odd labels in [m,2m] => dissociated seven improves the numeric sufficient threshold 96 derived from L212 for seven, by separately bounding short-support imbalance and extracting balanced-relation-free seven. L212 applies arbitrary size; this is fixed-size. No exact 33 threshold matching located.",
+      "limitations": "External L212 is tier 0, not certified; search coverage incomplete. Numeric comparison is not proof of priority/novelty. No unrestricted n128 claim. Same broader parity-tree method already appears in related work.",
+      "literature": [
+        {
+          "checked_scope": "Odd positive integers ratio <=2; claim n<3*2^(d-1). More general coefficient sum gap q and aspect ratio 1+theta bound. Independently unreviewed per source.",
+          "citation": "Plasma AI / Erdős Problems research wiki, L212 Dissociation bounds from aspect ratio and coefficient imbalance (author-recorded tier 0)",
+          "reference_section": "Statement lines 42–44; Argument and verification lines 49–55",
+          "relation_to_problem": "For d<=6 gives n<96, hence guarantees seven only for n>=96, whereas exact signed 33 case is stronger at fixed d=7. Same residue/pivot field and related methods; not proof of novelty.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        },
+        {
+          "checked_scope": "Binary residue tree pivot with distinct 2-adic differences excludes balanced relations, graded pivot budget and averaging for unbalanced relations.",
+          "citation": "Erdős Problems, Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "The route; averaging step",
+          "relation_to_problem": "Exact prior proof mechanism for balanced case, and closely related bounded ratio result; short support imbalance count is distinct but not established novel.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Indexed evidence includes odd progression dissociation numbers through five parameters and some finite examples; no exact P* pool or rank-conditioned determinant cutoffs located.",
+          "citation": "Erdős Problems AI research wiki: sharp dissociated-subset bound, Evidence",
+          "reference_section": "Odd progressions and exhaustive dissociation examples",
+          "relation_to_problem": "Related computational dissociation baseline, not evidence of priority or independent verification.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/evidence"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

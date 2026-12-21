@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Tao Lecture Notes Lemma 2.4 supplies arbitrary-order Freiman isomorphism from finite subsets of torsion-free abelian groups to integers via large-base encoding. Adjoin zero, choose order at least family length, and compare positive/negative supports. Also Combinatorica Ruzsa Bi-Sidon Prop.1 employs the same large-weight method; repeated labels are treated by the same map.",
+      "classification": "KNOWN",
+      "delta": "A machine-checkable self-contained specialization to arbitrary finite indexed real families, using finite rational span, common denominator of a rational matrix and explicit signed-digit uniqueness. It covers all ternary relations at once. The exact Lean candidate has passed precheck; independent trusted proof job queued separately. No new mathematical result claimed.",
+      "limitations": "No positivity, gcd normalization, or explicit height guarantee for the model. This is a component of source archive_ec8d76d6e17b449c9ba8fb571b59c20a, not full formalization or full n128 result.",
+      "literature": [
+        {
+          "checked_scope": "Torsion-free finite sets admit Freiman isomorphism into integers. Proof constructs large-base sum of integer coordinates and excludes digit carries.",
+          "citation": "T. Tao, Additive Combinatorics Lecture Notes 1–5, Lemma 2.4.",
+          "reference_section": "Lemma 2.4 and its proof, pp. 4–5",
+          "relation_to_problem": "Same classical method; adjoin zero to compare unequal-length sums and choose sufficient order. Our exact ternary statement and Lean proof are a specialized formal implementation, not a new mathematical theorem.",
+          "url": "https://www.math.cmu.edu/users/af1p/Teaching/AdditiveCombinatorics/Tao.pdf#page=5"
+        },
+        {
+          "checked_scope": "Freiman embedding of finite subsets of torsion-free abelian groups into integers by large weights on integer coordinates.",
+          "citation": "Ruzsa’s Problem on Bi-Sidon Sets, Combinatorica (2025), Proposition 1.",
+          "reference_section": "Proposition 1 and proof",
+          "relation_to_problem": "Confirms standard finite integer-model technique. This article treats Freiman embeddings; Tao notes give arbitrary-order relation equivalence, directly covering our ternary case.",
+          "url": "https://link.springer.com/article/10.1007/s00493-025-00151-5"
+        }
+      ]
+    },
+    {
+      "baseline": "Tao, Lemma 2.4, gives rational span lattice then large-base integer coordinate encoding for arbitrary Freiman order. Nathanson Theorems 3–4 establish linear-form isomorphism from finite real sets to integer sets via rational constraints; pad unequal-length sums by adjoining zero and recenter. Choose order at least the number of distinct labels; repeated indexed values simply reuse their integer image.",
+      "classification": "KNOWN",
+      "delta": "Candidate formalizes explicit finite-dimensional Q span, matrix denominator clearing and bounded signed-digit encoding, exactly implementing the classical finite transfer of ternary zero relations for indexed real families. Useful formal infrastructure but no novel mathematical theorem.",
+      "limitations": "No positivity of integer labels or magnitude height bound; upstream absolute-value/sign normalization and final n128 conclusion are not this claim. No independent local Lean replay in this novelty review.",
+      "literature": [
+        {
+          "checked_scope": "Any finite subset of torsion-free abelian group admits any fixed-order Freiman isomorphism to integers by rational coordinate lattice and base-M positional encoding; adjoining 0 permits padding unequal-length positive/negative sums.",
+          "citation": "T. Tao, Additive Combinatorics lecture notes, Lemma 2.4.",
+          "reference_section": "Lemma 2.4, p.5, proof using base-M integer coordinate embedding",
+          "relation_to_problem": "Exact classical positional encoding method and more general finite relation model.",
+          "url": "https://www.math.cmu.edu/users/af1p/Teaching/AdditiveCombinatorics/Tao.pdf"
+        },
+        {
+          "checked_scope": "Classical Freiman embedding for finite torsion-free subset by rapidly growing integer coordinate weights; proposition states Freiman embedding not necessarily reverse relation implication, so Tao is the stronger exact baseline.",
+          "citation": "J. Pach and D. Zakharov, Ruzsa’s Problem on Bi-Sidon Sets, Combinatorica 45:26 (2025), Proposition 1.",
+          "reference_section": "Proposition 1, p.4",
+          "relation_to_problem": "Independent published use of same coordinate separation technique.",
+          "url": "https://real.mtak.hu/221002/1/s00493-025-00151-5.pdf"
+        },
+        {
+          "checked_scope": "Finite real sets admit integer models preserving a chosen linear-form equality, including bounded additive sum relations. Adjoin zero and recenter its image to preserve signed sums of unequal lengths. Rational linear-system proof is an alternative to coordinate encoding.",
+          "citation": "M. B. Nathanson, MSTD sets and Freiman isomorphisms, Theorems 3–4.",
+          "reference_section": "Theorems 3–4, pp.193–196, rational-coefficient linear-form isomorphisms",
+          "relation_to_problem": "Classical exact existence of finite integer relation model; confirms real-to-integer transfer is not new.",
+          "url": "https://www.theoryofnumbers.com/melnathanson/pdfs/nath2018-176.pdf"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

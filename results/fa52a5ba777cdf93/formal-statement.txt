@@ -1,0 +1,10 @@
+theorem hex_radius_dichotomy (r s p q g : ℤ)
+    (hr : 0 < r) (hrs : r < s) (hp : 0 < p) (hpq : p < q) (hg : 0 < g)
+    (hgo : g % 2 = 1) :
+    (∃ u v : ℤ, (u = r ∨ u = s ∨ u = r+s) ∧
+      (v = p ∨ v = q ∨ v = p+q) ∧
+      u ≠ v ∧ u ≠ 2*v ∧ 2*u ≠ v ∧
+      (∀ x y : ℤ, (x = -u ∨ x = 0 ∨ x = u) →
+        (y = g-v ∨ y = g ∨ y = g+v) → x ≠ y)) ∨
+    ((r+s = p ∨ r+s = q ∨ r+s = p+q) ∨
+      (p+q = r ∨ p+q = s ∨ p+q = r+s))

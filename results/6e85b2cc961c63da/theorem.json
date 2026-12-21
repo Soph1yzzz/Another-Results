@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Euclidean plane metric; ten distinct extreme vertices in cyclic strictly convex order (no three collinear).\",\"Computer-assisted proof candidate using exact finite-domain OR-Tools CP-SAT 9.14.6206 (two independent encodings: 5-subset pigeonhole and explicit sorted radii); full proof not yet Lean-verified.\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every strictly convex decagon in the Euclidean plane has a vertex seeing at least 5 (= floor(10/2)) distinct distances to the other nine vertices (settling the n=10 case of Erdős Problem #982; regular decagon shows tightness). More strongly, no total preorder on the 45 unordered pairs of 10 cyclically ordered vertices satisfying only (C1) the four monotone order consequences of the strict crossing-sum inequalities on every cyclic quadruple and (C4) the 3-angle >= 60 deg strict convexity obstruction at every vertex can have at most 4 distinct incident ranks at every vertex. Verified INFEASIBLE by OR-Tools CP-SAT 9.14.6206 under two independent encodings (5-subset pigeonhole: 5.257s; explicit nondecreasing 4-radii: 12.019s), with positive controls (n=9, <=4: OPTIMAL; n=10, <=5: OPTIMAL). General n>=12 not claimed.",
+  "title": "Erdős #982 n=10: pure-order crossing-sum + 3-angle >=60° convexity obstruction gives exact CP-SAT UNSAT"
+}

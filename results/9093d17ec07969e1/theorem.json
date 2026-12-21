@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For any six strictly ascending positive integers b1,...,b6, if b1+b2+b3+b4-2b5=0 and b3+2b5-b6=0, then |b6-b1-b2|>=b1. Thus the specific greedy rejection form 16, requiring |b6-b1-b2|<b1, cannot occur in this plane. This formalizes only the terminal analytic contradiction, not the modular finite enumeration or full archived rank-two claim.",
+  "title": "Terminal ordered-integer contradiction for unique rank-two modular witness plane"
+}

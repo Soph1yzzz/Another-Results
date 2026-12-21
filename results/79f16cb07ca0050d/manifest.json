@@ -1,0 +1,19 @@
+{
+  "dependency_closure_verified": false,
+  "files": {
+    "README.md": "1719bf030bd8a8fbd716f04b64f57f34caf6393b9c54c3b587e84c52c882e613",
+    "certification.json": "cfa357c360e43d82e9f6f69e9d93579ef1187c0aa8a86218aeac6ff41ff4bdaf",
+    "dependencies.json": "5769e1bf49599eca74ef6f47b20b93a939c09d75b983a32df0e91ea6cd3b256d",
+    "formal-statement.txt": "d4530e97a2c3a171e8b63b5f605ad4e8cc3607d4999c721a763794734c53f1fe",
+    "novelty.json": "cbb2234a4b37f73351130b61dbac02a6365e8e9d603932a121e70def1f2a1c61",
+    "proof.lean": "29cb25b792fbb63fe82e70216a2717b0d0a1e5a49be8883fad075bf86c2b4f93",
+    "proof.md": "29cb25b792fbb63fe82e70216a2717b0d0a1e5a49be8883fad075bf86c2b4f93",
+    "theorem.json": "e3feb7f82b1694e37e5dcc92ecc345889bc8be78c1547126dc93e54fea8dac14"
+  },
+  "format": 1,
+  "has_dependency_pins": false,
+  "license_reviewed": false,
+  "omitted_attachments": [],
+  "reproduction_verified": false,
+  "scope": "review package only"
+}

@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Standard counting of ternary coefficient patterns modulo global sign, in the established dissociated-set signed-dependence framework (Erdős #963 proof sketch and previously registered odd-reflection source). For support size 4 or 6 the number of canonical patterns is binom(6,4)*2^3+binom(6,6)*2^5=152.",
+      "classification": "KNOWN",
+      "delta": "Exact formal disjunction enumerates those rows. Independently extracted all row coefficient vectors from the theorem statement and enumerated all 3^6 ternary vectors: exactly 152 unique rows, no missing or extra vectors. The implementation is useful as an adapter, not a new mathematical theorem.",
+      "limitations": "The 152 rows are raw possibilities, not reduced envelope constraints; no contradiction or bound follows without further assumptions. Exact Lean source verification is separate.",
+      "literature": [
+        {
+          "checked_scope": "Retrieved exact statement: odd-support relations excluded by parity, two-term relations excluded by distinctness and positivity.",
+          "citation": "Dissociated subsets: current argument",
+          "reference_section": "2-adic valuation layers; three distinct positive odd integers dissociated",
+          "relation_to_problem": "This is exactly the elementary support restriction underlying odd19 clause extraction; formal implementation is not novel mathematics.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Read cited public research notes and compared hypotheses, conclusion and proof route to exact candidate; not an exhaustive priority search.",
+          "citation": "Odd reflection notes",
+          "reference_section": "Interval obstruction and reflected set scope",
+          "relation_to_problem": "Related elimination of unbalanced even relations in constrained positive odd sets; narrower/different hypotheses.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/odd_reflection"
+        }
+      ]
+    },
+    {
+      "baseline": "Standard elementary enumeration of ternary coefficient vectors {-1, 0, 1}^6 modulo global sign reversal with even support size in {4, 6}, yielding binom(6,4)*2^3 + binom(6,6)*2^5 = 120 + 32 = 152 canonical patterns in the signed-dependence framework for dissociated sets (Erdős #963).",
+      "classification": "KNOWN",
+      "delta": "No new mathematical theorem or bound is proved; the theorem merely formalizes the finite 152-row disjunction via rcases and omega in Lean 4 as an adapter for downstream odd19 clause normalization.",
+      "limitations": "Checked public Erdős #963 references and Lean 4 omega documentation via web search; the 152 rows are raw support-4/6 sign-normalized possibilities and yield no obstruction or bound without further parity/order hypotheses.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős Problem #963 statement, definition of dissociated subsets, and sign-invariance of ternary linear relations.",
+          "citation": "Erdős Problem a Day / T. F. Bloom, Erdős Problem #963: Dissociated subsets of real numbers",
+          "reference_section": "Problem statement and formalization notes (erdosproblemaday.com/problem/963)",
+          "relation_to_problem": "Canonical definition of dissociated subsets; global sign negation of a ternary relation is elementary symmetry.",
+          "url": "https://erdosproblemaday.com/problem/963"
+        },
+        {
+          "checked_scope": "Checked Finset.sum_neg_distrib specification for negating finite sums.",
+          "citation": "Lean Community Mathlib Docs, algebra.big_operators.basic (Finset.sum_neg_distrib)",
+          "reference_section": "Finset.sum_neg_distrib",
+          "relation_to_problem": "Standard finite-sum negation identity used in normalize_first_nonzero_ternary; elementary Lean 4 helper.",
+          "url": "https://leanprover-community.github.io/mathlib_docs/algebra/big_operators/basic.html"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

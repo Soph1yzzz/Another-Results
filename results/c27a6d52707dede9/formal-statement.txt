@@ -1,0 +1,1 @@
+theorem odd_pivot_kernel_step {n m : Nat} (w : Fin n → ℤ) (R : Fin m → Fin n → ℤ) (j : Fin n) (hj : w j % 2 = 1) (hs : (∑ i, w i) % 2 = 0) : (∃ x : Fin n → ℤ, (∀ i, x i % 2 = 1) ∧ (∑ i, w i * x i) = 0 ∧ (∀ k, (∑ i, R k i * x i) = 0)) ↔ (∃ y : Fin n → ℤ, (∀ i, y i % 2 = 1) ∧ ∀ k, (∑ i, (w j * R k i - R k j * w i) * y i) = 0)

@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Moise p.84 Theorem 1 convex quadrilateral diagonal intersection; CLRS §33.1 opposite orientation proper segment crossing.",
+      "classification": "KNOWN",
+      "delta": "Exact Lean coordinate form with strict positive increasing-index triangle determinants and Cramer's-rule witnesses t,u in (0,1). Standard theorem and standard proof route, needed as geometry bridge.",
+      "limitations": "No new geometry claim; does not prove decagon pinned-distance conjecture. No inference beyond strict cyclic orientation and diagonal intersection.",
+      "literature": [
+        {
+          "checked_scope": "Read cited text and compared strict orientation and interior intersection conditions to exact Lean declaration.",
+          "citation": "Moise geometry textbook, Separation in Planes and Space",
+          "reference_section": "p.84, Theorem 1 (convex quadrilateral diagonals)",
+          "relation_to_problem": "Classical theorem, strict cyclic orientations imply the convex cyclic order; diagonals meet internally.",
+          "url": "https://www.ime.usp.br/~toscano/disc/2021/Moise.pdf"
+        },
+        {
+          "checked_scope": "Read cited text and compared strict orientation and interior intersection conditions to exact Lean declaration.",
+          "citation": "Cormen et al., Introduction to Algorithms (2001)",
+          "reference_section": "§33.1, segment intersection, p.937",
+          "relation_to_problem": "Opposite determinant signs on both segments give proper crossing; exact analytic equivalent to the formal target.",
+          "url": "https://mcube.lab.nycu.edu.tw/~cfung/docs/books/cormen2001algorithms.pdf"
+        }
+      ]
+    },
+    {
+      "baseline": "Classical Euclidean and computational geometry (e.g., convex quadrilateral diagonal intersection theorem and orientation-determinant proper segment crossing via Cramer's rule, as in Moise and CLRS Section 33.1) establishes that four points in strictly convex cyclic order have strictly intersecting diagonals. Erdos #982 context is given by erdosproblems.com/982 and the Palomar registry entry.",
+      "classification": "KNOWN",
+      "delta": "No new mathematical theorem or proof technique is introduced: clm_541a176c9a/art_4a6d9a4803 is a standard Lean 4 coordinate formalization of convex quadrilateral diagonal intersection from positive triangle orientation determinants using Cramer's rule, serving as a foundational geometry bridge for the n=10 decagon problem.",
+      "limitations": "Classical textbook geometry; does not resolve Erdos Problem #982 for n=10 or claim any new geometric bound. Formal verification of the bridge is independent of mathematical novelty.",
+      "literature": [
+        {
+          "checked_scope": "Problem statement, background, and open status of Erdős Problem #982 on distinct pinned distances in convex polygons.",
+          "citation": "T. F. Bloom, Erdős Problem #982 (citing P. Erdős, 1946/1975/1987)",
+          "reference_section": "Problem statement and known partial bounds",
+          "relation_to_problem": "Canonical statement of Erdős Problem #982; clm_a898c80ca5 is an elementary trigonometric helper (three successive angles summing to < pi cannot each be >= pi/3 from the law of cosines) rather than a new convex-polygon distance bound.",
+          "url": "https://www.erdosproblems.com/982"
+        },
+        {
+          "checked_scope": "Registry metadata and summary of Lean 4 formalization of Erdős Problem #982 for points near a circle (citing Erdős and Fishburn bi-regular polygons).",
+          "citation": "Paul Lee, Erdős Problem 982 for points near a circle, Palomar Registry (PALOMAR-2026-12-03-000056 v1, Dec 2026)",
+          "reference_section": "Formal comparison surface and mathematical sources",
+          "relation_to_problem": "Documents current Lean 4 formalization context for Erdős Problem #982; clm_a898c80ca5 is an elementary law-of-cosines trigonometric inequality helper (pi/3 lower bound opposite the longest side of a triangle) rather than a new geometry theorem.",
+          "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000056&version=1"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

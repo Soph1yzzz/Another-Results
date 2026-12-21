@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Elementary Euclid lemma and modular arithmetic: modulo 3, c*s=0 forces s multiple of 3. Modulo 2, c,q odd and h even give s+e even.",
+      "classification": "KNOWN",
+      "delta": "Finite coefficient trichotomy is an elementary corollary; reusable Lean component, no novel arithmetic claimed.",
+      "limitations": "No claim about existence of each relation for fixed c,h,q, nor a solution of any mixed extraction theorem or #963.",
+      "literature": [
+        {
+          "checked_scope": "If p prime divides ab but not a then p divides b; proof via inverse modulo p. Standard congruence arithmetic, not a dissociated subset theorem.",
+          "citation": "R. J. Chapman, Number Theory: summary of notes, University of Exeter",
+          "reference_section": "Theorem 4 (Euclid’s lemma), p.3; congruences and invertibility mod prime",
+          "relation_to_problem": "Reduce relation modulo 3 to force 3|s (c prime to3), and modulo2 to force s+e even; finite bounds then give exactly the three possible coefficient families.",
+          "url": "https://empslocal.ex.ac.uk/people/staff/rjchapma/courses/nt08/notes.pdf"
+        },
+        {
+          "checked_scope": "Basic modular congruence on integers, standard addition/multiplication and equivalence relation.",
+          "citation": "MIT OpenCourseWare 18.200 (Spring 2024), Lecture 15: Modular Arithmetic and Elementary Algebra",
+          "reference_section": "Lecture 15, congruence modulo m and arithmetic",
+          "relation_to_problem": "Underlying reduction of integer relation modulo 2 and modulo 3; finite trichotomy is immediate corollary.",
+          "url": "https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec15.pdf"
+        }
+      ]
+    },
+    {
+      "baseline": "Elementary modular arithmetic (congruences modulo 2 and modulo 3, Euclid's lemma for prime divisibility) and basic Erdős #963 dissociated-subset background (Ferudun EP-963 and Prove Together problem board). Reducing a ternary linear relation among six odd units (1 mod 3) and one odd multiple of 3 modulo 3 and modulo 2 immediately forces the finite coefficient trichotomy.",
+      "classification": "KNOWN",
+      "delta": "Reusable elementary Lean 4 modular-arithmetic helper lemma formalizing the mod-2/mod-3 coefficient trichotomy for six-plus-one mixed relations. Properly classified as KNOWN; no novel number theory or standalone resolution of Erdős #963 is claimed.",
+      "limitations": "Elementary congruence trichotomy only; serves as a formal building block for mixed odd-30 splits and does not establish existence of dissociated 7-subsets or solve f(128) >= 7 on its own.",
+      "literature": [
+        {
+          "checked_scope": "Checked EulerSolve papers index and EP-963 abstract (Ferudun, DOI 10.5281/zenodo.23396928) and searched for primitive bounded-coefficient annihilators (|r_i|<=3) of dissociated sets; no verbatim statement of this specific primitivity lemma located, though it is an immediate elementary consequence of the ternary-annihilator definition of dissociation.",
+          "citation": "Alper Ferudun, Every Seven Positive Reals Contain a Dissociated Four-Element Subset: Small Cases of an Erdős Problem on Dissociated Sets (EP-963, DOI 10.5281/zenodo.23396928), EulerSolve Research Papers index",
+          "reference_section": "EP-963 listing and abstract",
+          "relation_to_problem": "Prior work on small cases of Erdős #963 and dissociated sets; establishes general context without explicitly isolating the elementary |r_i|<=3 primitivity lemma.",
+          "url": "https://eulersolve.org/papers/"
+        },
+        {
+          "checked_scope": "Checked Prove Together problem board entry for Erdős Problem #963 (Large Dissociated Subsets of Real Sets) and searched for modulo-3 ternary collision decompositions; confirmed the 3^k greedy baseline and that tripleShiftCollision is an elementary modular-3 case split rather than a standalone published theorem.",
+          "citation": "Prove Together Problem Board, Large Dissociated Subsets of Real Sets (Erdős Problem #963)",
+          "reference_section": "Erdős Problem #963 summary and log_3 vs log_2 gap",
+          "relation_to_problem": "Establishes the general Erdős #963 baseline; confirms tripleShiftCollision is a routine elementary mod-3 arithmetic helper rather than a resolution of f(128) >= 7.",
+          "url": "https://provetogether.org/"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

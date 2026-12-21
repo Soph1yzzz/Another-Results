@@ -1,0 +1,12 @@
+theorem decagon_no_directed_four_ranks :
+    ¬ ∃ r : Fin 10 → Fin 10 → Fin 4,
+  (∀ i j k l : Fin 10, i < j → j < k → k < l →
+    ((r i j).val < (r i k).val ∨ (r l k).val < (r l j).val) ∧
+    ((r j i).val < (r j l).val ∨ (r k l).val < (r k i).val) ∧
+    ((r i l).val < (r i k).val ∨ (r j k).val < (r j l).val) ∧
+    ((r l i).val < (r l j).val ∨ (r k j).val < (r k i).val)) ∧
+  (∀ i a b c d : Fin 10, 0 < ((a.val + 10 - i.val) % 10) → ((a.val + 10 - i.val) % 10) < ((b.val + 10 - i.val) % 10) →
+    ((b.val + 10 - i.val) % 10) < ((c.val + 10 - i.val) % 10) → ((c.val + 10 - i.val) % 10) < ((d.val + 10 - i.val) % 10) →
+    (r a b).val < (r a i).val ∨ (r b a).val < (r b i).val ∨
+    (r b c).val < (r b i).val ∨ (r c b).val < (r c i).val ∨
+    (r c d).val < (r c i).val ∨ (r d c).val < (r d i).val)

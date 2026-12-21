@@ -1,0 +1,8 @@
+theorem matching_omission_bound {α : Type*} [DecidableEq α] {n : ℕ}
+    (U S : Finset α) (A B : Fin n → α)
+    (hS : S ⊆ U)
+    (hA : ∀ i, A i ∈ U) (hB : ∀ i, B i ∈ U)
+    (hAA : Function.Injective A) (hBB : Function.Injective B)
+    (hAB : ∀ i j, A i ≠ B j)
+    (hpair : ∀ i, ¬ (A i ∈ S ∧ B i ∈ S)) :
+    S.card + n ≤ U.card

@@ -1,0 +1,1 @@
+theorem MixedResidue.disjoint_signed_residue_extension (D : Finset ℤ) (m u v p q : ℤ) (w : ℤ → ℤ) (hD : ∀ x ∈ D, m ∣ x) (hp : p = -1 ∨ p = 0 ∨ p = 1) (hq : q = -1 ∨ q = 0 ∨ q = 1) (hu : ¬ m ∣ u) (hv : ¬ m ∣ v) (hs : ¬ m ∣ u+v) (hd : ¬ m ∣ u-v) (he : (∑ x ∈ D, w x * x) + p*u+q*v=0) : p=0 ∧ q=0

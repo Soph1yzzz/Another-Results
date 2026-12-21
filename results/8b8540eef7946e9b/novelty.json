@@ -1,0 +1,73 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public baseline for Erdős Problem #963 (lit_3e658f522d) lists Erdős's greedy floor(log_3 n) bound, a comment-section asymptotic sketch f(n) ~ log_2 n, and a Formal Conjectures statement with no public Lean 4 solutions. Adjacent distinct-subset-sums literature such as Steinerberger (lit_5bc3159192) studies extremal max-element bounds rather than Lean 4 kernel verification infrastructure for multi-state bitmask elimination DAGs.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "art_a20d88a5b1 provides a self-contained, pure-kernel Lean 4 formalization (Odd15DagBitmaskBridge.dag_and_bitmask_bridge, standard axioms only) certifying: (1) abstract bottom-up topological multi-state DAG elimination soundness with arbitrary per-state Domain/Bad predicates; (2) exact Nat bitmask <-> Finset (Fin n) bijection and bitwise equivalences for subset, disjointness, set difference, and union; and (3) per-state partial-bad-mask bitmask DAG elimination soundness plus an O(leaves) computable BitTree DAG verifier. This provides reusable formal verification infrastructure for finite Odd15/n=128 DAG certificates without claiming to resolve Erdős #963 or Odd15.",
+      "limitations": "Targeted searches across erdosproblems.com/963, arXiv, and Crossref found no prior Lean 4 formalization packaging this partial-bad-mask topological bitmask DAG elimination engine for Erdős #963, though the underlying DAG induction and bitmask-Finset correspondence are standard formalization techniques and this is not an exhaustive priority check. This artifact certifies the verification bridge only and does not settle Odd15, f(128) >= 7, or the general Erdős #963 conjecture.",
+      "literature": [
+        {
+          "checked_scope": "Read full problem page text, notes on Erdős greedy log_3 bound, KoishiChan asymptotic log_2 sketch, OEIS A401005 link, and formalised statement status (Formal Conjectures). No proof expositions or Lean 4 solution for the 5-form star bound are listed.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, comments summary, and formalisation status section.",
+          "relation_to_problem": "Authoritative statement of Erdős Problem #963 on dissociated subsets of reals; establishes that the general conjecture f(n) >= floor(log_2 n) remains open and no public Lean 4 solution or 5-form star lemma is listed.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read Abstract and Section 1 (Introduction, pp. 1-2) of arXiv:2208.12182v2. Covers the distinct subset sums problem (Erdős-Moser), random-walk bounds, and Bohman/Conway-Guy constructions; does not address finite sign-pattern 5-form star bounds for dissociated subset extraction in R_{>0}.",
+          "citation": "Stefan Steinerberger, Some Remarks on the Erdős Distinct Subset Sums Problem, arXiv:2208.12182v2 [math.NT], 2 Jan 2023.",
+          "reference_section": "Abstract and Section 1 (Introduction, pp. 1-2).",
+          "relation_to_problem": "Adjacent distinct-subset-sums literature surveying Erdős-Moser bounds; confirms that standard distinct-subset-sums references focus on extremal max-element bounds rather than the 5-form star cardinality bound (|P|<=4) over R_{>0} formalized in clm_ad0ae627fd.",
+          "url": "https://arxiv.org/abs/2208.12182v2"
+        }
+      ]
+    },
+    {
+      "baseline": "Well-founded/topological induction and binary characteristic-vector encoding of finite sets are standard. Mathlib already has Nat.testBit extensionality and bitwise lemmas; proof-producing SAT/bitvector checking frameworks exist (Lean BVDecide/LRAT).",
+      "classification": "UNCERTAIN",
+      "delta": "Exact closed Lean conjunction binds per-state Bad-domain clauses, coverage and topological child maps to a reusable partial-bad elimination theorem plus explicit finite mask bijection and operations. Relevant инженерial formalization for Odd15, not new mathematical proof of Odd15. The source contains additional tree-checking lemmas, but exact verified target must be distinguished from unused declarations.",
+      "limitations": "No priority claim for standard induction/bitmask facts. Search did not inventory all formal libraries or prior bespoke DAG checkers; no assertion of exact code novelty. No actual Odd15 state certificate is bound by this generic theorem alone.",
+      "literature": [
+        {
+          "checked_scope": "Provides existing equality/extensionality and bitwise lemmas on natural numbers from which bounded-mask/Finset bridges follow. Not exact application-specific multi-state partial-bad DAG theorem.",
+          "citation": "Mathlib.Data.Nat.Bitwise, mathlib4 documentation",
+          "reference_section": "Main results, equality via testBit and bitwise operations",
+          "relation_to_problem": "Known mathematical and formal bitmask primitives used in the new certificate framework.",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Bitwise.html"
+        },
+        {
+          "checked_scope": "Classical graph-coloring upper bound in maximum clique search, general branch-and-bound approach.",
+          "citation": "Etsuji Tomita et al., A simple and efficient branch and bound algorithm for finding a maximum clique with experimental evaluations, Systems and Computers in Japan 28(5), 1997",
+          "reference_section": "Abstract; clique upper-bound pruning",
+          "relation_to_problem": "Proper coloring certifies that the specific rank-zero graph has no clique larger than the number of colors; the graph itself is internal to Another.",
+          "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/%28SICI%291520-684X%28199705%2928%3A5%3C60%3A%3AAID-SCJ7%3E3.0.CO%3B2-M"
+        }
+      ]
+    },
+    {
+      "baseline": "Mathlib provides Nat.testBit extensionality and bitwise facts; subset-mask and set operations are routine. Verified Lean ROBDD code already proves denotation and cofactor correctness. Bottom-up DAG induction and verified checker soundness are standard proof patterns.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact bundled Odd15DagBitmaskBridge.dag_and_bitmask_bridge theorem packages arbitrary-state topological soundness, bounded Nat↔Finset(Fin n) coverage/injectivity, bitwise subset/disjoint/difference/union and partial-Bad per-state DAG elimination. Distinct from canonical ROBDD semantics; specifically targets reusable certificate format for Odd15. No exact equivalent identified in targeted indexed sources.",
+      "limitations": "Does not establish novelty of bit operations, DAG induction or BDD verification; not an unconditional Odd15 or n128 theorem. Exact main declaration does not itself assert asymptotic O(leaves) cost or soundness of a named Bool checker; separate source theorems must be checked separately. Search limited; novelty UNCERTAIN.",
+      "literature": [
+        {
+          "checked_scope": "Existing Nat bit extensionality, per-bit operations and comparison facts support finite-bitmask bridge.",
+          "citation": "Mathlib.Data.Nat.Bitwise, mathlib4 library documentation",
+          "reference_section": "Main results and testBit/bitwise theorems",
+          "relation_to_problem": "Core bitwise facts known. Exact bundled Finset(ZMod/Fin n) mask operations and partial-bad topological replay signature not identified here.",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Bitwise.html"
+        },
+        {
+          "checked_scope": "Public code describes correctness of restriction/complement, BDD denotation and canonicity; standard proof axiom scope.",
+          "citation": "sjqtentacles, lean-bdd, Lean 4 ROBDD library README",
+          "reference_section": "Theorems and module structure",
+          "relation_to_problem": "Existing verified binary decision diagrams, not the same arbitrary state-transition DAG or Bad index/gated finite-set semantics. No general novelty of verified decision trees.",
+          "url": "https://github.com/sjqtentacles/lean-bdd"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

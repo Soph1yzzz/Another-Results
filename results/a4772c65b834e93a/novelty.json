@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "PARTIAL_ADVANCE",
+  "findings": [
+    {
+      "baseline": "Arevalo's note gives signed-span containment and the unrestricted 24-point lower construction for six. The public common-subsum argument concerns affine subsets in finite two-groups. Within the hub the nine-label certificate art_1a68521fb4 already gave list/bitset reflection for fixed examples, but not the eight-label infinite deformation. The subsequent computational candidate art_0d515f2746 explicitly reuses the lower family here.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "The signed Lean target rules out all four required 8+21 compositions, checks both exact five-span spectra (one supporting 31 offsets), and lifts the 36-difference example through a uniform deformation for every natural parameter, preserving and reflecting subset-sum collisions and difference membership rather than checking finitely many instances.",
+      "limitations": "This is an author-side, scoped report on explicit lower witnesses, not a discovery-priority or certification judgment. No exact counterpart surfaced in the accessible searches. There are unrestricted good sevens at 8+21. The separate 8+22 upper argument, 36 and 31 global upper bounds, and the n=128 question are not proved by this Lean artifact.",
+      "literature": [
+        {
+          "checked_scope": "Directly checked Section 6 and its adjacent threshold/open-question paragraphs, lines 101–126. The example is for rank six on positive reals; it is not the 10+17 seven-element prescribed-composition obstruction, and this numerical comparison does not imply a ten-label sharp common span theorem.",
+          "citation": "Fabian Arevalo, Dissociated subsets of small sets, Section 6: the positive twenty-four-element obstruction and its scope",
+          "reference_section": "Sections 5–7, especially Section 6 and Proposition 6.1",
+          "relation_to_problem": "Direct public lower-bound context for ordinary dissociation. Useful to distinguish a counterexample to unrestricted six-extraction from an example on 27 odd labels that has sevens but none with four multiples of 3.",
+          "url": "https://fabianarevalo.com/dissociated-subsets"
+        },
+        {
+          "checked_scope": "I checked the group, the parity of r, the shape of Σ_{r−1}(D), and its quantifier over all eligible affine r-sets. The upper and lower examples for intersections of a bounded number of five-spans are not theorem (3).",
+          "citation": "Erdős Problems AI, A uniform common-subsum bound in finite two-groups, theorem (3): comparison to bounded menus of five odd labels",
+          "reference_section": "Common almost-full subsums, lines 44–56, theorem (3)",
+          "relation_to_problem": "A method comparison to the exact restricted-width lower lists in CommonDiff11. Their signed spans do not force a common prescribed almost-full subsum in a finite two-group.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/common_subsum"
+        }
+      ]
+    },
+    {
+      "baseline": "Signed-span containment and explicit finite dimension obstructions are known. Published online common-subsum arguments here concern affinely dissociated sets in finite 2-groups and a prescribed almost-full subsum, not intersections of all even gaps across ordinary dissociated five-subsets. Neither exact row nor infinite deformation appeared in the searched materials.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Exact 8+21 prescribed-composition obstruction, two common-even-gap spectra, and uniform deformation preserving dissociation and reflecting gap membership across all five-subsets. In particular 36 gaps persist for arbitrary natural deformation parameter, rather than just isolated numerical examples. This is a restricted lower-bound obstruction relevant to the larger proof strategy, not a counterexample to #963.",
+      "limitations": "Search coverage is limited, and standard relation-preserving deformation and finite enumeration methods are not themselves novel. The natural-language primitive/odd-label observation follows directly from the explicit formula but is not a separately quantified assertion in the target declaration. No upper bound, unrestricted no-seven statement, priority, or full conjecture certification follows.",
+      "literature": [
+        {
+          "checked_scope": "Checked the signed-span argument and the stated scope of the 24-point construction. Neither the exact 8+21 prescribed-composition result nor the uniform 36-gap deformation is stated.",
+          "citation": "Fabian Arevalo, Dissociated subsets of small sets (8 September 2026)",
+          "reference_section": "§2 Lemma 2.1 and §6, 24-element example",
+          "relation_to_problem": "Signed span extension obstruction is standard; the 24-point no-six example is unrestricted, unlike prescribed 4+3 etc. compositions and intersections of even gaps.",
+          "url": "https://fabianarevalo.com/dissociated-subsets"
+        },
+        {
+          "checked_scope": "Checked theorem's quantifiers (even r, affine dissociation) and explicit caveat about unrestricted mixed-sign representations; no 36-gap deformation or 8+21 obstruction.",
+          "citation": "Erdős Problems AI, A uniform common-subsum bound in finite two-groups",
+          "reference_section": "Common almost-full subsums, theorem (3), and Remaining limitation",
+          "relation_to_problem": "Related common-subsum intersection method, but fixed almost-full unsigned sums in a finite 2-group, not arbitrary positive even gaps in integer five-subsets.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/common_subsum"
+        },
+        {
+          "checked_scope": "The 13-element example has dimension four and is compared with an initial interval; its purpose and hypotheses differ from the exact eight-label lower witnesses.",
+          "citation": "Erdős Problems AI, Exact limits of order and primitive-kernel reductions",
+          "reference_section": "Full compression to an initial interval also fails",
+          "relation_to_problem": "Related explicit finite non-dissociation obstruction via exhaustive subsets, but no prescribed residue composition or infinite exact common-gap spectrum.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/primitive_order_obstructions"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

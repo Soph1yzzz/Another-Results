@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every strictly increasing list of at least eight positive odd integers contains five members with no nonzero ternary relation (hence distinct subset sums). Self-contained Lean proof candidate, compact parity/envelope arithmetic. Earlier internal computations and proof candidates are provenance only, not logical dependencies; all lemmas are included. Independent direct Z3 UNSAT and n=7 SAT control exist; trusted Lean verification remains required.",
+  "title": "Eight positive odd integers contain a dissociated quintuple — kernel realization of parity-cone candidate"
+}

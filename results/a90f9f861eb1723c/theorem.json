@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For strictly increasing positive integers a<b<c<d<e, consider signed sums with each of five coefficients ±1, identifying global sign by choosing the sign pattern whose plus support has at most two entries. At most four of the 16 representatives have signed sum strictly between -a and a. If exactly four, they are the pairs {a,e},{b,e},{c,e},{d,e}. This is an auxiliary extremal envelope lemma for odd19; includes possible zero sums, thus bounds positive distinct small absolute values as well. A 5-bit sum of the 16 Boolean indicators encodes the exact integer count (≤16, no wrap). Not full n64.",
+  "title": "Near-zero five-support envelope: at most four complement representatives, equality star at largest basis element"
+}

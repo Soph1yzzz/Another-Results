@@ -1,0 +1,54 @@
+theorem mixed_quotient_complete :
+  (∀ (A D : Finset ℤ) (m r : ℤ) (k : ℕ),
+    3 ≤ k → 2 ≤ m → (∀ z ∈ A, 0 < z) → (∀ U ⊆ A, U.card = k → ¬ (∀ c : ℤ → ℤ, (∀ z ∈ U, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ U, c z * z) = 0 → ∀ z ∈ U, c z = 0)) →
+    D ⊆ (A.filter (fun z => m ∣ z)) → D.card = k - 2 → (∀ c : ℤ → ℤ, (∀ z ∈ D, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ D, c z * z) = 0 → ∀ z ∈ D, c z = 0) → r ∈ (A.filter (fun z => ¬ m ∣ z)) → (∀ t : ℤ, -(k : ℤ) ≤ t → t ≤ (k : ℤ) → t ≠ 0 → ¬ m ∣ t * r) →
+    (∀ v ∈ (A.filter (fun z => ¬ m ∣ z)), m ∣ v - r ∨ m ∣ v + r) ∧
+    (A.filter (fun z => ¬ m ∣ z)).card ≤ 2 ^ (k - 2) ∧ (∀ U ⊆ (A.filter (fun z => m ∣ z)), U.card = k - 1 → ¬ (∀ c : ℤ → ℤ, (∀ z ∈ U, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ U, c z * z) = 0 → ∀ z ∈ U, c z = 0))) ∧
+  (∀ (A D : Finset ℤ) (m r : ℤ) (k : ℕ),
+    3 ≤ k → (∀ z ∈ A, 0 < z) → (∀ U ⊆ A, U.card = k → ¬ (∀ c : ℤ → ℤ, (∀ z ∈ U, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ U, c z * z) = 0 → ∀ z ∈ U, c z = 0)) →
+    D ⊆ (A.filter (fun z => m ∣ z)) → D.card = k - 2 → (∀ c : ℤ → ℤ, (∀ z ∈ D, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ D, c z * z) = 0 → ∀ z ∈ D, c z = 0) → r ∈ (A.filter (fun z => ¬ m ∣ z)) → (∀ t : ℤ, -(2 : ℤ) ≤ t → t ≤ (2 : ℤ) → t ≠ 0 → ¬ m ∣ t * r) →
+    ∃ C : Finset ℤ,
+      (∀ y : ℤ, y ∈ C ↔ ∀ T ⊆ (A.filter (fun z => m ∣ z)), T.card = k - 2 → (∀ c : ℤ → ℤ, (∀ z ∈ T, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ T, c z * z) = 0 → ∀ z ∈ T, c z = 0) → (0 < y ∧ ∃ c : ℤ → ℤ, (∀ z ∈ T, c z = -1 ∨ c z = 0 ∨ c z = 1) ∧ ((∑ z ∈ T, c z * z) = y ∨ (∑ z ∈ T, c z * z) = -y))) ∧
+      (∀ u ∈ (A.filter (fun z => ¬ m ∣ z)), ∀ v ∈ (A.filter (fun z => ¬ m ∣ z)), u ≠ v → |((if m ∣ u - r then (1 : ℤ) else -1) * u) - ((if m ∣ v - r then (1 : ℤ) else -1) * v)| ∈ C) ∧
+      (A.filter (fun z => ¬ m ∣ z)).card ≤ C.card + 1) ∧
+  (∀ (A O : Finset ℤ) (F : Finset (Finset ℤ)) (M : ℤ) (k : ℕ),
+    3 ≤ k → (∀ z ∈ A, 0 < z) → (∀ U ⊆ A, U.card = k → ¬ (∀ c : ℤ → ℤ, (∀ z ∈ U, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ U, c z * z) = 0 → ∀ z ∈ U, c z = 0)) →
+    O ⊆ (A.filter (fun z => ¬ 2 ∣ z)) → (∀ D ∈ F, D ⊆ (A.filter (fun z => 2 ∣ z)) ∧ D.card = k - 2 ∧ (∀ c : ℤ → ℤ, (∀ z ∈ D, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ D, c z * z) = 0 → ∀ z ∈ D, c z = 0)) →
+    F.Nonempty → (∀ D ∈ F, (∑ d ∈ D, d) ≤ M) →
+    (∀ u ∈ O, ∀ v ∈ O, u ≠ v → ∀ D ∈ F, (0 < (u + v) ∧ ∃ c : ℤ → ℤ, (∀ z ∈ D, c z = -1 ∨ c z = 0 ∨ c z = 1) ∧ ((∑ z ∈ D, c z * z) = (u + v) ∨ (∑ z ∈ D, c z * z) = -(u + v))) ∨ (0 < |u - v| ∧ ∃ c : ℤ → ℤ, (∀ z ∈ D, c z = -1 ∨ c z = 0 ∨ c z = 1) ∧ ((∑ z ∈ D, c z * z) = |u - v| ∨ (∑ z ∈ D, c z * z) = -|u - v|))) ∧
+    ∃ C : Finset ℤ, (∀ y : ℤ, y ∈ C ↔ ∀ D ∈ F, (0 < y ∧ ∃ c : ℤ → ℤ, (∀ z ∈ D, c z = -1 ∨ c z = 0 ∨ c z = 1) ∧ ((∑ z ∈ D, c z * z) = y ∨ (∑ z ∈ D, c z * z) = -y))) ∧
+      (C.card + 1 < O.card → ∀ u ∈ O, 1 ≤ u ∧ u ≤ M ∧ u % 2 = 1)) ∧
+  (∀ (A D : Finset ℤ) (r : ℤ),
+    (∀ z ∈ A, 0 < z) → (∀ U ⊆ A, U.card = 7 → ¬ (∀ c : ℤ → ℤ, (∀ z ∈ U, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ U, c z * z) = 0 → ∀ z ∈ U, c z = 0)) → r ∈ A → r % 2 = 1 →
+    D ⊆ (A.filter (fun z => 8 ∣ z)) → D.card = 5 → (∀ c : ℤ → ℤ, (∀ z ∈ D, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ D, c z * z) = 0 → ∀ z ∈ D, c z = 0) →
+    (A.filter (fun z => ¬ 8 ∣ z)).card ≤ 32 ∧ (∀ U ⊆ (A.filter (fun z => 8 ∣ z)), U.card = 6 → ¬ (∀ c : ℤ → ℤ, (∀ z ∈ U, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ U, c z * z) = 0 → ∀ z ∈ U, c z = 0)) ∧
+    (∀ v ∈ (A.filter (fun z => ¬ 8 ∣ z)), v % 2 = 1) ∧
+    (64 ≤ A.card → 32 ≤ (A.filter (fun z => 8 ∣ z)).card ∧
+      ((∀ S : Finset ℤ, (∀ z ∈ S, 0 < z) → 32 ≤ S.card → ∃ T ⊆ S, T.card = 6 ∧ (∀ c : ℤ → ℤ, (∀ z ∈ T, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ T, c z * z) = 0 → ∀ z ∈ T, c z = 0)) → False))) ∧
+  (∀ (d : ℕ) (X : Finset ℝ),
+    (∀ Y ⊆ X, Y.card = d + 2 →
+      ¬ (∀ c : ℝ → ℤ, (∀ z ∈ Y, c z = -1 ∨ c z = 0 ∨ c z = 1) →
+        (∑ z ∈ Y, c z) = 0 → (∑ z ∈ Y, (c z : ℝ) * z) = 0 → ∀ z ∈ Y, c z = 0)) →
+    X.card ≤ 2 ^ d) ∧
+  (∀ (O C : Finset ℤ) (P : Finset (ℤ × ℤ)),
+    (∀ z ∈ O, 0 < z) →
+    (∀ x ∈ O, ∀ y ∈ O, x ≠ y →
+      x + y ∈ C ∨ |x-y| ∈ C ∨
+      (∃ a b : ℤ, (a,b) ∈ P ∧ a + b = x+y+|x-y| ∧ |a-b| = x+y-|x-y|)) →
+    (O.card - C.card) * (O.card - C.card - 1) / 2 ≤ P.card) ∧
+  (∀ (O S T : Finset ℤ), (∀ z ∈ O, 0 < z) →
+    (∀ u ∈ O, ∀ v ∈ O, u ≠ v →
+      (u + v ∈ S ∨ |u - v| ∈ S) ∧ (u + v ∈ T ∨ |u - v| ∈ T)) →
+    (O.card - (S ∩ T).card) * (O.card - (S ∩ T).card - 1) / 2 ≤ (S \ T).card * (T \ S).card) ∧
+  (∀ (O L C : Finset ℤ) (F : Finset (Finset ℤ)),
+    (∀ x ∈ O, 0 < x) → (∀ T ∈ F, T ⊆ L) →
+    (∀ z : ℤ, z ∈ C ↔ ∀ T ∈ F, z ∈ T) →
+    (∀ x ∈ O, ∀ y ∈ O, x ≠ y → ∀ T ∈ F, x+y ∈ T ∨ |x-y| ∈ T) →
+    (O.card - C.card) * (O.card - C.card - 1) / 2 ≤
+     (((L \ C) ×ˢ (L \ C)).filter (fun p => p.2 < p.1 ∧ ∀ T ∈ F, p.1 ∈ T ∨ p.2 ∈ T)).card) ∧
+  (∀ (A D : Finset ℤ) (r : ℤ),
+    (∀ U ⊆ A, U.card = 7 → ¬ (∀ c : ℤ → ℤ, (∀ z ∈ U, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ U, c z * z) = 0 → ∀ z ∈ U, c z = 0)) → r ∈ A → r % 2 = 1 →
+    D ⊆ (A.filter (fun z => 4 ∣ z)) → D.card = 5 → (∀ c : ℤ → ℤ, (∀ z ∈ D, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ D, c z * z) = 0 → ∀ z ∈ D, c z = 0) → ∀ v ∈ (A.filter (fun z => ¬ 4 ∣ z)), v % 2 = 1) ∧
+  (∀ (A : Finset ℤ) (r v w : ℤ),
+    (∀ U ⊆ A, U.card = 7 → ¬ (∀ c : ℤ → ℤ, (∀ z ∈ U, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ U, c z * z) = 0 → ∀ z ∈ U, c z = 0)) → r ∈ A → ¬ 2 ∣ r → v ∈ A → 2 ∣ v → ¬ 4 ∣ v →
+    w ∈ A → 4 ∣ w → ¬ 8 ∣ w → (∀ U ⊆ (A.filter (fun z => 8 ∣ z)), U.card = 4 → ¬ (∀ c : ℤ → ℤ, (∀ z ∈ U, c z = -1 ∨ c z = 0 ∨ c z = 1) → (∑ z ∈ U, c z * z) = 0 → ∀ z ∈ U, c z = 0)))

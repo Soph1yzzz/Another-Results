@@ -1,0 +1,1272 @@
+import Mathlib.Data.Finset.Sort
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Algebra.Algebra.Rat
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Ring.Rat
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Tactic.NormNum
+import Std
+
+namespace E963Integer
+
+def Bad4 (a b c d : Int) : Prop := d = a+b+c ∨ a+d=b+c
+def Bad5 (a b c d e : Int) : Prop :=
+  Bad4 a b c d ∨ Bad4 a b c e ∨ Bad4 a b d e ∨ Bad4 a c d e ∨ Bad4 b c d e
+
+def cand (p q r : Int) : Int := if p+q ≤ r then r-p-q else p+q-r
+
+theorem cand_of_bad4 (x p q r : Int) (hx : 0 < x) (h : Bad4 x p q r) :
+    x = cand p q r := by
+  unfold Bad4 at h
+  unfold cand
+  split <;> omega
+
+theorem repr_of_bad5 (x a b c d : Int) (hx : 0 < x) (h : Bad5 x a b c d)
+    (hn : ¬ Bad4 a b c d) :
+    x = cand a b c ∨ x = cand a b d ∨ x = cand a c d ∨ x = cand b c d := by
+  rcases h with h | h | h | h | h
+  · exact Or.inl (cand_of_bad4 x a b c hx h)
+  · exact Or.inr (Or.inl (cand_of_bad4 x a b d hx h))
+  · exact Or.inr (Or.inr (Or.inl (cand_of_bad4 x a c d hx h)))
+  · exact Or.inr (Or.inr (Or.inr (cand_of_bad4 x b c d hx h)))
+  · exact False.elim (hn h)
+
+theorem five_in_four (x1 x2 x3 x4 x5 A B C D : Int)
+    (h12 : x1 < x2) (h23 : x2 < x3) (h34 : x3 < x4) (h45 : x4 < x5)
+    (h1 : x1=A ∨ x1=B ∨ x1=C ∨ x1=D)
+    (h2 : x2=A ∨ x2=B ∨ x2=C ∨ x2=D)
+    (h3 : x3=A ∨ x3=B ∨ x3=C ∨ x3=D)
+    (h4 : x4=A ∨ x4=B ∨ x4=C ∨ x4=D)
+    (h5 : x5=A ∨ x5=B ∨ x5=C ∨ x5=D) : False := by
+  omega
+
+theorem four_in_three (x1 x2 x3 x4 A B C : Int)
+    (h12 : x1 < x2) (h23 : x2 < x3) (h34 : x3 < x4)
+    (h1 : x1=A ∨ x1=B ∨ x1=C)
+    (h2 : x2=A ∨ x2=B ∨ x2=C)
+    (h3 : x3=A ∨ x3=B ∨ x3=C)
+    (h4 : x4=A ∨ x4=B ∨ x4=C) : False := by
+  omega
+
+theorem no_all_bad5 (x1 x2 x3 x4 a u v w M : Int)
+    (hp : 0 < x1) (h12 : x1 < x2) (h23 : x2 < x3) (h34 : x3 < x4)
+    (h4a : x4 < a) (hau : a < u) (huv : u < v) (hvw : v < w) (hwM : w < M)
+    (hall : ∀ p q r s t : Int,
+      p ∈ [x1,x2,x3,x4,a,u,v,w,M] → q ∈ [x1,x2,x3,x4,a,u,v,w,M] →
+      r ∈ [x1,x2,x3,x4,a,u,v,w,M] → s ∈ [x1,x2,x3,x4,a,u,v,w,M] →
+      t ∈ [x1,x2,x3,x4,a,u,v,w,M] → p<q → q<r → r<s → s<t →
+      Bad5 p q r s t) : False := by
+  by_cases ht : Bad4 u v w M
+  · have hnew : ¬ Bad4 a v w M := by
+      unfold Bad4 at ht ⊢
+      omega
+    have hcu : u = cand v w M := cand_of_bad4 u v w M (by omega) ht
+    have r1 := repr_of_bad5 x1 a v w M (by omega)
+      (hall x1 a v w M (by simp) (by simp) (by simp) (by simp) (by simp) (by omega) (by omega) (by omega) (by omega)) hnew
+    have s1 : x1=cand a v w ∨ x1=cand a v M ∨ x1=cand a w M := by omega
+    have r2 := repr_of_bad5 x2 a v w M (by omega)
+      (hall x2 a v w M (by simp) (by simp) (by simp) (by simp) (by simp) (by omega) (by omega) (by omega) (by omega)) hnew
+    have s2 : x2=cand a v w ∨ x2=cand a v M ∨ x2=cand a w M := by omega
+    have r3 := repr_of_bad5 x3 a v w M (by omega)
+      (hall x3 a v w M (by simp) (by simp) (by simp) (by simp) (by simp) (by omega) (by omega) (by omega) (by omega)) hnew
+    have s3 : x3=cand a v w ∨ x3=cand a v M ∨ x3=cand a w M := by omega
+    have r4 := repr_of_bad5 x4 a v w M (by omega)
+      (hall x4 a v w M (by simp) (by simp) (by simp) (by simp) (by simp) (by omega) (by omega) (by omega) (by omega)) hnew
+    have s4 : x4=cand a v w ∨ x4=cand a v M ∨ x4=cand a w M := by omega
+    exact four_in_three x1 x2 x3 x4 _ _ _ h12 h23 h34 s1 s2 s3 s4
+  ·
+    have r1 := repr_of_bad5 x1 u v w M (by omega)
+      (hall x1 u v w M (by simp) (by simp) (by simp) (by simp) (by simp) (by omega) (by omega) (by omega) (by omega)) ht
+    have r2 := repr_of_bad5 x2 u v w M (by omega)
+      (hall x2 u v w M (by simp) (by simp) (by simp) (by simp) (by simp) (by omega) (by omega) (by omega) (by omega)) ht
+    have r3 := repr_of_bad5 x3 u v w M (by omega)
+      (hall x3 u v w M (by simp) (by simp) (by simp) (by simp) (by simp) (by omega) (by omega) (by omega) (by omega)) ht
+    have r4 := repr_of_bad5 x4 u v w M (by omega)
+      (hall x4 u v w M (by simp) (by simp) (by simp) (by simp) (by simp) (by omega) (by omega) (by omega) (by omega)) ht
+    have r5 := repr_of_bad5 a u v w M (by omega)
+      (hall a u v w M (by simp) (by simp) (by simp) (by simp) (by simp) (by omega) (by omega) (by omega) (by omega)) ht
+    exact five_in_four x1 x2 x3 x4 a _ _ _ _ h12 h23 h34 h4a r1 r2 r3 r4 r5
+
+def Ternary (k : Int) : Prop := (k = -1 ∨ k = 0 ∨ k = 1)
+def Diss5 (a b c d e : Int) : Prop :=
+  ∀ k1 k2 k3 k4 k5 : Int, Ternary k1 → Ternary k2 → Ternary k3 → Ternary k4 → Ternary k5 →
+  k1*a+k2*b+k3*c+k4*d+k5*e=0 →
+  k1=0 ∧ k2=0 ∧ k3=0 ∧ k4=0 ∧ k5=0
+
+theorem fixed_0_0 (a b c d e : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hde : d<e)
+    (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hoe : e%2=1) (hn : ¬ Bad5 a b c d e)
+    (k3 k4 k5 : Int) (ht3 : Ternary k3) (ht4 : Ternary k4) (ht5 : Ternary k5)
+    (hs : (-1 : Int)*a+(-1 : Int)*b+k3*c+k4*d+k5*e=0) :
+    (-1 : Int)=0 ∧ (-1 : Int)=0 ∧ k3=0 ∧ k4=0 ∧ k5=0 := by
+  unfold Bad5 Bad4 at hn
+  rcases ht3 with h3 | h3 | h3 <;> rcases ht4 with h4 | h4 | h4 <;> rcases ht5 with h5 | h5 | h5 <;>
+    subst k3 <;> subst k4 <;> subst k5 <;>
+    simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem fixed_0_1 (a b c d e : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hde : d<e)
+    (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hoe : e%2=1) (hn : ¬ Bad5 a b c d e)
+    (k3 k4 k5 : Int) (ht3 : Ternary k3) (ht4 : Ternary k4) (ht5 : Ternary k5)
+    (hs : (-1 : Int)*a+(0 : Int)*b+k3*c+k4*d+k5*e=0) :
+    (-1 : Int)=0 ∧ (0 : Int)=0 ∧ k3=0 ∧ k4=0 ∧ k5=0 := by
+  unfold Bad5 Bad4 at hn
+  rcases ht3 with h3 | h3 | h3 <;> rcases ht4 with h4 | h4 | h4 <;> rcases ht5 with h5 | h5 | h5 <;>
+    subst k3 <;> subst k4 <;> subst k5 <;>
+    simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem fixed_0_2 (a b c d e : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hde : d<e)
+    (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hoe : e%2=1) (hn : ¬ Bad5 a b c d e)
+    (k3 k4 k5 : Int) (ht3 : Ternary k3) (ht4 : Ternary k4) (ht5 : Ternary k5)
+    (hs : (-1 : Int)*a+(1 : Int)*b+k3*c+k4*d+k5*e=0) :
+    (-1 : Int)=0 ∧ (1 : Int)=0 ∧ k3=0 ∧ k4=0 ∧ k5=0 := by
+  unfold Bad5 Bad4 at hn
+  rcases ht3 with h3 | h3 | h3 <;> rcases ht4 with h4 | h4 | h4 <;> rcases ht5 with h5 | h5 | h5 <;>
+    subst k3 <;> subst k4 <;> subst k5 <;>
+    simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem fixed_1_0 (a b c d e : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hde : d<e)
+    (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hoe : e%2=1) (hn : ¬ Bad5 a b c d e)
+    (k3 k4 k5 : Int) (ht3 : Ternary k3) (ht4 : Ternary k4) (ht5 : Ternary k5)
+    (hs : (0 : Int)*a+(-1 : Int)*b+k3*c+k4*d+k5*e=0) :
+    (0 : Int)=0 ∧ (-1 : Int)=0 ∧ k3=0 ∧ k4=0 ∧ k5=0 := by
+  unfold Bad5 Bad4 at hn
+  rcases ht3 with h3 | h3 | h3 <;> rcases ht4 with h4 | h4 | h4 <;> rcases ht5 with h5 | h5 | h5 <;>
+    subst k3 <;> subst k4 <;> subst k5 <;>
+    simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem fixed_1_1 (a b c d e : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hde : d<e)
+    (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hoe : e%2=1) (hn : ¬ Bad5 a b c d e)
+    (k3 k4 k5 : Int) (ht3 : Ternary k3) (ht4 : Ternary k4) (ht5 : Ternary k5)
+    (hs : (0 : Int)*a+(0 : Int)*b+k3*c+k4*d+k5*e=0) :
+    (0 : Int)=0 ∧ (0 : Int)=0 ∧ k3=0 ∧ k4=0 ∧ k5=0 := by
+  unfold Bad5 Bad4 at hn
+  rcases ht3 with h3 | h3 | h3 <;> rcases ht4 with h4 | h4 | h4 <;> rcases ht5 with h5 | h5 | h5 <;>
+    subst k3 <;> subst k4 <;> subst k5 <;>
+    simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem fixed_1_2 (a b c d e : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hde : d<e)
+    (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hoe : e%2=1) (hn : ¬ Bad5 a b c d e)
+    (k3 k4 k5 : Int) (ht3 : Ternary k3) (ht4 : Ternary k4) (ht5 : Ternary k5)
+    (hs : (0 : Int)*a+(1 : Int)*b+k3*c+k4*d+k5*e=0) :
+    (0 : Int)=0 ∧ (1 : Int)=0 ∧ k3=0 ∧ k4=0 ∧ k5=0 := by
+  unfold Bad5 Bad4 at hn
+  rcases ht3 with h3 | h3 | h3 <;> rcases ht4 with h4 | h4 | h4 <;> rcases ht5 with h5 | h5 | h5 <;>
+    subst k3 <;> subst k4 <;> subst k5 <;>
+    simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem fixed_2_0 (a b c d e : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hde : d<e)
+    (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hoe : e%2=1) (hn : ¬ Bad5 a b c d e)
+    (k3 k4 k5 : Int) (ht3 : Ternary k3) (ht4 : Ternary k4) (ht5 : Ternary k5)
+    (hs : (1 : Int)*a+(-1 : Int)*b+k3*c+k4*d+k5*e=0) :
+    (1 : Int)=0 ∧ (-1 : Int)=0 ∧ k3=0 ∧ k4=0 ∧ k5=0 := by
+  unfold Bad5 Bad4 at hn
+  rcases ht3 with h3 | h3 | h3 <;> rcases ht4 with h4 | h4 | h4 <;> rcases ht5 with h5 | h5 | h5 <;>
+    subst k3 <;> subst k4 <;> subst k5 <;>
+    simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem fixed_2_1 (a b c d e : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hde : d<e)
+    (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hoe : e%2=1) (hn : ¬ Bad5 a b c d e)
+    (k3 k4 k5 : Int) (ht3 : Ternary k3) (ht4 : Ternary k4) (ht5 : Ternary k5)
+    (hs : (1 : Int)*a+(0 : Int)*b+k3*c+k4*d+k5*e=0) :
+    (1 : Int)=0 ∧ (0 : Int)=0 ∧ k3=0 ∧ k4=0 ∧ k5=0 := by
+  unfold Bad5 Bad4 at hn
+  rcases ht3 with h3 | h3 | h3 <;> rcases ht4 with h4 | h4 | h4 <;> rcases ht5 with h5 | h5 | h5 <;>
+    subst k3 <;> subst k4 <;> subst k5 <;>
+    simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem fixed_2_2 (a b c d e : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hde : d<e)
+    (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hoe : e%2=1) (hn : ¬ Bad5 a b c d e)
+    (k3 k4 k5 : Int) (ht3 : Ternary k3) (ht4 : Ternary k4) (ht5 : Ternary k5)
+    (hs : (1 : Int)*a+(1 : Int)*b+k3*c+k4*d+k5*e=0) :
+    (1 : Int)=0 ∧ (1 : Int)=0 ∧ k3=0 ∧ k4=0 ∧ k5=0 := by
+  unfold Bad5 Bad4 at hn
+  rcases ht3 with h3 | h3 | h3 <;> rcases ht4 with h4 | h4 | h4 <;> rcases ht5 with h5 | h5 | h5 <;>
+    subst k3 <;> subst k4 <;> subst k5 <;>
+    simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem good_of_not_bad5 (a b c d e : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hde : d<e)
+    (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hoe : e%2=1) (hn : ¬ Bad5 a b c d e) : Diss5 a b c d e := by
+  intro k1 k2 k3 k4 k5 ht1 ht2 ht3 ht4 ht5 hs
+  rcases ht1 with h1 | h1 | h1 <;> rcases ht2 with h2 | h2 | h2 <;> subst k1 <;> subst k2
+  · exact fixed_0_0 a b c d e ha hab hbc hcd hde hoa hob hoc hod hoe hn k3 k4 k5 ht3 ht4 ht5 hs
+  · exact fixed_0_1 a b c d e ha hab hbc hcd hde hoa hob hoc hod hoe hn k3 k4 k5 ht3 ht4 ht5 hs
+  · exact fixed_0_2 a b c d e ha hab hbc hcd hde hoa hob hoc hod hoe hn k3 k4 k5 ht3 ht4 ht5 hs
+  · exact fixed_1_0 a b c d e ha hab hbc hcd hde hoa hob hoc hod hoe hn k3 k4 k5 ht3 ht4 ht5 hs
+  · exact fixed_1_1 a b c d e ha hab hbc hcd hde hoa hob hoc hod hoe hn k3 k4 k5 ht3 ht4 ht5 hs
+  · exact fixed_1_2 a b c d e ha hab hbc hcd hde hoa hob hoc hod hoe hn k3 k4 k5 ht3 ht4 ht5 hs
+  · exact fixed_2_0 a b c d e ha hab hbc hcd hde hoa hob hoc hod hoe hn k3 k4 k5 ht3 ht4 ht5 hs
+  · exact fixed_2_1 a b c d e ha hab hbc hcd hde hoa hob hoc hod hoe hn k3 k4 k5 ht3 ht4 ht5 hs
+  · exact fixed_2_2 a b c d e ha hab hbc hcd hde hoa hob hoc hod hoe hn k3 k4 k5 ht3 ht4 ht5 hs
+
+theorem odd9_dissociated5 (x1 x2 x3 x4 a u v w M : Int)
+    (hp : 0 < x1) (h12 : x1 < x2) (h23 : x2 < x3) (h34 : x3 < x4)
+    (h4a : x4 < a) (hau : a < u) (huv : u < v) (hvw : v < w) (hwM : w < M)
+    (odd_x1 : x1%2=1) (odd_x2 : x2%2=1) (odd_x3 : x3%2=1) (odd_x4 : x4%2=1) (odd_a : a%2=1) (odd_u : u%2=1) (odd_v : v%2=1) (odd_w : w%2=1) (odd_M : M%2=1) :
+    ∃ p q r s t : Int, p ∈ [x1,x2,x3,x4,a,u,v,w,M] ∧ q ∈ [x1,x2,x3,x4,a,u,v,w,M] ∧ r ∈ [x1,x2,x3,x4,a,u,v,w,M] ∧ s ∈ [x1,x2,x3,x4,a,u,v,w,M] ∧ t ∈ [x1,x2,x3,x4,a,u,v,w,M] ∧ p<q ∧ q<r ∧ r<s ∧ s<t ∧
+      Diss5 p q r s t := by
+  classical
+  by_cases h : ∃ p q r s t : Int, p ∈ [x1,x2,x3,x4,a,u,v,w,M] ∧ q ∈ [x1,x2,x3,x4,a,u,v,w,M] ∧ r ∈ [x1,x2,x3,x4,a,u,v,w,M] ∧ s ∈ [x1,x2,x3,x4,a,u,v,w,M] ∧ t ∈ [x1,x2,x3,x4,a,u,v,w,M] ∧ p<q ∧ q<r ∧ r<s ∧ s<t ∧ Diss5 p q r s t
+  · exact h
+  · exfalso
+    apply no_all_bad5 x1 x2 x3 x4 a u v w M hp h12 h23 h34 h4a hau huv hvw hwM
+    intro p q r s t mp mq mr ms mt hpq hqr hrs hst
+    by_cases hb : Bad5 p q r s t
+    · exact hb
+    · have hall : ∀ z ∈ [x1,x2,x3,x4,a,u,v,w,M], 0<z ∧ z%2=1 := by
+        intro z hz
+        simp at hz
+        rcases hz with he | he | he | he | he | he | he | he | he <;> subst z <;> constructor <;> omega
+      exact False.elim (h ⟨p,q,r,s,t,mp,mq,mr,ms,mt,hpq,hqr,hrs,hst,
+        good_of_not_bad5 p q r s t (hall p mp).1 hpq hqr hrs hst
+          (hall p mp).2 (hall q mq).2 (hall r mr).2 (hall s ms).2 (hall t mt).2 hb⟩)
+
+def Diss2 (a b : Int) : Prop :=
+  ∀ k1 k2 : Int, Ternary k1 → Ternary k2 →
+    k1*a+k2*b=0 → k1=0 ∧ k2=0
+
+def Diss3 (a b c : Int) : Prop :=
+  ∀ k1 k2 k3 : Int, Ternary k1 → Ternary k2 → Ternary k3 →
+    k1*a+k2*b+k3*c=0 → k1=0 ∧ k2=0 ∧ k3=0
+
+def Diss4 (a b c d : Int) : Prop :=
+  ∀ k1 k2 k3 k4 : Int, Ternary k1 → Ternary k2 → Ternary k3 → Ternary k4 →
+    k1*a+k2*b+k3*c+k4*d=0 → k1=0 ∧ k2=0 ∧ k3=0 ∧ k4=0
+
+def HasDiss2 (xs : List Int) : Prop :=
+  ∃ a b : Int, a ∈ xs ∧ b ∈ xs ∧ Diss2 a b
+
+def HasDiss3 (xs : List Int) : Prop :=
+  ∃ a b c : Int, a ∈ xs ∧ b ∈ xs ∧ c ∈ xs ∧ Diss3 a b c
+
+def HasDiss4 (xs : List Int) : Prop :=
+  ∃ a b c d : Int, a ∈ xs ∧ b ∈ xs ∧ c ∈ xs ∧ d ∈ xs ∧ Diss4 a b c d
+
+def HasDiss5 (xs : List Int) : Prop :=
+  ∃ a b c d e : Int, a ∈ xs ∧ b ∈ xs ∧ c ∈ xs ∧ d ∈ xs ∧ e ∈ xs ∧ Diss5 a b c d e
+
+theorem pos2_good (a b : Int) (ha : 0<a) (hab : a<b)   : Diss2 a b := by
+  intro k1 k2 ht1 ht2 hs
+  rcases ht1 with h1 | h1 | h1 <;> rcases ht2 with h2 | h2 | h2 <;>
+    subst k1 <;> subst k2 <;> simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem odd3_good (a b c : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1)  : Diss3 a b c := by
+  intro k1 k2 k3 ht1 ht2 ht3 hs
+  rcases ht1 with h1 | h1 | h1 <;> rcases ht2 with h2 | h2 | h2 <;> rcases ht3 with h3 | h3 | h3 <;>
+    subst k1 <;> subst k2 <;> subst k3 <;> simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem odd4_fixed0 (a b c d : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hn : ¬ Bad4 a b c d)
+    (k2 k3 k4 : Int) (ht2 : Ternary k2) (ht3 : Ternary k3) (ht4 : Ternary k4)
+    (hs : (-1 : Int)*a+k2*b+k3*c+k4*d=0) : (-1 : Int)=0 ∧ k2=0 ∧ k3=0 ∧ k4=0 := by
+  unfold Bad4 at hn
+  rcases ht2 with h2 | h2 | h2 <;> rcases ht3 with h3 | h3 | h3 <;> rcases ht4 with h4 | h4 | h4 <;>
+    subst k2 <;> subst k3 <;> subst k4 <;> simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem odd4_fixed1 (a b c d : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hn : ¬ Bad4 a b c d)
+    (k2 k3 k4 : Int) (ht2 : Ternary k2) (ht3 : Ternary k3) (ht4 : Ternary k4)
+    (hs : (0 : Int)*a+k2*b+k3*c+k4*d=0) : (0 : Int)=0 ∧ k2=0 ∧ k3=0 ∧ k4=0 := by
+  unfold Bad4 at hn
+  rcases ht2 with h2 | h2 | h2 <;> rcases ht3 with h3 | h3 | h3 <;> rcases ht4 with h4 | h4 | h4 <;>
+    subst k2 <;> subst k3 <;> subst k4 <;> simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem odd4_fixed2 (a b c d : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hn : ¬ Bad4 a b c d)
+    (k2 k3 k4 : Int) (ht2 : Ternary k2) (ht3 : Ternary k3) (ht4 : Ternary k4)
+    (hs : (1 : Int)*a+k2*b+k3*c+k4*d=0) : (1 : Int)=0 ∧ k2=0 ∧ k3=0 ∧ k4=0 := by
+  unfold Bad4 at hn
+  rcases ht2 with h2 | h2 | h2 <;> rcases ht3 with h3 | h3 | h3 <;> rcases ht4 with h4 | h4 | h4 <;>
+    subst k2 <;> subst k3 <;> subst k4 <;> simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+
+theorem odd4_good (a b c d : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hoa : a%2=1) (hob : b%2=1) (hoc : c%2=1) (hod : d%2=1) (hn : ¬ Bad4 a b c d) : Diss4 a b c d := by
+  intro k1 k2 k3 k4 ht1 ht2 ht3 ht4 hs
+  rcases ht1 with h1 | h1 | h1 <;> subst k1
+  · exact odd4_fixed0 a b c d ha hab hbc hcd hoa hob hoc hod hn k2 k3 k4 ht2 ht3 ht4 hs
+  · exact odd4_fixed1 a b c d ha hab hbc hcd hoa hob hoc hod hn k2 k3 k4 ht2 ht3 ht4 hs
+  · exact odd4_fixed2 a b c d ha hab hbc hcd hoa hob hoc hod hn k2 k3 k4 ht2 ht3 ht4 hs
+
+theorem odd5_has4 (a b c d e : Int) (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hde : d<e)
+    (hoa:a%2=1) (hob:b%2=1) (hoc:c%2=1) (hod:d%2=1) (hoe:e%2=1) :
+    HasDiss4 [a,b,c,d,e] := by
+  by_cases h0 : Bad4 a b c d
+  ·
+    by_cases h1 : Bad4 a b c e
+    ·
+      by_cases h2 : Bad4 a b d e
+      ·
+        by_cases h3 : Bad4 a c d e
+        ·
+          by_cases h4 : Bad4 b c d e
+          ·
+            unfold Bad4 at h0 h1 h2 h3 h4
+            omega
+          · exact ⟨b,c,d,e,(by simp),(by simp),(by simp),(by simp),odd4_good b c d e (by omega) (by omega) (by omega) (by omega) hob hoc hod hoe h4⟩
+        · exact ⟨a,c,d,e,(by simp),(by simp),(by simp),(by simp),odd4_good a c d e (by omega) (by omega) (by omega) (by omega) hoa hoc hod hoe h3⟩
+      · exact ⟨a,b,d,e,(by simp),(by simp),(by simp),(by simp),odd4_good a b d e (by omega) (by omega) (by omega) (by omega) hoa hob hod hoe h2⟩
+    · exact ⟨a,b,c,e,(by simp),(by simp),(by simp),(by simp),odd4_good a b c e (by omega) (by omega) (by omega) (by omega) hoa hob hoc hoe h1⟩
+  · exact ⟨a,b,c,d,(by simp),(by simp),(by simp),(by simp),odd4_good a b c d (by omega) (by omega) (by omega) (by omega) hoa hob hoc hod h0⟩
+
+theorem has2_mono {xs ys : List Int} (hsub : ∀ x ∈ xs, x∈ys) (h : HasDiss2 xs) : HasDiss2 ys := by
+  rcases h with ⟨a,b,ma,mb,hd⟩
+  exact ⟨a,b,hsub a ma,hsub b mb,hd⟩
+
+theorem scale2 (a b : Int) (h : Diss2 a b) : Diss2 (2*a) (2*b) := by
+  intro k1 k2 ht1 ht2 hs
+  have e1 : k1*(2*a) = 2*(k1*a) := by ac_rfl
+  have e2 : k2*(2*b) = 2*(k2*b) := by ac_rfl
+  rw [e1,e2] at hs
+  exact h k1 k2 ht1 ht2 (by omega)
+
+theorem has3_mono {xs ys : List Int} (hsub : ∀ x ∈ xs, x∈ys) (h : HasDiss3 xs) : HasDiss3 ys := by
+  rcases h with ⟨a,b,c,ma,mb,mc,hd⟩
+  exact ⟨a,b,c,hsub a ma,hsub b mb,hsub c mc,hd⟩
+
+theorem scale3 (a b c : Int) (h : Diss3 a b c) : Diss3 (2*a) (2*b) (2*c) := by
+  intro k1 k2 k3 ht1 ht2 ht3 hs
+  have e1 : k1*(2*a) = 2*(k1*a) := by ac_rfl
+  have e2 : k2*(2*b) = 2*(k2*b) := by ac_rfl
+  have e3 : k3*(2*c) = 2*(k3*c) := by ac_rfl
+  rw [e1,e2,e3] at hs
+  exact h k1 k2 k3 ht1 ht2 ht3 (by omega)
+
+theorem extend3 (o a b : Int) (ho : o%2=1) (hea : a%2=0) (heb : b%2=0) (hd : Diss2 a b) : Diss3 o a b := by
+  intro k1 k2 k3 ht1 ht2 ht3 hs
+  have e2 : k2*a = 2*(k2*(a/2)) := by
+    calc
+      k2*a = k2*(2*(a/2)) := congrArg (fun z : Int => k2*z) (by omega)
+      _ = 2*(k2*(a/2)) := by ac_rfl
+  have e3 : k3*b = 2*(k3*(b/2)) := by
+    calc
+      k3*b = k3*(2*(b/2)) := congrArg (fun z : Int => k3*z) (by omega)
+      _ = 2*(k3*(b/2)) := by ac_rfl
+  have hzero : k1=0 := by
+    rw [e2,e3] at hs
+    rcases ht1 with h1 | h1 | h1 <;> rw [h1] at hs <;> simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+  rw [hzero] at hs
+  simp only [Int.zero_mul] at hs
+  exact ⟨hzero, hd k2 k3 ht2 ht3 (by omega)⟩
+
+theorem has4_mono {xs ys : List Int} (hsub : ∀ x ∈ xs, x∈ys) (h : HasDiss4 xs) : HasDiss4 ys := by
+  rcases h with ⟨a,b,c,d,ma,mb,mc,md,hd⟩
+  exact ⟨a,b,c,d,hsub a ma,hsub b mb,hsub c mc,hsub d md,hd⟩
+
+theorem scale4 (a b c d : Int) (h : Diss4 a b c d) : Diss4 (2*a) (2*b) (2*c) (2*d) := by
+  intro k1 k2 k3 k4 ht1 ht2 ht3 ht4 hs
+  have e1 : k1*(2*a) = 2*(k1*a) := by ac_rfl
+  have e2 : k2*(2*b) = 2*(k2*b) := by ac_rfl
+  have e3 : k3*(2*c) = 2*(k3*c) := by ac_rfl
+  have e4 : k4*(2*d) = 2*(k4*d) := by ac_rfl
+  rw [e1,e2,e3,e4] at hs
+  exact h k1 k2 k3 k4 ht1 ht2 ht3 ht4 (by omega)
+
+theorem extend4 (o a b c : Int) (ho : o%2=1) (hea : a%2=0) (heb : b%2=0) (hec : c%2=0) (hd : Diss3 a b c) : Diss4 o a b c := by
+  intro k1 k2 k3 k4 ht1 ht2 ht3 ht4 hs
+  have e2 : k2*a = 2*(k2*(a/2)) := by
+    calc
+      k2*a = k2*(2*(a/2)) := congrArg (fun z : Int => k2*z) (by omega)
+      _ = 2*(k2*(a/2)) := by ac_rfl
+  have e3 : k3*b = 2*(k3*(b/2)) := by
+    calc
+      k3*b = k3*(2*(b/2)) := congrArg (fun z : Int => k3*z) (by omega)
+      _ = 2*(k3*(b/2)) := by ac_rfl
+  have e4 : k4*c = 2*(k4*(c/2)) := by
+    calc
+      k4*c = k4*(2*(c/2)) := congrArg (fun z : Int => k4*z) (by omega)
+      _ = 2*(k4*(c/2)) := by ac_rfl
+  have hzero : k1=0 := by
+    rw [e2,e3,e4] at hs
+    rcases ht1 with h1 | h1 | h1 <;> rw [h1] at hs <;> simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+  rw [hzero] at hs
+  simp only [Int.zero_mul] at hs
+  exact ⟨hzero, hd k2 k3 k4 ht2 ht3 ht4 (by omega)⟩
+
+theorem has5_mono {xs ys : List Int} (hsub : ∀ x ∈ xs, x∈ys) (h : HasDiss5 xs) : HasDiss5 ys := by
+  rcases h with ⟨a,b,c,d,e,ma,mb,mc,md,me,hd⟩
+  exact ⟨a,b,c,d,e,hsub a ma,hsub b mb,hsub c mc,hsub d md,hsub e me,hd⟩
+
+theorem scale5 (a b c d e : Int) (h : Diss5 a b c d e) : Diss5 (2*a) (2*b) (2*c) (2*d) (2*e) := by
+  intro k1 k2 k3 k4 k5 ht1 ht2 ht3 ht4 ht5 hs
+  have e1 : k1*(2*a) = 2*(k1*a) := by ac_rfl
+  have e2 : k2*(2*b) = 2*(k2*b) := by ac_rfl
+  have e3 : k3*(2*c) = 2*(k3*c) := by ac_rfl
+  have e4 : k4*(2*d) = 2*(k4*d) := by ac_rfl
+  have e5 : k5*(2*e) = 2*(k5*e) := by ac_rfl
+  rw [e1,e2,e3,e4,e5] at hs
+  exact h k1 k2 k3 k4 k5 ht1 ht2 ht3 ht4 ht5 (by omega)
+
+theorem extend5 (o a b c d : Int) (ho : o%2=1) (hea : a%2=0) (heb : b%2=0) (hec : c%2=0) (hed : d%2=0) (hd : Diss4 a b c d) : Diss5 o a b c d := by
+  intro k1 k2 k3 k4 k5 ht1 ht2 ht3 ht4 ht5 hs
+  have e2 : k2*a = 2*(k2*(a/2)) := by
+    calc
+      k2*a = k2*(2*(a/2)) := congrArg (fun z : Int => k2*z) (by omega)
+      _ = 2*(k2*(a/2)) := by ac_rfl
+  have e3 : k3*b = 2*(k3*(b/2)) := by
+    calc
+      k3*b = k3*(2*(b/2)) := congrArg (fun z : Int => k3*z) (by omega)
+      _ = 2*(k3*(b/2)) := by ac_rfl
+  have e4 : k4*c = 2*(k4*(c/2)) := by
+    calc
+      k4*c = k4*(2*(c/2)) := congrArg (fun z : Int => k4*z) (by omega)
+      _ = 2*(k4*(c/2)) := by ac_rfl
+  have e5 : k5*d = 2*(k5*(d/2)) := by
+    calc
+      k5*d = k5*(2*(d/2)) := congrArg (fun z : Int => k5*z) (by omega)
+      _ = 2*(k5*(d/2)) := by ac_rfl
+  have hzero : k1=0 := by
+    rw [e2,e3,e4,e5] at hs
+    rcases ht1 with h1 | h1 | h1 <;> rw [h1] at hs <;> simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+  rw [hzero] at hs
+  simp only [Int.zero_mul] at hs
+  exact ⟨hzero, hd k2 k3 k4 k5 ht2 ht3 ht4 ht5 (by omega)⟩
+
+theorem extract2_2 (xs : List Int) (hs : xs.Pairwise (fun x y => x<y))
+    (hp : ∀ x∈xs, 0<x) 
+    (hn : 2≤xs.length) : HasDiss2 xs := by
+  cases xs with
+  | nil => simp at hn
+  | cons z1 rest =>
+    cases rest with
+    | nil => simp at hn
+    | cons z2 rest =>
+      have hlt1 : z1 < z2 := (List.pairwise_cons.mp hs).1 _ (by simp)
+      have hs1 := (List.pairwise_cons.mp hs).2
+      exact ⟨z1,z2,(by simp),(by simp),pos2_good z1 z2 (hp _ (by simp)) hlt1 ⟩
+
+theorem extract3_3 (xs : List Int) (hs : xs.Pairwise (fun x y => x<y))
+    (hp : ∀ x∈xs, 0<x) (ho : ∀ x∈xs, x%2=1)
+    (hn : 3≤xs.length) : HasDiss3 xs := by
+  cases xs with
+  | nil => simp at hn
+  | cons z1 rest =>
+    cases rest with
+    | nil => simp at hn
+    | cons z2 rest =>
+      cases rest with
+      | nil => simp at hn
+      | cons z3 rest =>
+        have hlt1 : z1 < z2 := (List.pairwise_cons.mp hs).1 _ (by simp)
+        have hs1 := (List.pairwise_cons.mp hs).2
+        have hlt2 : z2 < z3 := (List.pairwise_cons.mp hs1).1 _ (by simp)
+        have hs2 := (List.pairwise_cons.mp hs1).2
+        exact ⟨z1,z2,z3,(by simp),(by simp),(by simp),odd3_good z1 z2 z3 (hp _ (by simp)) hlt1 hlt2 (ho _ (by simp)) (ho _ (by simp)) (ho _ (by simp))⟩
+
+theorem extract4_5 (xs : List Int) (hs : xs.Pairwise (fun x y => x<y))
+    (hp : ∀ x∈xs, 0<x) (ho : ∀ x∈xs, x%2=1)
+    (hn : 5≤xs.length) : HasDiss4 xs := by
+  cases xs with
+  | nil => simp at hn
+  | cons z1 rest =>
+    cases rest with
+    | nil => simp at hn
+    | cons z2 rest =>
+      cases rest with
+      | nil => simp at hn
+      | cons z3 rest =>
+        cases rest with
+        | nil => simp at hn
+        | cons z4 rest =>
+          cases rest with
+          | nil => simp at hn
+          | cons z5 rest =>
+            have hlt1 : z1 < z2 := (List.pairwise_cons.mp hs).1 _ (by simp)
+            have hs1 := (List.pairwise_cons.mp hs).2
+            have hlt2 : z2 < z3 := (List.pairwise_cons.mp hs1).1 _ (by simp)
+            have hs2 := (List.pairwise_cons.mp hs1).2
+            have hlt3 : z3 < z4 := (List.pairwise_cons.mp hs2).1 _ (by simp)
+            have hs3 := (List.pairwise_cons.mp hs2).2
+            have hlt4 : z4 < z5 := (List.pairwise_cons.mp hs3).1 _ (by simp)
+            have hs4 := (List.pairwise_cons.mp hs3).2
+            have hh := odd5_has4 z1 z2 z3 z4 z5 (hp _ (by simp)) hlt1 hlt2 hlt3 hlt4 (ho _ (by simp)) (ho _ (by simp)) (ho _ (by simp)) (ho _ (by simp)) (ho _ (by simp))
+            apply has4_mono _ hh
+            intro x hx
+            exact List.mem_append_left rest hx
+
+theorem extract5_9 (xs : List Int) (hs : xs.Pairwise (fun x y => x<y))
+    (hp : ∀ x∈xs, 0<x) (ho : ∀ x∈xs, x%2=1)
+    (hn : 9≤xs.length) : HasDiss5 xs := by
+  cases xs with
+  | nil => simp at hn
+  | cons z1 rest =>
+    cases rest with
+    | nil => simp at hn
+    | cons z2 rest =>
+      cases rest with
+      | nil => simp at hn
+      | cons z3 rest =>
+        cases rest with
+        | nil => simp at hn
+        | cons z4 rest =>
+          cases rest with
+          | nil => simp at hn
+          | cons z5 rest =>
+            cases rest with
+            | nil => simp at hn
+            | cons z6 rest =>
+              cases rest with
+              | nil => simp at hn
+              | cons z7 rest =>
+                cases rest with
+                | nil => simp at hn
+                | cons z8 rest =>
+                  cases rest with
+                  | nil => simp at hn
+                  | cons z9 rest =>
+                    have hlt1 : z1 < z2 := (List.pairwise_cons.mp hs).1 _ (by simp)
+                    have hs1 := (List.pairwise_cons.mp hs).2
+                    have hlt2 : z2 < z3 := (List.pairwise_cons.mp hs1).1 _ (by simp)
+                    have hs2 := (List.pairwise_cons.mp hs1).2
+                    have hlt3 : z3 < z4 := (List.pairwise_cons.mp hs2).1 _ (by simp)
+                    have hs3 := (List.pairwise_cons.mp hs2).2
+                    have hlt4 : z4 < z5 := (List.pairwise_cons.mp hs3).1 _ (by simp)
+                    have hs4 := (List.pairwise_cons.mp hs3).2
+                    have hlt5 : z5 < z6 := (List.pairwise_cons.mp hs4).1 _ (by simp)
+                    have hs5 := (List.pairwise_cons.mp hs4).2
+                    have hlt6 : z6 < z7 := (List.pairwise_cons.mp hs5).1 _ (by simp)
+                    have hs6 := (List.pairwise_cons.mp hs5).2
+                    have hlt7 : z7 < z8 := (List.pairwise_cons.mp hs6).1 _ (by simp)
+                    have hs7 := (List.pairwise_cons.mp hs6).2
+                    have hlt8 : z8 < z9 := (List.pairwise_cons.mp hs7).1 _ (by simp)
+                    have hs8 := (List.pairwise_cons.mp hs7).2
+                    obtain ⟨p,q,r,s,t,mp,mq,mr,ms,mt,_,_,_,_,hd⟩ := odd9_dissociated5 z1 z2 z3 z4 z5 z6 z7 z8 z9 (hp _ (by simp)) hlt1 hlt2 hlt3 hlt4 hlt5 hlt6 hlt7 hlt8 (ho _ (by simp)) (ho _ (by simp)) (ho _ (by simp)) (ho _ (by simp)) (ho _ (by simp)) (ho _ (by simp)) (ho _ (by simp)) (ho _ (by simp)) (ho _ (by simp))
+                    exact ⟨p,q,r,s,t,List.mem_append_left rest mp,List.mem_append_left rest mq,List.mem_append_left rest mr,List.mem_append_left rest ms,List.mem_append_left rest mt,hd⟩
+
+def oddB (x : Int) : Bool := x%2 == 1
+
+theorem oddB_true (x : Int) (h : oddB x = true) : x%2=1 := by
+  simpa [oddB] using h
+
+theorem oddB_false (x : Int) (h : oddB x = false) : x%2=0 := by
+  have hn : x%2 ≠ 1 := by simpa [oddB] using h
+  omega
+
+theorem parity_count (xs : List Int) :
+    (xs.filter oddB).length + (xs.filter (fun x => !oddB x)).length = xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    cases h : oddB x <;> simp [List.filter_cons, h, ih] <;> omega
+
+theorem pairwise_filter (xs : List Int) (f : Int → Bool)
+    (h : xs.Pairwise (fun x y => x<y)) :
+    (xs.filter f).Pairwise (fun x y => x<y) := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    have hs := List.pairwise_cons.mp h
+    cases hx : f x
+    · simpa [List.filter_cons, hx] using ih hs.2
+    · simp only [List.filter_cons, hx, if_true, List.pairwise_cons]
+      exact ⟨fun y hy => hs.1 y (List.mem_filter.mp hy).1, ih hs.2⟩
+
+theorem half_pairwise (xs : List Int) (h : xs.Pairwise (fun x y => x<y))
+    (he : ∀ x∈xs, x%2=0) : (xs.map (fun x => x/2)).Pairwise (fun x y => x<y) := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    have hs := List.pairwise_cons.mp h
+    simp only [List.map_cons, List.pairwise_cons]
+    refine ⟨?_, ih hs.2 (fun z hz => he z (by simp [hz]))⟩
+    intro y hy
+    obtain ⟨z,hz,rfl⟩ := List.mem_map.mp hy
+    have hlt := hs.1 z hz
+    have he1 := he x (by simp)
+    have he2 := he z (by simp [hz])
+    omega
+
+theorem none_odd_even (xs : List Int) (hn : xs.filter oddB = []) :
+    ∀ x∈xs, x%2=0 := by
+  intro x hx
+  cases hp : oddB x
+  · exact oddB_false x hp
+  · have hm : x∈xs.filter oddB := List.mem_filter.mpr ⟨hx,hp⟩
+    rw [hn] at hm
+    simp at hm
+
+theorem all_in_even (xs : List Int) (x : Int) (hx : x∈xs.filter (fun z => !oddB z)) : x%2=0 := by
+  have h := (List.mem_filter.mp hx).2
+  cases hp : oddB x
+  · exact oddB_false x hp
+  · simp [hp] at h
+
+theorem half_bound (xs : List Int) (B : Nat) (hB : ∀ x∈xs, 0<x ∧ x≤(B+1 : Nat))
+    (he : ∀ x∈xs, x%2=0) :
+    ∀ x : Int, x ∈ xs.map (fun z : Int => z/2) → 0<x ∧ x≤(B : Int) := by
+  intro x hx
+  obtain ⟨z,hz,rfl⟩ := List.mem_map.mp hx
+  have hb := hB z hz
+  have hev := he z hz
+  omega
+
+theorem impossible_zero_bound (xs : List Int) (hB : ∀ x∈xs, 0<x ∧ x≤(0 : Nat))
+    (hn : 1≤xs.length) : False := by
+  cases xs with
+  | nil => simp at hn
+  | cons x rest =>
+    have hh := hB x (by simp)
+    omega
+
+theorem pos2_bounded (B : Nat) (xs : List Int) (hB : ∀ x∈xs, 0<x ∧ x≤(B : Nat))
+    (hS : xs.Pairwise (fun x y => x<y)) (hn : 2≤xs.length) : HasDiss2 xs :=
+  extract2_2 xs hS (fun x hx => (hB x hx).1) hn
+
+theorem pos3_bounded (B : Nat) (xs : List Int) (hB : ∀ x∈xs, 0<x ∧ x≤(B : Nat))
+    (hS : xs.Pairwise (fun x y => x<y)) (hn : 4≤xs.length) : HasDiss3 xs := by
+  induction B generalizing xs with
+  | zero => exact False.elim (impossible_zero_bound xs hB (by omega))
+  | succ B ih =>
+    have htotal := parity_count xs
+    by_cases hmany : 3 ≤ (xs.filter oddB).length
+    · apply has3_mono (fun x hx => (List.mem_filter.mp hx).1)
+      exact extract3_3 (xs.filter oddB) (pairwise_filter xs oddB hS)
+        (fun x hx => (hB x (List.mem_filter.mp hx).1).1)
+        (fun x hx => oddB_true x (List.mem_filter.mp hx).2) hmany
+    · by_cases hnone : xs.filter oddB = []
+      · have he := none_odd_even xs hnone
+        have half := ih (xs.map (fun z : Int => z/2)) (half_bound xs B hB he)
+          (half_pairwise xs hS he) (by simpa using hn)
+        rcases half with ⟨a,b,c,ma,mb,mc,hd⟩
+        obtain ⟨za,mza,ea⟩ := List.mem_map.mp ma
+        have hea : za = 2*a := by
+          have hh := he za mza
+          omega
+        obtain ⟨zb,mzb,eb⟩ := List.mem_map.mp mb
+        have heb : zb = 2*b := by
+          have hh := he zb mzb
+          omega
+        obtain ⟨zc,mzc,ec⟩ := List.mem_map.mp mc
+        have hec : zc = 2*c := by
+          have hh := he zc mzc
+          omega
+        refine ⟨za,zb,zc,mza,mzb,mzc,?_⟩
+        rw [hea,heb,hec]
+        exact scale3 a b c hd
+      · have hEven : 2 ≤ (xs.filter (fun x => !oddB x)).length := by omega
+        have hh := pos2_bounded (B+1) (xs.filter (fun x => !oddB x))
+          (fun x hx => hB x (List.mem_filter.mp hx).1) (pairwise_filter xs _ hS) hEven
+        rcases hh with ⟨a,b,ma,mb,hd⟩
+        cases ho : xs.filter oddB with
+        | nil => exact False.elim (hnone ho)
+        | cons o rest =>
+          have hm : o∈xs.filter oddB := by rw [ho]; simp
+          have hodd := oddB_true o (List.mem_filter.mp hm).2
+          exact ⟨o,a,b,(List.mem_filter.mp hm).1,(List.mem_filter.mp ma).1,(List.mem_filter.mp mb).1,extend3 o a b hodd (all_in_even xs a ma) (all_in_even xs b mb) hd⟩
+
+theorem pos4_bounded (B : Nat) (xs : List Int) (hB : ∀ x∈xs, 0<x ∧ x≤(B : Nat))
+    (hS : xs.Pairwise (fun x y => x<y)) (hn : 8≤xs.length) : HasDiss4 xs := by
+  induction B generalizing xs with
+  | zero => exact False.elim (impossible_zero_bound xs hB (by omega))
+  | succ B ih =>
+    have htotal := parity_count xs
+    by_cases hmany : 5 ≤ (xs.filter oddB).length
+    · apply has4_mono (fun x hx => (List.mem_filter.mp hx).1)
+      exact extract4_5 (xs.filter oddB) (pairwise_filter xs oddB hS)
+        (fun x hx => (hB x (List.mem_filter.mp hx).1).1)
+        (fun x hx => oddB_true x (List.mem_filter.mp hx).2) hmany
+    · by_cases hnone : xs.filter oddB = []
+      · have he := none_odd_even xs hnone
+        have half := ih (xs.map (fun z : Int => z/2)) (half_bound xs B hB he)
+          (half_pairwise xs hS he) (by simpa using hn)
+        rcases half with ⟨a,b,c,d,ma,mb,mc,md,hd⟩
+        obtain ⟨za,mza,ea⟩ := List.mem_map.mp ma
+        have hea : za = 2*a := by
+          have hh := he za mza
+          omega
+        obtain ⟨zb,mzb,eb⟩ := List.mem_map.mp mb
+        have heb : zb = 2*b := by
+          have hh := he zb mzb
+          omega
+        obtain ⟨zc,mzc,ec⟩ := List.mem_map.mp mc
+        have hec : zc = 2*c := by
+          have hh := he zc mzc
+          omega
+        obtain ⟨zd,mzd,ed⟩ := List.mem_map.mp md
+        have hed : zd = 2*d := by
+          have hh := he zd mzd
+          omega
+        refine ⟨za,zb,zc,zd,mza,mzb,mzc,mzd,?_⟩
+        rw [hea,heb,hec,hed]
+        exact scale4 a b c d hd
+      · have hEven : 4 ≤ (xs.filter (fun x => !oddB x)).length := by omega
+        have hh := pos3_bounded (B+1) (xs.filter (fun x => !oddB x))
+          (fun x hx => hB x (List.mem_filter.mp hx).1) (pairwise_filter xs _ hS) hEven
+        rcases hh with ⟨a,b,c,ma,mb,mc,hd⟩
+        cases ho : xs.filter oddB with
+        | nil => exact False.elim (hnone ho)
+        | cons o rest =>
+          have hm : o∈xs.filter oddB := by rw [ho]; simp
+          have hodd := oddB_true o (List.mem_filter.mp hm).2
+          exact ⟨o,a,b,c,(List.mem_filter.mp hm).1,(List.mem_filter.mp ma).1,(List.mem_filter.mp mb).1,(List.mem_filter.mp mc).1,extend4 o a b c hodd (all_in_even xs a ma) (all_in_even xs b mb) (all_in_even xs c mc) hd⟩
+
+theorem pos5_bounded (B : Nat) (xs : List Int) (hB : ∀ x∈xs, 0<x ∧ x≤(B : Nat))
+    (hS : xs.Pairwise (fun x y => x<y)) (hn : 16≤xs.length) : HasDiss5 xs := by
+  induction B generalizing xs with
+  | zero => exact False.elim (impossible_zero_bound xs hB (by omega))
+  | succ B ih =>
+    have htotal := parity_count xs
+    by_cases hmany : 9 ≤ (xs.filter oddB).length
+    · apply has5_mono (fun x hx => (List.mem_filter.mp hx).1)
+      exact extract5_9 (xs.filter oddB) (pairwise_filter xs oddB hS)
+        (fun x hx => (hB x (List.mem_filter.mp hx).1).1)
+        (fun x hx => oddB_true x (List.mem_filter.mp hx).2) hmany
+    · by_cases hnone : xs.filter oddB = []
+      · have he := none_odd_even xs hnone
+        have half := ih (xs.map (fun z : Int => z/2)) (half_bound xs B hB he)
+          (half_pairwise xs hS he) (by simpa using hn)
+        rcases half with ⟨a,b,c,d,e,ma,mb,mc,md,me,hd⟩
+        obtain ⟨za,mza,ea⟩ := List.mem_map.mp ma
+        have hea : za = 2*a := by
+          have hh := he za mza
+          omega
+        obtain ⟨zb,mzb,eb⟩ := List.mem_map.mp mb
+        have heb : zb = 2*b := by
+          have hh := he zb mzb
+          omega
+        obtain ⟨zc,mzc,ec⟩ := List.mem_map.mp mc
+        have hec : zc = 2*c := by
+          have hh := he zc mzc
+          omega
+        obtain ⟨zd,mzd,ed⟩ := List.mem_map.mp md
+        have hed : zd = 2*d := by
+          have hh := he zd mzd
+          omega
+        obtain ⟨ze,mze,ee⟩ := List.mem_map.mp me
+        have hee : ze = 2*e := by
+          have hh := he ze mze
+          omega
+        refine ⟨za,zb,zc,zd,ze,mza,mzb,mzc,mzd,mze,?_⟩
+        rw [hea,heb,hec,hed,hee]
+        exact scale5 a b c d e hd
+      · have hEven : 8 ≤ (xs.filter (fun x => !oddB x)).length := by omega
+        have hh := pos4_bounded (B+1) (xs.filter (fun x => !oddB x))
+          (fun x hx => hB x (List.mem_filter.mp hx).1) (pairwise_filter xs _ hS) hEven
+        rcases hh with ⟨a,b,c,d,ma,mb,mc,md,hd⟩
+        cases ho : xs.filter oddB with
+        | nil => exact False.elim (hnone ho)
+        | cons o rest =>
+          have hm : o∈xs.filter oddB := by rw [ho]; simp
+          have hodd := oddB_true o (List.mem_filter.mp hm).2
+          exact ⟨o,a,b,c,d,(List.mem_filter.mp hm).1,(List.mem_filter.mp ma).1,(List.mem_filter.mp mb).1,(List.mem_filter.mp mc).1,(List.mem_filter.mp md).1,extend5 o a b c d hodd (all_in_even xs a ma) (all_in_even xs b mb) (all_in_even xs c mc) (all_in_even xs d md) hd⟩
+
+theorem finite_bound (xs : List Int) : ∃ B : Nat, ∀ x∈xs, x≤(B : Nat) := by
+  induction xs with
+  | nil => exact ⟨0, by simp⟩
+  | cons a xs ih =>
+    obtain ⟨B,hB⟩ := ih
+    refine ⟨B+a.toNat,?_⟩
+    intro x hx
+    rcases List.mem_cons.mp hx with h | h
+    · subst x
+      omega
+    · have hb := hB x h
+      omega
+
+theorem positive16_dissociated5 (xs : List Int)
+    (hs : xs.Pairwise (fun x y => x<y)) (hp : ∀ x∈xs, 0<x)
+    (hn : 16≤xs.length) : HasDiss5 xs := by
+  obtain ⟨B,hB⟩ := finite_bound xs
+  exact pos5_bounded B xs (fun x hx => ⟨hp x hx,hB x hx⟩) hs hn
+
+def Diss6 (a b c d e f : Int) : Prop :=
+  ∀ k1 k2 k3 k4 k5 k6 : Int, Ternary k1 → Ternary k2 → Ternary k3 → Ternary k4 → Ternary k5 → Ternary k6 →
+  k1*a+k2*b+k3*c+k4*d+k5*e+k6*f=0 → k1=0 ∧ k2=0 ∧ k3=0 ∧ k4=0 ∧ k5=0 ∧ k6=0
+def HasDiss6 (xs : List Int) : Prop :=
+  ∃ a b c d e f : Int, a ∈ xs ∧ b ∈ xs ∧ c ∈ xs ∧ d ∈ xs ∧ e ∈ xs ∧ f ∈ xs ∧ Diss6 a b c d e f
+def OddSix : Prop := ∀ xs : List Int, xs.Pairwise (fun x y => x<y) → (∀ x∈xs, 0<x) → (∀ x∈xs, x%2=1) → 17≤xs.length → HasDiss6 xs
+
+theorem has6_mono {xs ys : List Int} (hsub : ∀ x ∈ xs, x∈ys) (h : HasDiss6 xs) : HasDiss6 ys := by
+  rcases h with ⟨a,b,c,d,e,f,ma,mb,mc,md,me,mf,hd⟩
+  exact ⟨a,b,c,d,e,f,hsub a ma,hsub b mb,hsub c mc,hsub d md,hsub e me,hsub f mf,hd⟩
+
+theorem scale6 (a b c d e f : Int) (h : Diss6 a b c d e f) : Diss6 (2*a) (2*b) (2*c) (2*d) (2*e) (2*f) := by
+  intro k1 k2 k3 k4 k5 k6 ht1 ht2 ht3 ht4 ht5 ht6 hs
+  have e1 : k1*(2*a) = 2*(k1*a) := by ac_rfl
+  have e2 : k2*(2*b) = 2*(k2*b) := by ac_rfl
+  have e3 : k3*(2*c) = 2*(k3*c) := by ac_rfl
+  have e4 : k4*(2*d) = 2*(k4*d) := by ac_rfl
+  have e5 : k5*(2*e) = 2*(k5*e) := by ac_rfl
+  have e6 : k6*(2*f) = 2*(k6*f) := by ac_rfl
+  rw [e1,e2,e3,e4,e5,e6] at hs
+  exact h k1 k2 k3 k4 k5 k6 ht1 ht2 ht3 ht4 ht5 ht6 (by omega)
+
+theorem extend6 (o a b c d e : Int) (ho : o%2=1) (hea : a%2=0) (heb : b%2=0) (hec : c%2=0) (hed : d%2=0) (hee : e%2=0) (hd : Diss5 a b c d e) : Diss6 o a b c d e := by
+  intro k1 k2 k3 k4 k5 k6 ht1 ht2 ht3 ht4 ht5 ht6 hs
+  have e2 : k2*a = 2*(k2*(a/2)) := by
+    calc
+      k2*a = k2*(2*(a/2)) := congrArg (fun z : Int => k2*z) (by omega)
+      _ = 2*(k2*(a/2)) := by ac_rfl
+  have e3 : k3*b = 2*(k3*(b/2)) := by
+    calc
+      k3*b = k3*(2*(b/2)) := congrArg (fun z : Int => k3*z) (by omega)
+      _ = 2*(k3*(b/2)) := by ac_rfl
+  have e4 : k4*c = 2*(k4*(c/2)) := by
+    calc
+      k4*c = k4*(2*(c/2)) := congrArg (fun z : Int => k4*z) (by omega)
+      _ = 2*(k4*(c/2)) := by ac_rfl
+  have e5 : k5*d = 2*(k5*(d/2)) := by
+    calc
+      k5*d = k5*(2*(d/2)) := congrArg (fun z : Int => k5*z) (by omega)
+      _ = 2*(k5*(d/2)) := by ac_rfl
+  have e6 : k6*e = 2*(k6*(e/2)) := by
+    calc
+      k6*e = k6*(2*(e/2)) := congrArg (fun z : Int => k6*z) (by omega)
+      _ = 2*(k6*(e/2)) := by ac_rfl
+  have hzero : k1=0 := by
+    rw [e2,e3,e4,e5,e6] at hs
+    rcases ht1 with h1 | h1 | h1 <;> rw [h1] at hs <;> simp only [Int.neg_mul, Int.one_mul, Int.zero_mul] at hs <;> omega
+  rw [hzero] at hs
+  simp only [Int.zero_mul] at hs
+  exact ⟨hzero, hd k2 k3 k4 k5 k6 ht2 ht3 ht4 ht5 ht6 (by omega)⟩
+
+theorem pos6_bounded (hodd6 : OddSix) (B : Nat) (xs : List Int) (hB : ∀ x∈xs, 0<x ∧ x≤(B : Nat))
+    (hS : xs.Pairwise (fun x y => x<y)) (hn : 32≤xs.length) : HasDiss6 xs := by
+  induction B generalizing xs with
+  | zero => exact False.elim (impossible_zero_bound xs hB (by omega))
+  | succ B ih =>
+    have htotal := parity_count xs
+    by_cases hmany : 17 ≤ (xs.filter oddB).length
+    · apply has6_mono (fun x hx => (List.mem_filter.mp hx).1)
+      exact hodd6 (xs.filter oddB) (pairwise_filter xs oddB hS)
+        (fun x hx => (hB x (List.mem_filter.mp hx).1).1)
+        (fun x hx => oddB_true x (List.mem_filter.mp hx).2) hmany
+    · by_cases hnone : xs.filter oddB = []
+      · have he := none_odd_even xs hnone
+        have half := ih (xs.map (fun z : Int => z/2)) (half_bound xs B hB he)
+          (half_pairwise xs hS he) (by simpa using hn)
+        rcases half with ⟨a,b,c,d,e,f,ma,mb,mc,md,me,mf,hd⟩
+        obtain ⟨za,mza,ea⟩ := List.mem_map.mp ma
+        have hea : za = 2*a := by
+          have hh := he za mza
+          omega
+        obtain ⟨zb,mzb,eb⟩ := List.mem_map.mp mb
+        have heb : zb = 2*b := by
+          have hh := he zb mzb
+          omega
+        obtain ⟨zc,mzc,ec⟩ := List.mem_map.mp mc
+        have hec : zc = 2*c := by
+          have hh := he zc mzc
+          omega
+        obtain ⟨zd,mzd,ed⟩ := List.mem_map.mp md
+        have hed : zd = 2*d := by
+          have hh := he zd mzd
+          omega
+        obtain ⟨ze,mze,ee⟩ := List.mem_map.mp me
+        have hee : ze = 2*e := by
+          have hh := he ze mze
+          omega
+        obtain ⟨zf,mzf,ef⟩ := List.mem_map.mp mf
+        have hef : zf = 2*f := by
+          have hh := he zf mzf
+          omega
+        refine ⟨za,zb,zc,zd,ze,zf,mza,mzb,mzc,mzd,mze,mzf,?_⟩
+        rw [hea,heb,hec,hed,hee,hef]
+        exact scale6 a b c d e f hd
+      · have hEven : 16 ≤ (xs.filter (fun x => !oddB x)).length := by omega
+        have hh := pos5_bounded (B+1) (xs.filter (fun x => !oddB x))
+          (fun x hx => hB x (List.mem_filter.mp hx).1) (pairwise_filter xs _ hS) hEven
+        rcases hh with ⟨a,b,c,d,e,ma,mb,mc,md,me,hd⟩
+        cases ho : xs.filter oddB with
+        | nil => exact False.elim (hnone ho)
+        | cons o rest =>
+          have hm : o∈xs.filter oddB := by rw [ho]; simp
+          have hodd := oddB_true o (List.mem_filter.mp hm).2
+          exact ⟨o,a,b,c,d,e,(List.mem_filter.mp hm).1,(List.mem_filter.mp ma).1,(List.mem_filter.mp mb).1,(List.mem_filter.mp mc).1,(List.mem_filter.mp md).1,(List.mem_filter.mp me).1,extend6 o a b c d e hodd (all_in_even xs a ma) (all_in_even xs b mb) (all_in_even xs c mc) (all_in_even xs d md) (all_in_even xs e me) hd⟩
+
+theorem positive32_dissociated6 (hodd6 : OddSix) (xs : List Int)
+    (hs : xs.Pairwise (fun x y => x<y)) (hp : ∀ x∈xs, 0<x)
+    (hn : 32≤xs.length) : HasDiss6 xs := by
+  obtain ⟨B,hB⟩ := finite_bound xs
+  exact pos6_bounded hodd6 B xs (fun x hx => ⟨hp x hx,hB x hx⟩) hs hn
+end E963Integer
+
+
+theorem list_upper_bound (f : ℝ → ℝ) (xs : List ℝ) :
+    ∃ C : ℝ, 0≤C ∧ ∀ x∈xs, f x≤C := by
+  induction xs with
+  | nil => exact ⟨0, le_rfl, by simp⟩
+  | cons a xs ih =>
+    obtain ⟨C,hC,h⟩ := ih
+    refine ⟨max C (f a), le_trans hC (le_max_left _ _), ?_⟩
+    intro x hx
+    rcases List.mem_cons.mp hx with hx | hx
+    · subst x
+      exact le_max_right _ _
+    · exact le_trans (h x hx) (le_max_left _ _)
+
+theorem list_positive_margin (xs : List ℝ) (hp : ∀ x∈xs, 0<x) :
+    ∃ m : ℝ, 0<m ∧ ∀ x∈xs, m≤x := by
+  induction xs with
+  | nil => exact ⟨1, by norm_num, by simp⟩
+  | cons a xs ih =>
+    have ha := hp a (by simp)
+    obtain ⟨m,hm,h⟩ := ih (fun x hx => hp x (by simp [hx]))
+    refine ⟨min m a, lt_min hm ha, ?_⟩
+    intro x hx
+    rcases List.mem_cons.mp hx with hx | hx
+    · subst x
+      exact min_le_right _ _
+    · exact le_trans (min_le_left _ _) (h x hx)
+
+theorem positive_rational_linear_map (xs : List ℝ) (hp : ∀ x∈xs, 0<x) :
+    ∃ f : ℝ →ₗ[ℚ] ℚ, ∀ x∈xs, 0<f x := by
+  classical
+  let b := Module.Basis.ofVectorSpace ℚ ℝ
+  let Cx : ℝ → ℝ := fun x => (b.repr x).support.sum (fun i => |((b.repr x i : ℚ) : ℝ)|)
+  obtain ⟨C,hC,hCx⟩ := list_upper_bound Cx xs
+  obtain ⟨m,hm,hmin⟩ := list_positive_margin xs hp
+  let δ := m/(C+1)
+  have hδ : 0<δ := div_pos hm (by linarith)
+  have hδeq : δ*(C+1)=m := by
+    dsimp [δ]
+    exact div_mul_cancel₀ m (by linarith)
+  have hδC : C*δ < m := by nlinarith
+  have hrat : ∀ i : Module.Basis.ofVectorSpaceIndex ℚ ℝ,
+      ∃ q : ℚ, b i-δ < (q:ℝ) ∧ (q:ℝ)< b i+δ := by
+    intro i
+    exact exists_rat_btwn (by linarith)
+  let q : Module.Basis.ofVectorSpaceIndex ℚ ℝ → ℚ := fun i => Classical.choose (hrat i)
+  have hq : ∀ i, |(q i : ℝ)-b i| ≤ δ := by
+    intro i
+    have hi := Classical.choose_spec (hrat i)
+    change b i-δ < (q i:ℝ) ∧ (q i:ℝ)<b i+δ at hi
+    exact abs_le.mpr ⟨by linarith [hi.1], by linarith [hi.2]⟩
+  let f : ℝ →ₗ[ℚ] ℚ := b.constr ℚ q
+  refine ⟨f, ?_⟩
+  intro x hx
+  have hmap : (f x : ℝ) = (b.repr x).support.sum
+      (fun i => ((b.repr x i : ℚ) : ℝ) * (q i : ℝ)) := by
+    dsimp [f]
+    rw [Module.Basis.constr_apply]
+    simp [Finsupp.sum, Rat.smul_def]
+  have hxsum : x = (b.repr x).support.sum
+      (fun i => ((b.repr x i : ℚ) : ℝ) * b i) := by
+    have hr := b.linearCombination_repr x
+    simpa [Finsupp.linearCombination_apply, Finsupp.sum, Rat.smul_def] using hr.symm
+  have hdif : (f x : ℝ)-x = (b.repr x).support.sum
+      (fun i => ((b.repr x i : ℚ) : ℝ)*((q i : ℝ)-b i)) := by
+    calc
+      (f x : ℝ)-x = (b.repr x).support.sum (fun i => ((b.repr x i : ℚ) : ℝ) * (q i : ℝ)) -
+          (b.repr x).support.sum (fun i => ((b.repr x i : ℚ) : ℝ) * b i) :=
+        congrArg₂ (fun a c : ℝ => a-c) hmap hxsum
+      _ = _ := by simp [Finset.sum_sub_distrib, mul_sub]
+  have habs : |(f x : ℝ)-x| ≤ C*δ := by
+    rw [hdif]
+    calc
+      |(b.repr x).support.sum (fun i => ((b.repr x i : ℚ) : ℝ)*((q i : ℝ)-b i))| ≤
+          (b.repr x).support.sum (fun i => |((b.repr x i : ℚ) : ℝ)*((q i : ℝ)-b i)|) :=
+        Finset.abs_sum_le_sum_abs _ _
+      _ ≤ (b.repr x).support.sum (fun i => |((b.repr x i : ℚ) : ℝ)| * δ) := by
+        apply Finset.sum_le_sum
+        intro i hi
+        rw [abs_mul]
+        exact mul_le_mul_of_nonneg_left (hq i) (abs_nonneg _)
+      _ = Cx x * δ := by simp [Cx, Finset.sum_mul]
+      _ ≤ C * δ := mul_le_mul_of_nonneg_right (hCx x hx) hδ.le
+  have hh := (abs_lt.mp (lt_of_le_of_lt habs hδC)).1
+  have hxm := hmin x hx
+  have hfpos : 0 < (f x : ℝ) := by linarith
+  exact_mod_cast hfpos
+
+
+theorem clear_finite_denominators (xs : List ℚ) :
+    ∃ D : Nat, 0<D ∧ ∀ q ∈ xs, ∃ z : Int, (z:ℚ) = (D:ℚ)*q := by
+  induction xs with
+  | nil => exact ⟨1, by decide, by simp⟩
+  | cons a xs ih =>
+    obtain ⟨D,hD,h⟩ := ih
+    refine ⟨D*a.den, Nat.mul_pos hD a.pos, ?_⟩
+    intro q hq
+    rcases List.mem_cons.mp hq with hq | hq
+    · subst q
+      refine ⟨(D:Int)*a.num, ?_⟩
+      push_cast
+      rw [mul_assoc, Rat.den_mul_eq_num]
+    · obtain ⟨z,hz⟩ := h q hq
+      refine ⟨(a.den:Int)*z,?_⟩
+      push_cast
+      rw [hz]
+      ring
+
+theorem map_strict_pairwise (xs : List ℝ) (g : ℝ → Int)
+    (hs : xs.Pairwise (fun x y => x<y))
+    (hm : ∀ x∈xs, ∀ y∈xs, x<y → g x<g y) :
+    (xs.map g).Pairwise (fun x y => x<y) := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih =>
+    have hh := List.pairwise_cons.mp hs
+    simp only [List.map_cons, List.pairwise_cons]
+    refine ⟨?_, ih hh.2 (fun x hx y hy hxy => hm x (by simp [hx]) y (by simp [hy]) hxy)⟩
+    intro z hz
+    obtain ⟨y,hy,rfl⟩ := List.mem_map.mp hz
+    exact hm a (by simp) y (by simp [hy]) (hh.1 y hy)
+
+theorem positive32_real_dissociated6 (hodd6 : E963Integer.OddSix) (xs : List ℝ)
+    (hs : xs.Pairwise (fun x y => x<y)) (hp : ∀ x∈xs, 0<x)
+    (hn : 32≤xs.length) :
+    ∃ a b c d e f : ℝ, a∈xs ∧ b∈xs ∧ c∈xs ∧ d∈xs ∧ e∈xs ∧ f∈xs ∧
+      (∀ k1 k2 k3 k4 k5 k6 : Int, (k1=-1 ∨ k1=0 ∨ k1=1) → (k2=-1 ∨ k2=0 ∨ k2=1) → (k3=-1 ∨ k3=0 ∨ k3=1) → (k4=-1 ∨ k4=0 ∨ k4=1) → (k5=-1 ∨ k5=0 ∨ k5=1) → (k6=-1 ∨ k6=0 ∨ k6=1) → (k1:ℝ)*a+(k2:ℝ)*b+(k3:ℝ)*c+(k4:ℝ)*d+(k5:ℝ)*e+(k6:ℝ)*f=0 → k1=0 ∧ k2=0 ∧ k3=0 ∧ k4=0 ∧ k5=0 ∧ k6=0) := by
+  classical
+  let diffs := (xs.flatMap (fun x => xs.map (fun y => y-x))).filter (fun z => decide (0<z))
+  have hpos : ∀ z∈xs++diffs, 0<z := by
+    intro z hz
+    rcases List.mem_append.mp hz with hz | hz
+    · exact hp z hz
+    · exact of_decide_eq_true (List.mem_filter.mp hz).2
+  obtain ⟨qmap,hf⟩ := positive_rational_linear_map (xs++diffs) hpos
+  have hfpos : ∀ x∈xs, 0<qmap x := by
+    intro x hx
+    exact hf x (List.mem_append_left _ hx)
+  have hfmono : ∀ x∈xs, ∀ y∈xs, x<y → qmap x<qmap y := by
+    intro x hx y hy hxy
+    have hmem : y-x∈xs.flatMap (fun x => xs.map (fun y => y-x)) :=
+      List.mem_flatMap.mpr ⟨x,hx,List.mem_map.mpr ⟨y,hy,rfl⟩⟩
+    have hmem2 : y-x∈diffs :=
+      List.mem_filter.mpr ⟨hmem,decide_eq_true (sub_pos.mpr hxy)⟩
+    have hlt := hf (y-x) (List.mem_append_right _ hmem2)
+    have he : 0 < qmap y - qmap x := by simpa only [map_sub] using hlt
+    exact sub_pos.mp he
+  obtain ⟨D,hD,hden⟩ := clear_finite_denominators (xs.map qmap)
+  have hDq : 0<(D:ℚ) := by exact_mod_cast hD
+  have hex : ∀ x∈xs, ∃ z:Int, (z:ℚ) = (D:ℚ)*qmap x := by
+    intro x hx
+    exact hden (qmap x) (List.mem_map.mpr ⟨x,hx,rfl⟩)
+  let g : ℝ → Int := fun x => if hx:x∈xs then Classical.choose (hex x hx) else 0
+  have hg : ∀ x∈xs, (g x:ℚ) = (D:ℚ)*qmap x := by
+    intro x hx
+    simp only [g,dif_pos hx]
+    exact Classical.choose_spec (hex x hx)
+  have hgp : ∀ x∈xs, 0<g x := by
+    intro x hx
+    have hh : 0<(g x:ℚ) := by rw [hg x hx]; exact mul_pos hDq (hfpos x hx)
+    exact_mod_cast hh
+  have hgm : ∀ x∈xs, ∀ y∈xs, x<y → g x<g y := by
+    intro x hx y hy hxy
+    have hh : (g x:ℚ) < (g y:ℚ) := by
+      rw [hg x hx,hg y hy]
+      exact mul_lt_mul_of_pos_left (hfmono x hx y hy hxy) hDq
+    exact_mod_cast hh
+  have hsg := map_strict_pairwise xs g hs hgm
+  have hpg : ∀ z∈xs.map g, 0<z := by
+    intro z hz
+    obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hz
+    exact hgp x hx
+  obtain ⟨A,B,C,E,F,G,mA,mB,mC,mE,mF,mG,hd⟩ :=
+    E963Integer.positive32_dissociated6 hodd6 (xs.map g) hsg hpg (by simpa using hn)
+  obtain ⟨a,ma,ha⟩ := List.mem_map.mp mA
+  obtain ⟨b,mb,hb⟩ := List.mem_map.mp mB
+  obtain ⟨c,mc,hc⟩ := List.mem_map.mp mC
+  obtain ⟨d,md,hdd⟩ := List.mem_map.mp mE
+  obtain ⟨e,me,he⟩ := List.mem_map.mp mF
+  obtain ⟨f,mf,hf⟩ := List.mem_map.mp mG
+  refine ⟨a,b,c,d,e,f,ma,mb,mc,md,me,mf,?_⟩
+  intro k1 k2 k3 k4 k5 k6 ht1 ht2 ht3 ht4 ht5 ht6 hz
+  have hsmul : (k1:ℚ) • a + (k2:ℚ) • b + (k3:ℚ) • c + (k4:ℚ) • d + (k5:ℚ) • e + (k6:ℚ) • f = 0 := by
+    simpa only [Rat.smul_def,Rat.cast_intCast] using hz
+  have hmap := congrArg qmap hsmul
+  have hq : (k1:ℚ)*qmap a+(k2:ℚ)*qmap b+(k3:ℚ)*qmap c+(k4:ℚ)*qmap d+(k5:ℚ)*qmap e+(k6:ℚ)*qmap f=0 := by
+    simp only [map_add,map_smul,map_zero] at hmap
+    simpa only [Rat.smul_def,Rat.cast_id] using hmap
+  have hzi : k1*g a+k2*g b+k3*g c+k4*g d+k5*g e+k6*g f=0 := by
+    have hcast : ((k1*g a+k2*g b+k3*g c+k4*g d+k5*g e+k6*g f : Int):ℚ)=0 := by
+      push_cast
+      rw [hg a ma,hg b mb,hg c mc,hg d md,hg e me,hg f mf]
+      calc
+        (k1:ℚ)*((D:ℚ)*qmap a)+(k2:ℚ)*((D:ℚ)*qmap b)+(k3:ℚ)*((D:ℚ)*qmap c)+(k4:ℚ)*((D:ℚ)*qmap d)+(k5:ℚ)*((D:ℚ)*qmap e)+(k6:ℚ)*((D:ℚ)*qmap f) =
+          (D:ℚ)*((k1:ℚ)*qmap a+(k2:ℚ)*qmap b+(k3:ℚ)*qmap c+(k4:ℚ)*qmap d+(k5:ℚ)*qmap e+(k6:ℚ)*qmap f) := by ring
+        _ = 0 := by rw [hq,mul_zero]
+    exact_mod_cast hcast
+  rw [ha,hb,hc,hdd,he,hf] at hzi
+  exact hd k1 k2 k3 k4 k5 k6 ht1 ht2 ht3 ht4 ht5 ht6 hzi
+
+def RealDiss6 (a b c d e f : ℝ) : Prop :=
+    ∀ k1 k2 k3 k4 k5 k6 : Int, (k1=-1 ∨ k1=0 ∨ k1=1) → (k2=-1 ∨ k2=0 ∨ k2=1) → (k3=-1 ∨ k3=0 ∨ k3=1) → (k4=-1 ∨ k4=0 ∨ k4=1) → (k5=-1 ∨ k5=0 ∨ k5=1) → (k6=-1 ∨ k6=0 ∨ k6=1) → (k1:ℝ)*a+(k2:ℝ)*b+(k3:ℝ)*c+(k4:ℝ)*d+(k5:ℝ)*e+(k6:ℝ)*f=0 → k1=0 ∧ k2=0 ∧ k3=0 ∧ k4=0 ∧ k5=0 ∧ k6=0
+
+theorem abs_lift_diss6 (a b c d e f : ℝ) (hd : RealDiss6 (|a|) (|b|) (|c|) (|d|) (|e|) (|f|)) :
+    RealDiss6 a b c d e f := by
+  classical
+  let flip (x : ℝ) (k : Int) : Int := if 0≤x then k else -k
+  have ht : ∀ x:ℝ, ∀ k:Int, (k=-1 ∨ k=0 ∨ k=1) → (flip x k=-1 ∨ flip x k=0 ∨ flip x k=1) := by
+    intro x k hk
+    unfold flip
+    split <;> omega
+  have hz : ∀ x:ℝ, ∀ k:Int, flip x k=0 → k=0 := by
+    intro x k h
+    unfold flip at h
+    split at h <;> omega
+  have hm : ∀ x:ℝ, ∀ k:Int, (flip x k : ℝ)*|x|=(k:ℝ)*x := by
+    intro x k
+    by_cases hx : 0≤x
+    · simp [flip,hx,abs_of_nonneg hx]
+    · have hxn : x≤0 := le_of_lt (lt_of_not_ge hx)
+      simp [flip,hx,abs_of_nonpos hxn]
+  intro k1 k2 k3 k4 k5 k6 h1 h2 h3 h4 h5 h6 hsum
+  have hsum' : (flip a k1:ℝ)*|a|+(flip b k2:ℝ)*|b|+(flip c k3:ℝ)*|c|+
+      (flip d k4:ℝ)*|d|+(flip e k5:ℝ)*|e|+(flip f k6:ℝ)*|f|=0 := by simpa only [hm] using hsum
+  have h := hd (flip a k1) (flip b k2) (flip c k3) (flip d k4) (flip e k5) (flip f k6)
+    (ht a k1 h1) (ht b k2 h2) (ht c k3 h3) (ht d k4 h4) (ht e k5 h5) (ht f k6 h6) hsum'
+  exact ⟨hz a k1 h.1,hz b k2 h.2.1,hz c k3 h.2.2.1,hz d k4 h.2.2.2.1,hz e k5 h.2.2.2.2.1,hz f k6 h.2.2.2.2.2⟩
+
+theorem real64_ternary (hodd6 : E963Integer.OddSix) (A : Finset ℝ) (hA : 64≤A.card) :
+    ∃ a b c d e f : ℝ, a∈A ∧ b∈A ∧ c∈A ∧ d∈A ∧ e∈A ∧ f∈A ∧ RealDiss6 a b c d e f := by
+  classical
+  let P : Finset ℝ := (A.erase 0).image abs
+  have hp : ∀ x∈P, 0<x := by
+    intro x hx
+    obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hx
+    exact abs_pos.mpr (Finset.mem_erase.mp hy).1
+  have hsub : A ⊆ insert 0 (P ∪ P.image (fun x:ℝ => -x)) := by
+    intro x hx
+    by_cases hzero : x=0
+    · subst x
+      simp
+    · have habs : |x|∈P := Finset.mem_image.mpr ⟨x,Finset.mem_erase.mpr ⟨hzero,hx⟩,rfl⟩
+      apply Finset.mem_insert.mpr
+      right
+      apply Finset.mem_union.mpr
+      by_cases hx0 : 0≤x
+      · exact Or.inl (by simpa [abs_of_nonneg hx0] using habs)
+      · right
+        exact Finset.mem_image.mpr ⟨|x|,habs,by simp [abs_of_nonpos (le_of_lt (lt_of_not_ge hx0))]⟩
+  have h1 := Finset.card_le_card hsub
+  have h2 := Finset.card_insert_le (0:ℝ) (P ∪ P.image (fun x:ℝ => -x))
+  have h3 := Finset.card_union_le P (P.image (fun x:ℝ => -x))
+  have h4 : (P.image (fun x:ℝ => -x)).card≤P.card := Finset.card_image_le
+  have hP : 32≤P.card := by omega
+  let L := P.sort (fun x y : ℝ => x≤y)
+  have hLsort : L.Pairwise (fun x y => x<y) := List.sortedLT_iff_pairwise.mp (Finset.sortedLT_sort P)
+  have hLpos : ∀ x∈L, 0<x := by
+    intro x hx
+    exact hp x (by simpa [L] using hx)
+  have hLlen : 32≤L.length := by simpa [L] using hP
+  obtain ⟨a,b,c,d,e,f,ma,mb,mc,md,me,mf,hd⟩ := positive32_real_dissociated6 hodd6 L hLsort hLpos hLlen
+  obtain ⟨ya,ma',eqa⟩ := Finset.mem_image.mp (show a∈P from by simpa [L] using ma)
+  obtain ⟨yb,mb',eqb⟩ := Finset.mem_image.mp (show b∈P from by simpa [L] using mb)
+  obtain ⟨yc,mc',eqc⟩ := Finset.mem_image.mp (show c∈P from by simpa [L] using mc)
+  obtain ⟨yd,md',eqd⟩ := Finset.mem_image.mp (show d∈P from by simpa [L] using md)
+  obtain ⟨ye,me',eqe⟩ := Finset.mem_image.mp (show e∈P from by simpa [L] using me)
+  obtain ⟨yf,mf',eqf⟩ := Finset.mem_image.mp (show f∈P from by simpa [L] using mf)
+  refine ⟨ya,yb,yc,yd,ye,yf,(Finset.mem_erase.mp ma').2,(Finset.mem_erase.mp mb').2,(Finset.mem_erase.mp mc').2,(Finset.mem_erase.mp md').2,(Finset.mem_erase.mp me').2,(Finset.mem_erase.mp mf').2,?_⟩
+  apply abs_lift_diss6
+  rw [eqa,eqb,eqc,eqd,eqe,eqf]
+  exact hd
+
+theorem real64_distinct_subset_sums_conditional (hodd6 : ∀ xs : List Int, xs.Pairwise (fun x y => x<y) → (∀ x∈xs, 0<x) → (∀ x∈xs, x%2=1) → 17≤xs.length → ∃ a b c d e f : Int, a∈xs ∧ b∈xs ∧ c∈xs ∧ d∈xs ∧ e∈xs ∧ f∈xs ∧ (∀ k1 k2 k3 k4 k5 k6 : Int, (k1=-1 ∨ k1=0 ∨ k1=1) → (k2=-1 ∨ k2=0 ∨ k2=1) → (k3=-1 ∨ k3=0 ∨ k3=1) → (k4=-1 ∨ k4=0 ∨ k4=1) → (k5=-1 ∨ k5=0 ∨ k5=1) → (k6=-1 ∨ k6=0 ∨ k6=1) → k1*a+k2*b+k3*c+k4*d+k5*e+k6*f=0 → k1=0 ∧ k2=0 ∧ k3=0 ∧ k4=0 ∧ k5=0 ∧ k6=0)) (A : Finset ℝ) (hA : 64≤A.card) :
+    ∃ B : Finset ℝ, B ⊆ A ∧ B.card=6 ∧ ∀ U V : Finset ℝ, U⊆B → V⊆B → U.sum id = V.sum id → U=V := by
+  classical
+  obtain ⟨a,b,c,d,e,f,ma,mb,mc,md,me,mf,hd⟩ := real64_ternary hodd6 A hA
+  have hab : a≠b := by
+    intro h
+    have hh := hd 1 (-1) 0 0 0 0 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have hac : a≠c := by
+    intro h
+    have hh := hd 1 0 (-1) 0 0 0 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have had : a≠d := by
+    intro h
+    have hh := hd 1 0 0 (-1) 0 0 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have hae : a≠e := by
+    intro h
+    have hh := hd 1 0 0 0 (-1) 0 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have haf : a≠f := by
+    intro h
+    have hh := hd 1 0 0 0 0 (-1) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have hbc : b≠c := by
+    intro h
+    have hh := hd 0 1 (-1) 0 0 0 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have hbd : b≠d := by
+    intro h
+    have hh := hd 0 1 0 (-1) 0 0 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have hbe : b≠e := by
+    intro h
+    have hh := hd 0 1 0 0 (-1) 0 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have hbf : b≠f := by
+    intro h
+    have hh := hd 0 1 0 0 0 (-1) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have hcd : c≠d := by
+    intro h
+    have hh := hd 0 0 1 (-1) 0 0 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have hce : c≠e := by
+    intro h
+    have hh := hd 0 0 1 0 (-1) 0 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have hcf : c≠f := by
+    intro h
+    have hh := hd 0 0 1 0 0 (-1) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have hde : d≠e := by
+    intro h
+    have hh := hd 0 0 0 1 (-1) 0 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have hdf : d≠f := by
+    intro h
+    have hh := hd 0 0 0 1 0 (-1) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  have hef : e≠f := by
+    intro h
+    have hh := hd 0 0 0 0 1 (-1) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by rw [h]; ring)
+    omega
+  let B : Finset ℝ := {a,b,c,d,e,f}
+  have hBsub : B⊆A := by
+    intro x hx
+    simp [B] at hx
+    rcases hx with h | h | h | h | h | h <;> subst x <;> assumption
+  have hBcard : B.card=6 := by simp [B,hab,hac,had,hae,haf,hbc,hbd,hbe,hbf,hcd,hce,hcf,hde,hdf,hef]
+  refine ⟨B,hBsub,hBcard,?_⟩
+  intro U V hU hV hsum
+  have sum_expand : ∀ W : Finset ℝ, W⊆B →
+      W.sum id = (if a∈W then a else 0)+(if b∈W then b else 0)+(if c∈W then c else 0)+(if d∈W then d else 0)+(if e∈W then e else 0)+(if f∈W then f else 0) := by
+    intro W hW
+    have heq : W.sum id = B.sum (fun x => if x∈W then x else 0) := by
+      calc
+        W.sum id = W.sum (fun x => if x∈W then x else 0) := by
+          apply Finset.sum_congr rfl
+          intro x hx
+          simp [hx]
+        _ = B.sum (fun x => if x∈W then x else 0) := by
+          apply Finset.sum_subset hW
+          intro x hx hnot
+          simp [hnot]
+    rw [heq]
+    change ({a,b,c,d,e,f}:Finset ℝ).sum (fun x => if x∈W then x else 0) = _
+    rw [Finset.sum_insert (show a∉({b,c,d,e,f}:Finset ℝ) by simp [hab,hac,had,hae,haf])]
+    rw [Finset.sum_insert (show b∉({c,d,e,f}:Finset ℝ) by simp [hbc,hbd,hbe,hbf])]
+    rw [Finset.sum_insert (show c∉({d,e,f}:Finset ℝ) by simp [hcd,hce,hcf])]
+    rw [Finset.sum_insert (show d∉({e,f}:Finset ℝ) by simp [hde,hdf])]
+    rw [Finset.sum_insert (show e∉({f}:Finset ℝ) by simp [hef])]
+    simp only [Finset.sum_singleton,add_assoc]
+  let coef (x:ℝ) : Int := (if x∈U then 1 else 0)-(if x∈V then 1 else 0)
+  have htern : ∀ x, coef x=-1 ∨ coef x=0 ∨ coef x=1 := by
+    intro x
+    by_cases hu:x∈U <;> by_cases hv:x∈V <;> simp [coef,hu,hv]
+  have hcoef : ∀ x:ℝ, (coef x:ℝ)*x = (if x∈U then x else 0)-(if x∈V then x else 0) := by
+    intro x
+    by_cases hu:x∈U <;> by_cases hv:x∈V <;> simp [coef,hu,hv] <;> ring
+  have hzero : (coef a:ℝ)*a+(coef b:ℝ)*b+(coef c:ℝ)*c+(coef d:ℝ)*d+(coef e:ℝ)*e+(coef f:ℝ)*f=0 := by
+    simp only [hcoef]
+    linarith [sum_expand U hU,sum_expand V hV]
+  have hh := hd (coef a) (coef b) (coef c) (coef d) (coef e) (coef f) (htern a) (htern b) (htern c) (htern d) (htern e) (htern f) hzero
+  have same : ∀ x:ℝ, coef x=0 → (x∈U ↔ x∈V) := by
+    intro x hx
+    by_cases hu:x∈U <;> by_cases hv:x∈V <;> simp [coef,hu,hv] at hx ⊢
+  apply Finset.ext
+  intro x
+  by_cases hx:x∈B
+  · have h : x=a ∨ x=b ∨ x=c ∨ x=d ∨ x=e ∨ x=f := by simpa [B] using hx
+    rcases h with h | h | h | h | h | h <;> subst x
+    · exact same a hh.1
+    · exact same b hh.2.1
+    · exact same c hh.2.2.1
+    · exact same d hh.2.2.2.1
+    · exact same e hh.2.2.2.2.1
+    · exact same f hh.2.2.2.2.2
+  · have hu : x∉U := fun h => hx (hU h)
+    have hv : x∉V := fun h => hx (hV h)
+    simp [hu,hv]

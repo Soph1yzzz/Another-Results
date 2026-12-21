@@ -1,0 +1,16 @@
+theorem odd19_uncond
+    (xs : List Int)
+    (hsort : xs.Pairwise (fun x y => x < y))
+    (hpos : ∀ x ∈ xs, 0 < x)
+    (hodd : ∀ x ∈ xs, x % 2 = 1)
+    (hlen : 19 ≤ xs.length) :
+    ∃ a b c d e z : Int, a ∈ xs ∧ b ∈ xs ∧ c ∈ xs ∧ d ∈ xs ∧ e ∈ xs ∧ z ∈ xs ∧
+      (∀ k1 k2 k3 k4 k5 k6 : Int,
+        (k1 = -1 ∨ k1 = 0 ∨ k1 = 1) →
+        (k2 = -1 ∨ k2 = 0 ∨ k2 = 1) →
+        (k3 = -1 ∨ k3 = 0 ∨ k3 = 1) →
+        (k4 = -1 ∨ k4 = 0 ∨ k4 = 1) →
+        (k5 = -1 ∨ k5 = 0 ∨ k5 = 1) →
+        (k6 = -1 ∨ k6 = 0 ∨ k6 = 1) →
+        k1 * a + k2 * b + k3 * c + k4 * d + k5 * e + k6 * z = 0 →
+        k1 = 0 ∧ k2 = 0 ∧ k3 = 0 ∧ k4 = 0 ∧ k5 = 0 ∧ k6 = 0)

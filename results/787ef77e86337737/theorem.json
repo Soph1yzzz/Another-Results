@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For 0<a<b<c<d<e<f, all 44 slots of the unique saturation pattern P are feasible iff b+c+d<2a+e, c+d+e<2a+f, and e+f<2a+b+c. Necessity uses the relevant side of the absolute inequalities at slots 11,45,36. Sufficiency follows by exact nonpositive coefficients of each of the 88 signed gap rows on six explicitly given rays (or elementary linear arithmetic in the six ordered basis variables). The cone is a simplicial positive cone after rational invertible gap-coordinate transformation. It is only a structural reduction, not odd50 extraction.",
+  "title": "Exact three-inequality cone for the unique saturated 44-form pattern"
+}

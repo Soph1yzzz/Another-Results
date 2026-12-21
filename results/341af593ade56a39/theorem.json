@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Distinct positive real numbers modeled as a finite set O : Finset ℝ with ∀ x ∈ O, 0 < x.\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Unconditional greedy-envelope bound for even-free subsets of positive real numbers: every finite set O of at least 51 distinct positive real numbers contains an even-free 7-element subset (i.e., e+(7) <= 50, E_7 <= 51), where a finite set S is even-free if it has no nonempty even-cardinality signed zero-sum relation sum_{a in A} a = sum_{b in B} b with disjoint A, B <= S. The same descending greedy basis reduction also proves as a corollary that every 20 distinct positive real numbers contain an even-free 6-element subset (e+(6) <= 19). Formalized end-to-end in Lean 4 without native_decide or unauthorized axioms.",
+  "title": "Unconditional Lean 4 proof of the 56-form greedy envelope bound e+(7) <= 50 (every 51 positive reals contain an even-free 7-subset)"
+}

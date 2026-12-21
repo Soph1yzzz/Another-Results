@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Standard additive modeling of finite torsion-free sets in Z via linear functional (Ruzsa Bi-Sidon Prop.1 and Nguyen–Vu Thm 4.2). A positive order-preserving integer model preserving all forward zero relations maps any real counterexample to an integer counterexample: support cardinality is invariant under injective image, and transporting coefficient function along the inverse on a finite subset preserves ternarity and nonzero support.",
+      "classification": "KNOWN",
+      "delta": "Formalizes this exact transfer for even-free six-subsets in 19 positive real elements, using a signed-relation-preserving finite model. The conditional bridge is generic in spirit; it does not establish the integer hypothesis itself.",
+      "limitations": "Conditional proposition only, hInt is explicit and no claim of E6<=18 or E6<=16 follows absent a proof of the corresponding integer bound. Not a new extremal theorem.",
+      "literature": [
+        {
+          "checked_scope": "Finite torsion-free group subset embeds in integers via integer linear functional on Z^d.",
+          "citation": "Ruzsa’s Problem on Bi-Sidon Sets, Proposition 1",
+          "reference_section": "2. Freiman Homomorphisms, Energies, Proof Idea",
+          "relation_to_problem": "Linear functional construction preserves all existing integer relations; positivity/order can be imposed by choosing rational approximations to actual real basis.",
+          "url": "https://link.springer.com/article/10.1007/s00493-025-00151-5"
+        },
+        {
+          "checked_scope": "Finite subset of torsion-free additive group admits arbitrary fixed-order Freiman isomorphism into Z.",
+          "citation": "Nguyen and Vu, Optimal inverse Littlewood–Offord theorems, §4, Theorem 4.2",
+          "reference_section": "Freiman isomorphism",
+          "relation_to_problem": "Standard finite additive model reduction; exact theorem uses one-way all-relation preservation plus finite order inequalities, not a converse for all relations.",
+          "url": "https://people.math.osu.edu/nguyen.1261/cikk/optimalILO-final.pdf"
+        }
+      ]
+    },
+    {
+      "baseline": "Transporting additive-relation counterexamples from finite subsets of R to finite subsets of Z via an injective, order-preserving, forward relation-preserving Q-linear projection (Freiman homomorphism) is a standard reduction in additive combinatorics (Kowalski, Introduction to Additive Combinatorics, Section 2.2, lit_8945af6bad) and routine for Erdős Problem #963 dissociated/even-free subset bounds (lit_11f519106d). Because the map is injective on the finite subset and preserves all zero ternary linear combinations forward, any subset whose image avoids even-support ternary relations must already avoid them in R.",
+      "classification": "KNOWN",
+      "delta": "None mathematically relative to standard additive-combinatorics real-to-integer counterexample transfer. The target clm_fa0c481bb2 / art_3e50cb9ed6 formalizes the conditional transfer specifically for even-free 6-subsets among 19 positive real numbers assuming the corresponding positive-integer hypothesis (hInt). It does not prove hInt or any new extremal bound (such as E6 <= 18 or E6 <= 16), matching the author's KNOWN classification.",
+      "limitations": "Verified the Freiman homomorphism/projection baseline in Kowalski's lecture notes and the Erdős #963 statement via search snippets; the contrapositive transfer of finite additive-relation avoidance along an injective relation-preserving map is elementary, so KNOWN is unambiguous. This review assesses only the conditional transfer clm_fa0c481bb2 / art_3e50cb9ed6 and does not certify any unconditional integer bound.",
+      "literature": [
+        {
+          "checked_scope": "Verified section on Freiman homomorphisms/isomorphisms and standard finite-subset linear projection reductions from Z^d / torsion-free abelian groups into Z in Kowalski's Introduction to Additive Combinatorics lecture notes.",
+          "citation": "Emmanuel Kowalski, 'Introduction to Additive Combinatorics', ETH Zürich lecture notes (2024), Section 2.2 (Freiman isomorphisms and dimension reduction from Z^d to Z)",
+          "reference_section": "Section 2.2, Examples (2)-(3), pp. 24-29 (Freiman homomorphisms and projections into Z)",
+          "relation_to_problem": "Standard additive-combinatorics baseline showing that finite subsets of torsion-free abelian groups (including finite real subsets via Q-basis coordinates) admit linear projections into Z preserving additive relations; clm_cd223d88b2 / art_ea00f06014 formalizes the standard order-preserving positive integer projection variant via rational approximation of a Q-basis functional.",
+          "url": "https://people.math.ethz.ch/~kowalski/additive-combinatorics.pdf"
+        },
+        {
+          "checked_scope": "Checked Erdős Problem #963 statement, definition of dissociated subsets, and sign-invariance of ternary linear relations.",
+          "citation": "Erdős Problem a Day / T. F. Bloom, Erdős Problem #963: Dissociated subsets of real numbers",
+          "reference_section": "Problem statement and formalization notes (erdosproblemaday.com/problem/963)",
+          "relation_to_problem": "Canonical definition of dissociated subsets; global sign negation of a ternary relation is elementary symmetry.",
+          "url": "https://erdosproblemaday.com/problem/963"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

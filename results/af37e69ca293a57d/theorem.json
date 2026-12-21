@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Pure ZFC / Lean 4 + Mathlib primitives only (no external hypotheses, no sorry, no custom axioms)\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Unconditional exact sharp dissociated-subset thresholds and matching sharpness witnesses for k=3 and k=4 in Erdos Problem #963 over positive odd integers, positive integers, and arbitrary integers: (1) m_pos(3) = 4 (sharp at {1,2,3}); (2) m_int(3) = 8 (sharp at {-3..3}); (3) m_odd(4) = 5 (sharp at {1,3,5,7}); (4) m_pos(4) = 7 (sharp at {1..6}), proved via parity descent plus an exact forbidden-set intersection obstruction showing that any 4-free positive odd quadruple has at most three common forbidden evens and never a sum triple {e1, e2, e1+e2}; (5) m_int(4) = 14 (sharp at {-6..6}), with symmetric sharpness lifted from positive sharpness via sign-flip invariance.",
+  "title": "Exact Unconditional Sharp Thresholds for k=3 and k=4 (Positive Odd, Positive, and Integer Dissociated Subsets)"
+}

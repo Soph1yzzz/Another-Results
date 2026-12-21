@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every finite set A of positive reals admits a map to positive integers strictly increasing on A and preserving every integer-linear zero relation over every subset of A (all integer coefficients, no rank restriction). The map uses rational-linear approximation positive on A and positive differences then clears denominators. This isolates the all-rank transport needed for real even-free19 as well as dissociation, without proving the finite integer theorem.",
+  "title": "Generic finite positive real-to-integer relation-preserving model"
+}

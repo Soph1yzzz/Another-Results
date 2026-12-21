@@ -1,0 +1,1 @@
+theorem positive_integer_linear_model (xs : List ℝ) (hp : ∀ x∈xs, 0<x) : ∃ f : ℝ →ₗ[ℚ] ℚ, ∃ D : Nat, 0 < D ∧ ∃ g : ℝ → Int, (∀ x∈xs, 0 < g x) ∧ (∀ x∈xs, ∀ y∈xs, x < y → g x < g y) ∧ (∀ x∈xs, (g x : ℚ) = (D : ℚ) * f x)

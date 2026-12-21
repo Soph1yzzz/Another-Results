@@ -1,0 +1,5 @@
+theorem cramerTwoSpan (n : ℕ) (r s w : Fin n → ℚ) (i j : Fin n)
+    (hdet : r i * s j - r j * s i ≠ 0) :
+    ((∀ k, (r i * s j - r j * s i) * w k =
+        (w i * s j - w j * s i) * r k + (r i * w j - r j * w i) * s k) ↔
+      ∃ a b : ℚ, ∀ k, w k = a * r k + b * s k)

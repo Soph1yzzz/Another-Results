@@ -1,0 +1,7 @@
+theorem odd37_extreme_windows_exact (a : ℕ → ℤ) (ha : Monotone a)
+    (n : ℕ) (hn : 37 ≤ n) :
+    (∃ j : ℕ, j ≤ 8 ∧
+      a (n-10+j) + a (n-9+j) < a j + a (j+1) + a (j+2) + a (j+3)) ↔
+    (∀ u : ℕ → ℕ, StrictMono u → u 36 < n → ∃ j : ℕ, j ≤ 8 ∧
+      a (u (j+27)) + a (u (j+28)) <
+        a (u j) + a (u (j+1)) + a (u (j+2)) + a (u (j+3)))

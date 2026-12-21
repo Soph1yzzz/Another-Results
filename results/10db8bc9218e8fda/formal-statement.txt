@@ -1,0 +1,7 @@
+theorem normalize_first_nonzero_ternary (n : ℕ) (z f : Fin n → ℤ)
+    (hf : ∀ i, f i = -1 ∨ f i = 0 ∨ f i = 1)
+    (hnz : ∃ i, f i ≠ 0) (hs : ∑ i, f i * z i = 0) :
+    ∃ g : Fin n → ℤ, (∀ i, g i = -1 ∨ g i = 0 ∨ g i = 1) ∧
+      (∀ i, g i ≠ 0 ↔ f i ≠ 0) ∧
+      (∃ j, g j = 1 ∧ ∀ i, i < j → g i = 0) ∧
+      ∑ i, g i * z i = 0

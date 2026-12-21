@@ -1,0 +1,85 @@
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <numeric>
+#include <set>
+#include <vector>
+using namespace std;
+using V=array<int,6>; using U=uint64_t;
+int g(V a){int d=0;for(int i:a)d=gcd(d,abs(i));return d;}
+V norm(V a){int d=g(a);if(!d)return a;for(int x:a)if(x){if(x<0)d=-d;break;}for(int&x:a)x/=d;return a;}
+V add(V a,V b,int c=1){for(int i=0;i<6;i++)a[i]+=c*b[i];return a;}
+bool possible(V a){
+ int s=accumulate(a.begin(),a.end(),0);/* parity deliberately disabled */
+ int p=0;bool pos=false,neg=false;for(int i=5;i>=0;i--){p+=a[i];pos|=p>0;neg|=p<0;}
+ if(!pos||!neg)return false; // strict positive gaps
+ bool tern=true;int support=0;for(int x:a){tern&=abs(x)<=1;support+=x!=0;}
+ if(tern && support%2==0)return false; // even-free basis
+ return true;
+}
+int best;
+void expand(const vector<U>& adj,U cand,int depth){
+ if(!cand){best=max(best,depth);return;}
+ // greedy clique upper bound via independent color classes
+ vector<int> ord, col;U un=cand;int c=0;
+ while(un){c++;U q=un;while(q){int i=__builtin_ctzll(q);U bit=1ull<<i;ord.push_back(i);col.push_back(c);un&=~bit;q&=~(bit|adj[i]);}}
+ for(int j=(int)ord.size()-1;j>=0;j--){if(depth+col[j]<=best)return;int i=ord[j];U bit=1ull<<i;expand(adj,cand&adj[i],depth+1);cand&=~bit;}
+}
+int clique(const vector<U>& adj){
+ vector<int> order(adj.size());iota(order.begin(),order.end(),0);
+ sort(order.begin(),order.end(),[&](int i,int j){return __builtin_popcountll(adj[i])>__builtin_popcountll(adj[j]);});
+ vector<U> classes;
+ for(int i:order){bool found=false;for(U &cl:classes)if(!(cl&adj[i])){cl|=1ull<<i;found=true;break;}if(!found)classes.push_back(1ull<<i);}
+ for(U cl:classes){U q=cl;while(q){int i=__builtin_ctzll(q);q&=q-1;assert((adj[i]&cl)==0);}}
+ return classes.size();
+}
+int main(){
+ vector<V> f;vector<V> unit;
+ for(int i=0;i<6;i++){V u{};u[i]=1;unit.push_back(u);}
+ for(int mask=1;mask<64;mask++){int k=__builtin_popcount((unsigned)mask);if(k!=3&&k!=5)continue;vector<int> p;for(int i=0;i<6;i++)if(mask>>i&1)p.push_back(i);
+  for(int signs=0;signs<(1<<(k-1));signs++){V v{};for(int i=0;i<k-1;i++)v[p[i]]=(signs>>i&1)?1:-1;v[p.back()]=1;
+   // |v.b| < b_first on strictly increasing positive basis possible
+   // dot v with gaps; if all suffix coefficients after first nonnegative and total>=1 then impossible.
+   int s=accumulate(v.begin(),v.end(),0),t=0;bool neg=false,pos=false;
+   for(int i=5;i>p[0];i--){t+=v[i];neg|=t<0;pos|=t>0;}
+   if((s>=1&&!neg)||(s<=-1&&!pos))continue;
+   f.push_back(v);
+  }
+ }
+ cout<<"forms "<<f.size()<<endl;assert(f.size()==56);
+ // all nonzero even ternary relations on five basis + two extra columns
+ vector<array<int,7>> coeffs;
+ for(int n=0;n<2187;n++){int t=n,nn=0,first=0;array<int,7> c{};for(int i=0;i<7;i++){c[i]=t%3-1;t/=3;if(c[i]){nn++;if(!first)first=c[i];}}if(first==1&&(nn==4||nn==6))coeffs.push_back(c);}
+ cout<<"coeffs "<<coeffs.size()<<endl;
+ int N=f.size();vector<U> generic(N,0),global(N,0);map<V,vector<pair<int,int>>> hypers;set<V> allRows;
+ int impossible=0,gen=0;
+ for(int i=0;i<N;i++)for(int j=i+1;j<N;j++){
+  bool ok=true,allzero=true;set<V> inter;bool init=false;
+  set<V> forbidden;for(auto v:{f[i],f[j],add(f[i],f[j]),add(f[i],f[j],-1)})forbidden.insert(norm(v));
+  for(auto u:unit)for(auto v:{f[i],f[j]}){forbidden.insert(norm(add(v,u)));forbidden.insert(norm(add(v,u,-1)));}
+  for(int k=0;k<6;k++){
+   set<V> rows;bool zero=false;
+   for(auto c:coeffs){V w{};int t=0;for(int b=0;b<6;b++)if(b!=k)w[b]=c[t++];w=add(w,f[i],c[5]);w=add(w,f[j],c[6]);w=norm(w);
+    if(w==V{}){zero=true;break;}
+    if(possible(w)&&!forbidden.count(w))rows.insert(w);
+   }
+   if(zero)continue;
+   allzero=false;
+   if(rows.empty())ok=false;
+   allRows.insert(rows.begin(),rows.end());
+   if(!init){inter=rows;init=true;}else{set<V> tmp;set_intersection(inter.begin(),inter.end(),rows.begin(),rows.end(),inserter(tmp,tmp.end()));inter.swap(tmp);}
+  }
+  if(ok){global[i]|=1ull<<j;global[j]|=1ull<<i;}else impossible++;
+  if(allzero){generic[i]|=1ull<<j;generic[j]|=1ull<<i;gen++;}
+  else for(V w:inter)hypers[w].push_back({i,j});
+ }
+ cout<<"generic_edges "<<gen<<" generic_max_clique "<<clique(generic)<<endl;
+ cout<<"global_impossible_pairs "<<impossible<<" global_max_clique "<<clique(global)<<endl;
+ cout<<"all_candidate_rows "<<allRows.size()<<" rank1_relevant_hyperplanes "<<hypers.size()<<endl;
+ int mx=clique(generic),num=0;map<int,int> hist;
+ for(auto &[w,edges]:hypers){vector<U> a=generic;for(auto [i,j]:edges){a[i]|=1ull<<j;a[j]|=1ull<<i;}int c=clique(a);hist[c]++;if(c>mx){mx=c;cout<<"new rank1 max "<<c<<" row";for(int e:w)cout<<" "<<e;cout<<endl;}num++;}
+ cout<<"rank1 max_clique "<<mx<<" histogram";for(auto [c,n]:hist)cout<<" "<<c<<":"<<n;cout<<endl;
+}

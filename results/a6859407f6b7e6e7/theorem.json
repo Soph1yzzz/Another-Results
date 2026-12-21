@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Ten real planar coordinates with all increasing triples positively oriented satisfy all four exact C1 order clauses on squared distances for every increasing quadruple. Square-root monotonicity transfers each comparison to the strict crossing-sum contradiction. This is the geometric-to-order bridge, not the finite decagon theorem.",
+  "title": "Global C1 four order constraints from increasing-triple orientations"
+}

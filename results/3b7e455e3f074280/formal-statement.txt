@@ -1,0 +1,12 @@
+theorem primitive_plane_rows_le_16 {ι : Type*}
+    [DecidableEq (ι → ℤ)] (r s : ι → ℤ) (i j : ι)
+    (hd : r i*s j-r j*s i ≠ 0)
+    (S : Finset (ι → ℤ))
+    (hb : ∀ x ∈ S, ∀ k, -3 ≤ x k ∧ x k ≤ 3)
+    (hn : ∀ x ∈ S, x ≠ 0)
+    (ha : ∀ x ∈ S, ∀ y ∈ S, x ≠ -y)
+    (hp : ∀ x ∈ S, ∀ d : ℤ, 2 ≤ d → ¬ ∀ k, d ∣ x k)
+    (hm : ∀ x ∈ S, ∀ k,
+      (r i*s j-r j*s i)*x k =
+        (x i*s j-x j*s i)*r k+(r i*x j-r j*x i)*s k) :
+    S.card ≤ 16

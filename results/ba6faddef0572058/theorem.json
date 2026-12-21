@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For an integer labeling g matching a positive rational scale of a rational-linear map on a finite real label list, any finite integer-coefficient linear relation with zero sum among original labels has zero sum among their image labels. In particular any dissociated integer-model subset lifts to original real labels; theorem is the relation-preserving bridge, not a complete n64 solution.",
+  "title": "Positive integer linear model preserves every finite signed zero relation"
+}

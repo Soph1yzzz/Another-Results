@@ -1,0 +1,7 @@
+theorem finset_ternary_relation_to_tuple (n : ℕ) (P : Finset ℤ) (z : Fin n → ℤ)
+    (hinj : Function.Injective z) (hz : ∀ i, z i ∈ P)
+    (hbad : ∀ B : Finset ℤ, B ⊆ P → B.card = n →
+      ∃ f : ℤ → ℤ, (∀ x∈B, f x = -1 ∨ f x = 0 ∨ f x = 1) ∧
+        (∃ x∈B, f x ≠ 0) ∧ ∑ x ∈ B, f x*x = 0) :
+    ∃ g : Fin n → ℤ, (∀ i, g i = -1 ∨ g i = 0 ∨ g i = 1) ∧
+      (∃ i, g i ≠ 0) ∧ ∑ i, g i * z i = 0

@@ -1,0 +1,65 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Previously checked graded pivot certificates and L212 bound ratio-two odd positive sets with d≤6 by 95 and ratio≤4/3 positive sets with d≤6 by 63; known unit-congruence extension overlaps L≤0 for even q≥4. Binary affine pivot is known.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Exact Lean verified general theorem: any t≥2 and coprime residue a modulo q>0, bounded m≤x≤M, L=floor((t−q)/2), L>0 ⇒ LM≤(L+q)m, and |P|>2^(t−2) imply t-element distinct-subset-sum set. New proof uses support≤t to sharpen imbalance; t7 q2 ratio2 and t7 q1 ratio4/3 caps become 32. Trusted verification ev_cb3209dad649 proves the entire parameterized theorem, independent Lane ALIGNED.",
+      "limitations": "Relative partial improvement to checked literature; original novelty report independently rated UNCERTAIN. Nonexhaustive search, prior notes not all peer-reviewed, the method may be independently known. No sharpness, general Erdős #963 resolution or definitive novelty asserted.",
+      "literature": [
+        {
+          "checked_scope": "Known dyadic pivot mechanism and exclusion of balanced relations; ratio-two odd bound |O|<3*2^(d−1), not independent review.",
+          "citation": "Graded pivot certificates (Plasma AI, author-recorded)",
+          "reference_section": "Graded pivot lemma and special cases",
+          "relation_to_problem": "Known dyadic pivot mechanism and exclusion of balanced relations; ratio-two odd bound |O|<3*2^(d−1), not independent review.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/pivot_certificates"
+        },
+        {
+          "checked_scope": "For odd ratio-two sets d≤6 implies |O|<96; for general positive ratio≤4/3 d≤6 implies |P|≤63. Uses aggregate relation imbalance rather than finite-support count.",
+          "citation": "Dissociation bounds from aspect ratio and coefficient imbalance (L212)",
+          "reference_section": "Statement, q/theta specialized bound",
+          "relation_to_problem": "For odd ratio-two sets d≤6 implies |O|<96; for general positive ratio≤4/3 d≤6 implies |P|≤63. Uses aggregate relation imbalance rather than finite-support count.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        },
+        {
+          "checked_scope": "Known unit-residue affine-coherence bound |O|≤2^(d−1) when q even≥4 and d≤q+1; no interval bound needed, distinct regime and overlaps our L≤0 case.",
+          "citation": "One more dimension in the unit-congruence bound",
+          "reference_section": "Extension theorem",
+          "relation_to_problem": "Known unit-residue affine-coherence bound |O|≤2^(d−1) when q even≥4 and d≤q+1; no interval bound needed, distinct regime and overlaps our L≤0 case.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        }
+      ]
+    },
+    {
+      "baseline": "L212 aspect ratio and coefficient imbalance general estimate, binary residue pivot for affine coherence, unit-congruence extension even q>=4 d<=q+1. These are related author-recorded external results.",
+      "classification": "UNCERTAIN",
+      "delta": "General exact all-t condition on short disjoint supports, L=floor((t-q)/2), LM<=(L+q)m if L>0, combines congruence and finite-support spread with affine extraction. Improves some ranges, e.g. ratio-two odds t=7 threshold 33 vs 96 by L212; overlaps no-ratio t<=q+1 and prior even q>=4 extension reaches t=q+2 without ratio constraint.",
+      "limitations": "No comprehensive priority check or established novelty; not assumption-free general E963, threshold not proven sharp. The earlier congruence extension may improve this result in some parameters, so not a uniform dominance claim.",
+      "literature": [
+        {
+          "checked_scope": "Even q>=4, coprime residue positive integers, d(O)<=q+1 implies |O|<=2^(d-1), via affine extraction and congruence transfer for d<=q and extension to d=q+1.",
+          "citation": "Plasma AI, One more dimension in the unit-congruence bound, author-recorded research note",
+          "reference_section": "Extension theorem and first paragraph",
+          "relation_to_problem": "Overlaps no-ratio region t<=q+1 of all-t theorem, and improves to t=q+2 in even q>=4 without spread constraint. New theorem gives complementary finite-ratio t beyond congruence regime; novelty remains uncertain.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        },
+        {
+          "checked_scope": "Odd positive integers ratio <=2; claim n<3*2^(d-1). More general coefficient sum gap q and aspect ratio 1+theta bound. Independently unreviewed per source.",
+          "citation": "Plasma AI / Erdős Problems research wiki, L212 Dissociation bounds from aspect ratio and coefficient imbalance (author-recorded tier 0)",
+          "reference_section": "Statement lines 42–44; Argument and verification lines 49–55",
+          "relation_to_problem": "For d<=6 gives n<96, hence guarantees seven only for n>=96, whereas exact signed 33 case is stronger at fixed d=7. Same residue/pivot field and related methods; not proof of novelty.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        },
+        {
+          "checked_scope": "Binary residue tree pivot with distinct 2-adic differences excludes balanced relations, graded pivot budget and averaging for unbalanced relations.",
+          "citation": "Erdős Problems, Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "The route; averaging step",
+          "relation_to_problem": "Exact prior proof mechanism for balanced case, and closely related bounded ratio result; short support imbalance count is distinct but not established novel.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "LRAT (Cruz-Filipe et al., 2017) uses clause-index hints to reconstruct unit propagation and conflict; formally certified checkers precede this work. Mathlib.FromLRAT supports constructing kernel-checked proofs.",
+      "classification": "KNOWN",
+      "delta": "Our RUP-only array implementation reconstructs each implied unit from first non-falsified literal and checks all other literals are falsified before continuing; exact fully expanded foldr statement is signed. Size reduction is useful for the concrete decagon certificate, not a new mathematical theorem.",
+      "limitations": "No RAT/deletion support, no verified concrete decoder or complete replay, no geometric bridge or final assertion about decagon. Generic known method.",
+      "literature": [
+        {
+          "checked_scope": "LRAT format explicit unit propagation hints and certified checker implementations Coq/ACL2; soundness of hinted clausal proof validation well known.",
+          "citation": "Cruz-Filipe, Heule, Hunt, Kaufmann, Schneider-Kamp, Efficient Certified RAT Verification, CADE 2017, arXiv:1612.02353",
+          "reference_section": "Abstract, introduction and clausal proof validation",
+          "relation_to_problem": "Generic RUP checker is a restricted known proof-rule implementation, not new mathematics. Decagon certificate may benefit.",
+          "url": "https://arxiv.org/abs/1612.02353"
+        },
+        {
+          "checked_scope": "Verified LRAT unsat checker in Lean standard library, theorem check_sound. More general than our one-clause RUP checked implication.",
+          "citation": "Lean standard library documentation: Std.Tactic.BVDecide.LRAT.Checker",
+          "reference_section": "check and check_sound declarations",
+          "relation_to_problem": "Prior formal implementation; policy denies bv_decide in this hub; no use made of forbidden tactics, own generic RUP rule is known.",
+          "url": "https://lean-lang.org/doc/api/Std/Tactic/BVDecide/LRAT/Checker.html"
+        }
+      ]
+    },
+    {
+      "baseline": "LRAT 2017 identifies unit-propagation antecedent clauses by IDs rather than supplying separate unit literals, and verified LPR/GRAT-style checkers follow hints. LeanSAT has a verified LRAT checker.",
+      "classification": "KNOWN",
+      "delta": "The exact checker reconstructs the first non-falsified literal with List.find?, then independently tests that all other literals are falsified. This is the standard indexed hint semantics in a simpler append-only RUP fragment, helpful for the 489541-byte compressed decagon certificate.",
+      "limitations": "No exact source-code correspondence or new implementation benchmark claimed; no certificate decoding, complete replay, or geometry encoding in this lemma.",
+      "literature": [
+        {
+          "checked_scope": "RUP/RAT clausal proof checking, hints allow explicit propagation and certified UNSAT verification in Coq and ACL2.",
+          "citation": "Cruz-Filipe, Heule, Hunt, Kaufmann, Schneider-Kamp, Efficient Certified RAT Verification, CADE 2017",
+          "reference_section": "Abstract and introduction, LRAT hints and certified checkers",
+          "relation_to_problem": "Known proof-checking theory; no decagon-specific conclusion.",
+          "url": "https://www.cs.cmu.edu/~mheule/publications/lrat.pdf"
+        },
+        {
+          "checked_scope": "Verified LRAT certificate checker imports solver UNSAT proofs, merged into Std.Tactic.BVDecide.",
+          "citation": "LeanSAT project README, merged into Lean 4 core 2024-08-29",
+          "reference_section": "Deprecation and Description",
+          "relation_to_problem": "Prior Lean 4 checker soundness, same general mathematical principle as indexed RUP.",
+          "url": "https://github.com/leanprover/leansat/blob/main/README.md"
+        },
+        {
+          "checked_scope": "Unit-clause hints enable direct replay by verified checkers without proof search.",
+          "citation": "Tan et al., Verified Propagation Redundancy Proof Checking, TACAS 2021",
+          "reference_section": "Page 6, LRAT and GRAT hints",
+          "relation_to_problem": "Index-only hints and reconstruction are established LRAT technique; generic result is known.",
+          "url": "https://www.cs.cmu.edu/~mheule/publications/LPR-TACAS.pdf"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

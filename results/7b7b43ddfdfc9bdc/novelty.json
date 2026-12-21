@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Exact five+ten+four saturated envelope already stated in Another original archived n64 proof clm_d66aebfd35@2/art_1bc3418728 Section 1. EKR k=2,n=5 supplies pair-star combinatorics; original problem and prior finite case literature considered.",
+      "classification": "KNOWN",
+      "delta": "New verified Lean finite-set equality and exact cardinalities formalize the earlier archived argument. No new mathematical theorem relative to that source; explicit bridge to arithmetic dispatch.",
+      "limitations": "Not general n64 statement, not every 19 positive reals, only if sorted five-base and explicit 3/5 representation cover are supplied. Full extraction, individual label bounds and n28 dependency remain.",
+      "literature": [
+        {
+          "checked_scope": "Intersecting k-subsets of n≥2k points have size at most binom(n−1,k−1); for n>2k equality iff full star. For k=2,n=5 bound 4.",
+          "citation": "C. Godsil and K. Meagher, Erdős–Ko–Rado Theorems: Algebraic Approaches, Cambridge University Press",
+          "reference_section": "Theorem 1.0.1, p.1",
+          "relation_to_problem": "Combinatorial core of small five-coordinate signed-magnitude star saturation. Arithmetic sorted-value forces center largest, a separate elementary observation. Not proof of novelty.",
+          "url": "https://assets.cambridge.org/97811071/28446/excerpt/9781107128446_excerpt.pdf"
+        },
+        {
+          "checked_scope": "Search-indexed theorem context and lemma statement: maximal dissociated set spans ambient set in signed cube.",
+          "citation": "On Unique Sums in Abelian Groups, Combinatorica (2023), Lemma 3",
+          "reference_section": "Additive dimension and maximal dissociated subset span",
+          "relation_to_problem": "Standard underlying maximal dissociation concept; does not identify exact ordered greedy Lean statement as new.",
+          "url": "https://link.springer.com/article/10.1007/s00493-023-00069-w"
+        },
+        {
+          "checked_scope": "Indexed text explicitly states a maximal dissociated set spans A and adding an element outside signed sumset preserves dissociation.",
+          "citation": "Wolfram MathWorld, Dissociated Set (citing Tao and Vu 2006)",
+          "reference_section": "Maximal dissociated sets and signed span",
+          "relation_to_problem": "Contrapositive is the standard signed representation step.",
+          "url": "https://mathworld.wolfram.com/DissociatedSet.html"
+        }
+      ]
+    },
+    {
+      "baseline": "Known ternary spanning, maximum-sum exchange, antipodal antichain for exclusively full-support values below min D, and small-dimension odd reductions. Public note gives explicit 17-point local-optimum obstruction.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact conditional 19-point saturated envelope: 5 basis + 10 distinct smaller three-support values + forced four full-five signed magnitude star values. Machine proof of finite saturation, not proof of impossibility of envelope or unrestricted odd19.",
+      "limitations": "No exact equality classification found in two searches; cannot establish novelty from absence, and many unpublished/local computations could overlap. Public research notes not independent journal certification.",
+      "literature": [
+        {
+          "checked_scope": "Full-support signed values below minimum D; antipodal antichain, ternary spanning, explicit five-coordinate example. Read full note, 2026-12-11.",
+          "citation": "Plasma AI, Erdős Problems research note: An antichain and charging argument for maximum-sum orbit matching",
+          "reference_section": "Maximum-sum optimality; single-exchange sum optimality not sufficient",
+          "relation_to_problem": "Establishes same basic small strip and known ternary-spanning tools; not exact odd19 saturation classification. Demonstrates that single-exchange local optimality cannot alone close general odd bound.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/maximum_sum_orbits"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

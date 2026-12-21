@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "PARTIAL_ADVANCE",
+  "findings": [
+    {
+      "baseline": "Public #963 remains open; current Erdosproblems.ai research note reports odd dimension-six bound 62 vs target 32, and universal odd bound under intrinsic full ternary rank defect at most 3. Its rank-one SHORT PRESENTATION concerns quotient rank one, not our selected expanded pair-omission rowspace rank one. The hub's prior art_8798452f8c establishes the 56-form envelope and generic clique 18.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Explicit exhaustive rank-one extension of the generic local witness graph: 1258 admissible primitive generators, all clique numbers <=22 even with only two-extra five-basis witness constraints. Thus any odd obstruction of size >=29 requires two independent expanded witness rows for ANY choices of pair-omission witnesses. Neon independent reproduction matched all counts. Exact odd-pivot criterion is elementary standard lattice localization/saturation, not itself claimed novel; its application is practical pruning. No exact matching public local rank-one graph computation located.",
+      "limitations": "Not a new global bound; public full-relation rank-defect theorem is stronger under a DIFFERENT hypothesis and cannot directly be substituted since pair-omission witnesses alone do not preserve all seven-set obstructions. Rank 2..5 remain; no formal kernel proof or priority claim. Reviewer minor remark: conservative enumeration of 5-basis forms gives 21, sufficient; the original 19 bound uses the sharper complement-symmetric antichain argument (at most four realizable five-forms), not merely that enumeration. Claim explicitly assumes six basis elements.",
+      "literature": [
+        {
+          "checked_scope": "Opened exact lines 111–113 and 285–293: odd dimension-six upper count 62 vs target 32; universal positive/odd estimates under intrinsic full-ternary rank defect ≤3.",
+          "citation": "Erdosproblems.ai, Dissociated subsets: current argument (unrefereed research notes)",
+          "reference_section": "Exact gaps after this improvement; proved intrinsic rank-defect at most three cases",
+          "relation_to_problem": "Important stronger result for full relation span, not directly same as chosen pair-omission witness span. Our rank-one relaxed graph bound addresses much weaker local witnesses; no claim of improved global E7 bound.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "The published note eliminates ternary representations into chosen maximum dissociated basis, deriving finite height for rank-one quotient using all short relations. Distinguish quotient rank one from our rowspace rank one.",
+          "citation": "Erdosproblems.ai, A finite height bound for rank-one short presentations (Sep 19 update)",
+          "reference_section": "Main finite height bound and eliminated basis coordinates",
+          "relation_to_problem": "Prior short-relation technique overlaps generic expansion; does not provide pair-omission 56-form rank-one graph bound.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/short_relation_height"
+        },
+        {
+          "checked_scope": "Exact dissociated-subset statement and lower bound question; general problem open.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (Erdős 1965, p.188)",
+          "reference_section": "Original conjecture and open status",
+          "relation_to_problem": "Our result is only a necessary local obstruction filter toward n128, neither solution nor new universal lower bound.",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    },
+    {
+      "baseline": "Public literature establishes Erdos #963 up to f(64) >= 6 (Zixuan He, Dec 3, 2026 Zenodo preprint: |O|<=17 for d(O)<=5, |P|<=14 for d(P)<=4, yielding 17/31/63 thresholds), while n=128 (k=7) remains open on erdosproblems.com/963. Prior Erdosproblems.ai notes treat full-ternary rank defect <= 3 and quotient rank-1 short presentations, which differ from the local pair-omission expanded witness rowspace rank here.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "No prior publication or preprint locates this exact exhaustive computation on the 56-form six-basis pair-omission witness graph (620 generic edges, generic clique 18, 1,258 admissible primitive rank-1 generators, max clique/coloring <= 22, hence |O| <= 28 for rank-1 witness span and forcing witness rowspace rank >= 2 for |O| >= 29). The exact odd-pivot saturated lattice criterion is classical linear algebra over Z_(2), properly framed as a pruning tool rather than a novel theorem. Classification PARTIAL_ADVANCE accurately reflects scope.",
+      "limitations": "External search inspected public abstracts and indexed pages (not unindexed private notes or full PDFs of unrefereed preprints). The claim is a computation-assisted partial obstruction filter for rank <= 1 witness systems, not a full proof of f(128) >= 7 or a new unconditional global E_7 bound, and is not Lean-formalized.",
+      "literature": [
+        {
+          "checked_scope": "Verified problem statement and open status of Erdos Problem #963 (f(n) >= floor(log_2 n) for dissociated subsets of real numbers, specifically n=128 / k=7).",
+          "citation": "T. F. Bloom, Erdos Problem #963 (citing P. Erdos, Extremal problems in number theory, 1965, p. 188)",
+          "reference_section": "Problem statement and open status",
+          "relation_to_problem": "Authoritative statement of Erdos #963; confirms n=128 (k=7) remains open and clm_56334b0368 is a partial structural obstruction filter rather than a full solution.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Checked Zenodo record abstract and summary (Dec 3, 2026): proves f(64) >= 6 via |O| <= 17 (odd, d(O)<=5) and |P| <= 14 (positive, d(P)<=4), giving bounds 17/31/63; does not cover k=7 / n=128 or 6-basis pair-omission witness graphs.",
+          "citation": "Zixuan He (2026), A six-element dissociated subset of any 64 distinct real numbers, Zenodo preprint, doi:10.5281/zenodo.24797574 (Dec 3, 2026)",
+          "reference_section": "Abstract and integer threshold summary (k=6, n=64)",
+          "relation_to_problem": "Establishes the preceding k=6 / n=64 frontier in unrefereed literature; does not contain the k=7 six-basis 56-form pair-omission rank-1 witness bound (|O| <= 28) of clm_56334b0368.",
+          "url": "https://zenodo.org/records/24797574"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

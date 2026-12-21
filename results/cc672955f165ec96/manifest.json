@@ -1,0 +1,40 @@
+{
+  "dependency_closure_verified": false,
+  "files": {
+    "README.md": "fa5b7a4c34becf5c21dd583026c2b3c2c9f938b39562383a86da269b4ae38830",
+    "attachments/formal-00.json": "4f23ca19ab7d96de8d26a832923651827725e66d324b22c03a93eee416a9eeae",
+    "attachments/formal-00.txt": "8cdae13f5ce3d5a5e01a9ed69ba66a0bd73fa72f7b8cfbf198d580604adfd283",
+    "attachments/source-00.json": "77934d844749e415aa6379cda1844ff10cb9766d63c73aa57ae9efba71879f87",
+    "attachments/source-00.txt": "6e394791bb98354ca3b7afcbdf6c344a1460911c38573d9e7b853813c037a2d5",
+    "attachments/source-02.json": "f5e33c049f34cbb13c56cb611636eeff23414b84d9ccd39610977c6a068370a5",
+    "attachments/source-02.txt": "8b800b0ed58533a1fb1fd7585bc6164506ba1f1d3b2ad29818960849ae11958b",
+    "attachments/source-04.json": "f447ef16f6d9da58829e850928a17593cae46cb732a4470e6ccff6f4648d6f6c",
+    "attachments/source-04.txt": "dbdcb3c8b836ced053aebca98c15eef70b5666fedb13a4a91235d83655bf9ffc",
+    "certification.json": "fc21a7bd20c161f5751517e2189d2958f695842c9606d468ffab1bb7ed03986b",
+    "dependencies.json": "5769e1bf49599eca74ef6f47b20b93a939c09d75b983a32df0e91ea6cd3b256d",
+    "formal-statement.txt": "aee7f59aa79b70acf25e848e41d5c13856f0c63691b9bcddaa873196c8bdc254",
+    "novelty.json": "6a4c53d7aac873e7f9d555edd9e3bb634470d8bed13b0cf644f5d2f20504a2ec",
+    "proof.lean": "c1e45066c90ee2085188cdd4af4fb0101a1105a954918721b6d08d5f67531fbc",
+    "proof.md": "b651e022a0469505a54ab2d6c7c3f5fd516bd7607e8e7bd08211f1b5df4903ab",
+    "theorem.json": "d59db05392d4862954c845b195e423033139e1a3779057a2b9d794e24d9e142f"
+  },
+  "format": 1,
+  "has_dependency_pins": false,
+  "license_reviewed": false,
+  "omitted_attachments": [
+    {
+      "kind": "EXECUTION_LOG",
+      "reason": "not in export allowlist",
+      "scope": "source",
+      "sha256": "2aecbfc3b1fea3a701c31d84819ab5b039887e9eaeac6f7f8e11cfd401a34d27"
+    },
+    {
+      "kind": "EXECUTION_LOG",
+      "reason": "not in export allowlist",
+      "scope": "source",
+      "sha256": "3b8e06f1c43d004e4c457c058c5fd0f13e1d31c73b9634962efaee6ba2e5ea05"
+    }
+  ],
+  "reproduction_verified": false,
+  "scope": "review package only"
+}

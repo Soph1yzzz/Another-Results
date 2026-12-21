@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Explicit arithmetic theorem: every {-1,0,1} coefficient vector on exact root six labels [0,1,2,4,8,10] of support size 4 or 6 with zero evaluation implies one of the 142 primitive row equations. No positivity or nonzero assumptions; this is the algebraic normalization bridge before the already verified 142-to-18 filter. Not full Odd19.",
+  "title": "Odd19 certificate root raw ternary witness normalization"
+}

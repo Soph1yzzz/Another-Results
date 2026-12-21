@@ -1,0 +1,8 @@
+theorem odd19_basis_card_five (P B : Finset ℤ)
+    (hc : 19 ≤ P.card)
+    (hp : ∀ x∈P, 0<x ∧ x%2=1)
+    (hBP : B ⊆ P) (hB : B.card ≤ 5)
+    (hrej : ∀ x∈P, x∉B → ∃ f : ℤ → ℤ,
+      (∀ z∈B, f z = -1 ∨ f z = 0 ∨ f z = 1) ∧
+      (∀ z∈B, f z ≠ 0 → x<z) ∧ x = ∑ z ∈ B, f z*z) :
+    B.card = 5

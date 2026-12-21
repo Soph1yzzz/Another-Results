@@ -1,0 +1,1 @@
+theorem residue_interval_dissociated (P : Finset ℤ) (a q m M : ℤ) (t : ℕ) (ht : 2 ≤ t) (hq : 0 < q) (hm : 0 < m) (hcop : IsCoprime a q) (hratio : 0 < ((t:ℤ)-q)/2 → ((t:ℤ)-q)/2*M ≤ (((t:ℤ)-q)/2+q)*m) (hp : ∀ x ∈ P, m ≤ x ∧ x ≤ M ∧ q ∣ x-a) (hc : 2^(t-2) < P.card) : ∃ S : Finset ℤ, S ⊆ P ∧ S.card = t ∧ ∀ A B : Finset ℤ, A ⊆ S → B ⊆ S → A.sum id = B.sum id → A = B

@@ -1,0 +1,33 @@
+theorem APWindowReduction.ap46_collision_reduction_and_sharpness :
+    (∀ (a d : ℝ), 0 < a → 0 < d →
+      ∀ (S A B : Finset ℕ),
+        (∀ i ∈ S, i ≤ 45) → S.card = 7 →
+        A ⊆ S → B ⊆ S → Disjoint A B → A.Nonempty → B.Nonempty →
+        (∑ i ∈ A, (a + (i : ℝ) * d) = ∑ j ∈ B, (a + (j : ℝ) * d)) →
+        (A.card = B.card ∧ ∑ i ∈ A, i = ∑ j ∈ B, j) ∨
+        (∃ h p : ℕ,
+          ((h = 1 ∧ 1 ≤ p ∧ p ≤ 126) ∨
+           (h = 2 ∧ 1 ≤ p ∧ p ≤ 83) ∨
+           (h = 3 ∧ 1 ≤ p ∧ p ≤ 79) ∨
+           (h = 4 ∧ 1 ≤ p ∧ p ≤ 35) ∨
+           (h = 5 ∧ 1 ≤ p ∧ p ≤ 30)) ∧
+          a / d = (p : ℝ) / (h : ℝ))) ∧
+    (∀ (a d : ℝ), 0 < a → 0 < d →
+      ∀ (S A B : Finset ℕ),
+        (∀ i ∈ S, i ≤ 45) → S.card = 7 →
+        A ⊆ S → B ⊆ S → Disjoint A B → A.Nonempty → B.Nonempty →
+        Even (A.card + B.card) →
+        (∑ i ∈ A, (a + (i : ℝ) * d) = ∑ j ∈ B, (a + (j : ℝ) * d)) →
+        (A.card = B.card ∧ ∑ i ∈ A, i = ∑ j ∈ B, j) ∨
+        ((∃ p : ℕ, 1 ≤ p ∧ p ≤ 83 ∧ a / d = (p : ℝ) / 2) ∨
+         (∃ p : ℕ, 1 ≤ p ∧ p ≤ 35 ∧ a / d = (p : ℝ) / 4))) ∧
+    ((∃ S A B : Finset ℕ, (∀ i ∈ S, i ≤ 45) ∧ S.card = 7 ∧ A ⊆ S ∧ B ⊆ S ∧ Disjoint A B ∧
+        A.Nonempty ∧ B.Nonempty ∧ A.card = B.card + 1 ∧ ∑ j ∈ B, j = ∑ i ∈ A, i + 126) ∧
+     (∃ S A B : Finset ℕ, (∀ i ∈ S, i ≤ 45) ∧ S.card = 7 ∧ A ⊆ S ∧ B ⊆ S ∧ Disjoint A B ∧
+        A.Nonempty ∧ B.Nonempty ∧ A.card = B.card + 2 ∧ ∑ j ∈ B, j = ∑ i ∈ A, i + 83) ∧
+     (∃ S A B : Finset ℕ, (∀ i ∈ S, i ≤ 45) ∧ S.card = 7 ∧ A ⊆ S ∧ B ⊆ S ∧ Disjoint A B ∧
+        A.Nonempty ∧ B.Nonempty ∧ A.card = B.card + 3 ∧ ∑ j ∈ B, j = ∑ i ∈ A, i + 79) ∧
+     (∃ S A B : Finset ℕ, (∀ i ∈ S, i ≤ 45) ∧ S.card = 7 ∧ A ⊆ S ∧ B ⊆ S ∧ Disjoint A B ∧
+        A.Nonempty ∧ B.Nonempty ∧ A.card = B.card + 4 ∧ ∑ j ∈ B, j = ∑ i ∈ A, i + 35) ∧
+     (∃ S A B : Finset ℕ, (∀ i ∈ S, i ≤ 45) ∧ S.card = 7 ∧ A ⊆ S ∧ B ⊆ S ∧ Disjoint A B ∧
+        A.Nonempty ∧ B.Nonempty ∧ A.card = B.card + 5 ∧ ∑ j ∈ B, j = ∑ i ∈ A, i + 30))

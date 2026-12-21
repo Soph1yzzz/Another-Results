@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public L212 bounds positive real sets from aspect ratio; public 8→5 affine extraction and 14→6 affine extraction provide stronger finite-target seeds. The earlier internal real theorem used a generic power-of-two seed.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact fully signed Lean proof using the 8→5 seed and real-to-rational linear sign-preserving map then integer clearing improves previous internal 33 threshold to 29 at t=7 with ratio≤4/3. Public 14→6 would improve this further to 27, so no new world-best bound.",
+      "limitations": "Exact novelty of real interval formulation not established; only mathematical and formal proof progress reported. Public 14→6 not formalized here.",
+      "literature": [
+        {
+          "checked_scope": "Bound n≤2^d−1 for positive set of aspect ratio≤4/3, thus 64 points guarantee size 7. Public affine14 seed plus balance yields 27 for t=7.",
+          "citation": "Erdős Problems research wiki, L212 Dissociation bounds from aspect ratio and coefficient imbalance",
+          "reference_section": "Aspect ratio 4/3 consequence",
+          "relation_to_problem": "Known general aspect-ratio bound; our fixed-target 29 strengthens this threshold but is weaker than 27 from known affine14.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        },
+        {
+          "checked_scope": "Claims 14→6 affine extraction and |X|≤13·2^(d−5) for affine dimension d≥5. Manual audit performed, no trusted Lean proof obtained for that source.",
+          "citation": "Erdős Problems research wiki, Fourteen real points contain an affinely dissociated six-set",
+          "reference_section": "Proof of theorem; propagation and exact limitation",
+          "relation_to_problem": "Stronger affine seed implies 27 for t=7 after same balanced-relation bridge; our 29 is not best known mathematical bound.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_fourteen"
+        },
+        {
+          "checked_scope": "Known 8→5 and binary affine extraction propagation.",
+          "citation": "Erdős Problems research wiki, Eight real points contain an affinely dissociated five-set",
+          "reference_section": "Main theorem; propagation",
+          "relation_to_problem": "Exact affine component of sharp8 residue result is known.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        }
+      ]
+    },
+    {
+      "baseline": "Known 8→5 affine extraction and doubled size recursion; earlier hub real interval 33→7 for ratio≤4/3. Public problem catalog does not settle general conjecture.",
+      "classification": "UNCERTAIN",
+      "delta": "Reduces threshold to 7·2^(t−5)+1, in particular 29→7 under ratio≤4/3; signed Lean, independent 2000 exact boundary regression and reasoning.",
+      "limitations": "No exact prior statement found via targeted searches, but known extraction, interval comparison, rational realization involved; no claim certified novelty or full conjecture.",
+      "literature": [
+        {
+          "checked_scope": "Known 8→5 affine extraction and congruence fiber cardinality bounds. Does not state exact extreme-sum hypothesis and arbitrary q,L,t threshold.",
+          "citation": "Plasma AI, Eight real points contain an affinely dissociated five-set",
+          "reference_section": "Eight-point theorem and proportional congruence range",
+          "relation_to_problem": "Direct baseline for sharpened residue extraction.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        },
+        {
+          "checked_scope": "Search-indexed theorem context and lemma statement: maximal dissociated set spans ambient set in signed cube.",
+          "citation": "On Unique Sums in Abelian Groups, Combinatorica (2023), Lemma 3",
+          "reference_section": "Additive dimension and maximal dissociated subset span",
+          "relation_to_problem": "Standard underlying maximal dissociation concept; does not identify exact ordered greedy Lean statement as new.",
+          "url": "https://link.springer.com/article/10.1007/s00493-023-00069-w"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "If a finite set S of even integers has no nonzero signed ternary relation, adjoining an odd integer preserves this property. This dimension-independent parity-layer connector is needed for the exact n64 cardinality transfer; it is elementary, not claimed new.",
+  "title": "One odd label extends any ternary-free even integer set"
+}

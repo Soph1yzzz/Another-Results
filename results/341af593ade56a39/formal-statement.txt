@@ -1,0 +1,1 @@
+theorem exists_evenFree_seven_of_card_ge_51_formal (O : Finset ℝ) (hpos : ∀ x ∈ O, 0 < x) (hcard : 51 ≤ O.card) : ∃ B ⊆ O, B.card = 7 ∧ ∀ A C : Finset ℝ, A ⊆ B → C ⊆ B → Disjoint A C → (A ∪ C).Nonempty → Even (A.card + C.card) → A.sum id ≠ C.sum id

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Standard real arithmetic and Finset cardinality over R_{>0}\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Pure-kernel Lean 4 formalization of the sharp lower bound e_+(6) >= 14: there exists a 14-element subset A = {1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 27, 29} of positive real numbers such that every 6-element subset S of A admits a nonempty even-cardinality {-1, 0, 1}-linear relation summing to 0 (so A has no even-free 6-subset). Proved with zero custom identifiers in the theorem signature using lightweight Mathlib imports (Mathlib.Tactic, Mathlib.Data.Finset.Sort) and kernel-decided verification over all C(14, 6) = 3003 ordered 6-tuples.",
+  "title": "Pure-kernel Lean 4 formalization of e_+(6) >= 14 (14 positive reals with no even-free 6-subset)"
+}

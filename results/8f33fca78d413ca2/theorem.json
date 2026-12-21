@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every strictly descending list of distinct integers has a ternary-relation-free subset B such that every omitted x is a signed ternary sum of B, with all nonzero coefficients on elements strictly larger than x. This combines the signed verified descending greedy and rejected representation components; no n64 or Odd19 closure implied.",
+  "title": "Strictly larger supported signed representation from a descending dissociated basis"
+}

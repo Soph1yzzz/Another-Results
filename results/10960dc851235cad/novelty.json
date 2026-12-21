@@ -1,0 +1,66 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Standard quotient dissociation extension: project a zero sum to quotient to eliminate coefficients of independent cosets.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact signed Lean formalization for two nonzero distinct signed residues modulo m, with arbitrary weights on multiples of m. A formal verification component, no mathematically new bound claimed.",
+      "limitations": "Limited public search; not a novel theorem claim, no full n128.",
+      "literature": [
+        {
+          "checked_scope": "Indexed passage shows dissociated residue classes adjoined to a basis, with coefficients eliminated modulo subgroup.",
+          "citation": "Erdős Problems wiki, Arbitrary-defect cases from the finite residue quotient",
+          "reference_section": "Dissociated residues and quotient extension",
+          "relation_to_problem": "General quotient-extension principle underlying the special two-residue arithmetic lemma.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/quotient_special_cases"
+        }
+      ]
+    },
+    {
+      "baseline": "In Erdős (1965, p. 188) and the Erdős Problem #963 / FormalConjectures 963.lean literature on dissociated subsets (sets with distinct subset sums), elementary modular-arithmetic / parity-splitting arguments for extending a dissociated set by elements whose signed combinations avoid the existing ternary span modulo m are standard folklore techniques in additive combinatorics.",
+      "classification": "KNOWN",
+      "delta": "clm_9fb0aa722c@1 / art_fe684a8161 provides a clean, self-contained Lean 4 formalization (MixedResidue.disjoint_signed_residue_extension) of an elementary 9-case modular extension lemma for dissociated sets (adding two elements x, y whose nonzero {-1,0,1}-combinations avoid the existing ternary span modulo m preserves dissociation). Mathematically this is a known elementary lemma, valuable here as verified Lean 4 infrastructure for parity/mixed-residue splitting in prob_bbff1f8205 rather than a new mathematical theorem.",
+      "limitations": "Elementary modular-extension helper lemma; does not resolve f(128) >= 7 or the general Erdős Problem #963 conjecture. Assessed against Erdős (1965), FormalConjectures 963.lean, and standard additive combinatorics folklore.",
+      "literature": [
+        {
+          "checked_scope": "Checked the problem statement, greedy bound, and example a_i = i for Erdős #963 in [Er65, p. 188] as cited via Formal Conjectures and Erdos Problem a Day; does not study the even-free extremal constant E_6 = 15 (e+(6) = 14) or the 42-cone linear-infeasibility reduction for 6-element even-free subsets.",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math., Vol. VIII (1965), 181-189 (p. 188)",
+          "reference_section": "p. 188 (dissociated subsets of n real numbers, f(n) >= floor(log_2 n) question)",
+          "relation_to_problem": "Original source defining Erdős Problem #963 (f(n) for dissociated subsets of n real numbers) and establishing the baseline greedy O(log n) lower bound and upper example a_i = i.",
+          "url": "https://www.renyi.hu/~p_erdos/1965-02.pdf"
+        },
+        {
+          "checked_scope": "Checked the Formal Conjectures formalization and annotations for Erdős Problem #963 (963.lean), confirming the problem remains open with only the baseline greedy variant and a_i=i reference documented; no even-free extremal constant E_6 = 15 or g+(6) <= 27 bound is recorded there.",
+          "citation": "Google DeepMind Formal Conjectures, FormalConjectures/ErdosProblems/963.lean (2026)",
+          "reference_section": "FormalConjectures/ErdosProblems/963.lean (def f, theorem le_f, erdos_963.variants.greedy)",
+          "relation_to_problem": "Formal reference statement for Erdős Problem #963 confirming open status and baseline greedy bound without finite exact bounds such as E_6 = 15 or e+(6) = 14.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/963.lean"
+        }
+      ]
+    },
+    {
+      "baseline": "Standard abelian-group dissociation definition (Tao–Vu, On Unique Sums): no nontrivial signed relation, equivalent to distinct subset sums. Apply in Z/mZ.",
+      "classification": "KNOWN",
+      "delta": "Two-element instance: a sum of elements in mZ vanishes in quotient, and nonzero signed choices p,q contradict one of four nondivisibility assumptions. Useful formalization, no new mathematical inequality.",
+      "limitations": "No precise prior formal declaration located; mathematical content only, not novelty of Lean code. No conclusion about full mixed-residue archive.",
+      "literature": [
+        {
+          "checked_scope": "Section 4.3 definitions of dissociation and additive dimension in Abelian groups (search excerpt)",
+          "citation": "On Unique Sums in Abelian Groups, Combinatorica (2023)",
+          "reference_section": "4.3 Sets with small dimension have small additive span",
+          "relation_to_problem": "Standard dissociation definition applies in Z/mZ; exact two-term residue exclusion is immediate from it.",
+          "url": "https://link.springer.com/article/10.1007/s00493-023-00069-w"
+        },
+        {
+          "checked_scope": "Definition of dissociated additive sets via proper subset-sum cube (search excerpt)",
+          "citation": "Tao and Vu, Additive Combinatorics, Definition 4.32",
+          "reference_section": "4.5, Definition 4.32",
+          "relation_to_problem": "Standard equivalence to signed relation absence, specialized to cyclic quotient.",
+          "url": "https://www.cs.umd.edu/~gasarch/COURSES/752/S26/BOOKS/AddComb.pdf#page=195"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

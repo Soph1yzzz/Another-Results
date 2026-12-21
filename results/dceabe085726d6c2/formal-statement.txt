@@ -1,0 +1,5 @@
+theorem unit_c4_coordinate_explicit (a b c d : ℝ × ℝ)
+    (ha : (a.1*a.1+a.2*a.2)=1) (hb : (b.1*b.1+b.2*b.2)=1) (hc : (c.1*c.1+c.2*c.2)=1) (hd : (d.1*d.1+d.2*d.2)=1)
+    (hab : 0<(a.1*b.2-a.2*b.1)) (hbc : 0<(b.1*c.2-b.2*c.1)) (hcd : 0<(c.1*d.2-c.2*d.1))
+    (hac : 0<(a.1*c.2-a.2*c.1)) (had : 0<(a.1*d.2-a.2*d.1))
+    (hab' : (a.1*b.1+a.2*b.2)≤1/2) (hbc' : (b.1*c.1+b.2*c.2)≤1/2) (hcd' : (c.1*d.1+c.2*d.2)≤1/2) : False

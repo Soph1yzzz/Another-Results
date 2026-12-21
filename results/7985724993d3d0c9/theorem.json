@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For any finite list of positive real numbers xs there exist a rational-linear map f:R→Q, a positive integer D and integer labels g(x) positive and strictly order-preserving on xs with g(x) = D f(x). Consequently every rational-linear relation of original labels is preserved by integer labels; a dissociated subset in the image lifts to one in the originals. This is a generic reduction component extracted from the exact28 aggregate and not a resolution of n64.",
+  "title": "Generic positive real to positive integer model preserving order and rational-linear relations"
+}

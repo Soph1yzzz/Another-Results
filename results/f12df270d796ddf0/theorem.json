@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Given rational row vectors r,s,w and a nonzero two-by-two minor of r,s, w is in span_Q{r,s} iff all cleared-denominator Cramer coordinate equations hold. This is the precise algebraic membership test used in rank-two finite enumeration, not the enumeration or whole rank-exclusion claim.",
+  "title": "Exact two-row Cramer certificate equivalence for rational witness membership"
+}

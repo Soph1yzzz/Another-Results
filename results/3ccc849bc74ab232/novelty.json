@@ -1,0 +1,66 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Classical law of cosines and the elementary fact that the largest angle of a triangle is at least pi/3. Erdős #982 asks a global distance-count bound.",
+      "classification": "UNCERTAIN",
+      "delta": "Three scalar law-of-cosines instances with adjacent positive sides and angle sum < pi cannot all designate the opposite length as longest. Exact scalar statement Lean verified, suitable for a C4 order obstruction.",
+      "limitations": "Elementary consequence of established trigonometry, not a new geometry theorem claim. Requires a separate geometric realization argument for the angles and does not establish the decagon case.",
+      "literature": [
+        {
+          "checked_scope": "Search excerpt; problem and stronger circle condition, not a proof of the scalar lemma.",
+          "citation": "Thomas Bloom, Erdős Problems #982",
+          "reference_section": "Problem statement and discussion",
+          "relation_to_problem": "The scalar angle statement is a reusable local necessary condition for the convex decagon branch; does not establish the global bound.",
+          "url": "https://www.erdosproblems.com/latex/982"
+        }
+      ]
+    },
+    {
+      "baseline": "It is a classical elementary fact of Euclidean trigonometry (law of cosines) that in any triangle with positive sides x, y and opposite side z >= max(x, y), the angle t opposite z satisfies cos(t) = (x^2 + y^2 - z^2)/(2xy) <= 1/2, hence t >= pi/3. Consequently, three nonnegative angles u, v, w with u + v + w < pi cannot all satisfy the opposite-side maximality condition. Erdős Problem #982 (Bloom, erdosproblems.com/982; Palomar Registry PALOMAR-2026-12-03-000056) concerns global pinned distance counts in convex n-gons.",
+      "classification": "KNOWN",
+      "delta": "Not a novel mathematical theorem: it is an immediate elementary consequence of the law of cosines and cosine monotonicity on [0, pi]. Its contribution is purely as a clean, standalone Lean 4 verified scalar trigonometric helper (`DecagonC4.three_longest_opposite_impossible`) for the C4 order obstruction in the n = 10 convex-decagon lane.",
+      "limitations": "Checked Erdős Problem #982 problem status and recent Lean formalization registry metadata; did not search general trigonometry textbooks or Mathlib for this exact 3-angle wrapper. Does not prove the geometric realization of the angles or resolve the n = 10 decagon case.",
+      "literature": [
+        {
+          "checked_scope": "Problem statement, background, and open status of Erdős Problem #982 on distinct pinned distances in convex polygons.",
+          "citation": "T. F. Bloom, Erdős Problem #982 (citing P. Erdős, 1946/1975/1987)",
+          "reference_section": "Problem statement and known partial bounds",
+          "relation_to_problem": "Canonical statement of Erdős Problem #982; clm_a898c80ca5 is an elementary trigonometric helper (three successive angles summing to < pi cannot each be >= pi/3 from the law of cosines) rather than a new convex-polygon distance bound.",
+          "url": "https://www.erdosproblems.com/982"
+        },
+        {
+          "checked_scope": "Registry metadata and summary of Lean 4 formalization of Erdős Problem #982 for points near a circle (citing Erdős and Fishburn bi-regular polygons).",
+          "citation": "Paul Lee, Erdős Problem 982 for points near a circle, Palomar Registry (PALOMAR-2026-12-03-000056 v1, Dec 2026)",
+          "reference_section": "Formal comparison surface and mathematical sources",
+          "relation_to_problem": "Documents current Lean 4 formalization context for Erdős Problem #982; clm_a898c80ca5 is an elementary law-of-cosines trigonometric inequality helper (pi/3 lower bound opposite the longest side of a triangle) rather than a new geometry theorem.",
+          "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000056&version=1"
+        }
+      ]
+    },
+    {
+      "baseline": "Standard triangle longest-side/angle relation and cosine law; UC Riverside example proves maximum angle >=60 degrees.",
+      "classification": "KNOWN",
+      "delta": "Lean proves scalar version of longest opposite angle >=pi/3 from cosine law, and three such inequalities contradict sum <pi. No novel geometric inequality; useful machine-checked component.",
+      "limitations": "Specific Lean code novelty not assessed; this does not verify the geometric embedding or full decagon theorem.",
+      "literature": [
+        {
+          "checked_scope": "Page 4 search excerpt directly proves largest triangle angle at least 60 degrees",
+          "citation": "UC Riverside Math 133, Fall 2021 exam solution",
+          "reference_section": "Question 3",
+          "relation_to_problem": "Known geometric premise of C4: longest side opposite largest angle at least pi/3.",
+          "url": "https://math.ucr.edu/~res/math133-2021/exam1f21key1.pdf#page=4"
+        },
+        {
+          "checked_scope": "Cosine law displayed in search excerpt",
+          "citation": "OpenStax Precalculus, 8.2 Law of Cosines",
+          "reference_section": "Law of Cosines",
+          "relation_to_problem": "Exact scalar equation used by C4; three independent pi/3 lower bounds contradict sum < pi.",
+          "url": "https://openstax.org/books/precalculus/pages/8-2-non-right-triangles-law-of-cosines"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

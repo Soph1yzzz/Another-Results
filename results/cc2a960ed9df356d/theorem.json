@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Strict convexity; pairwise distance in Euclidean plane\",\"Exact finite satisfiability check in linear real arithmetic; full proof not Lean verified\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every strictly convex octagon in the Euclidean plane has a vertex seeing at least four distinct distances to the other vertices. More strongly, no symmetric array of pairwise real weights on eight cyclically ordered vertices satisfying both strict crossing-sum inequalities for every ordered quadruple can have at most three distinct incident weights at every vertex. Exact SMT QF_LRA computational proof candidate; two independent encodings yield UNSAT. General n not claimed.",
+  "title": "Erdős #982 n=8: strict crossing-sum inequalities give QF_LRA contradiction"
+}

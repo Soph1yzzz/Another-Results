@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Regular polygon on a circle is the elementary sharpness construction for a floor(n/2) pinned-distance bound. Unit-circle parametrization theta_i=i*pi/5, chord square 2-2*cos(theta_j-theta_i), and cos symmetry yield at most five values from every vertex. Strict convexity via orientation of three points in ordered 2pi arc follows from trigonometric addition identities.",
+      "classification": "KNOWN",
+      "delta": "Lean supplies explicit real coordinates, strict ordered-triple orientations and five-value coverage, without numerical approximations. This verifies the standard regular-decagon upper-bound example, not a newly discovered configuration.",
+      "limitations": "At most five distances (not a lower bound for arbitrary decagons). Does not rule out a configuration with four distances at every vertex; no solution of the open case.",
+      "literature": [
+        {
+          "checked_scope": "Sine and cosine addition identities using unit-circle points; oriented increment composition.",
+          "citation": "OpenStax, Algebra and Trigonometry, §9.2",
+          "reference_section": "Sum and Difference Identities",
+          "relation_to_problem": "Matches dot_comp and det_comp identities; 60-degree gaps add to at least 180 degrees.",
+          "url": "https://openstax.org/books/algebra-and-trigonometry/pages/9-2-sum-and-difference-identities"
+        },
+        {
+          "checked_scope": "Dot product equals product of lengths times cosine of angle.",
+          "citation": "OpenStax, Calculus Volume 3, §2.3, Theorem 2.4",
+          "reference_section": "Evaluating a Dot Product",
+          "relation_to_problem": "For unit vectors, dot <= 1/2 means unsigned angle >= 60 degrees; oriented determinant positivity restricts to positive angles.",
+          "url": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product"
+        }
+      ]
+    },
+    {
+      "baseline": "The regular convex n-gon inscribed in a circle is the classical sharpness construction for Erdős's 1946 conjecture (Erdős Problem #982) that every convex n-gon has a vertex with at least floor(n/2) distinct distances, as documented in Erdős & Fishburn (1994, DCG 11:111-117, lit_b2a31e5c47) and Nivasch, Pach, Pinchasi & Zerbib (2012, arXiv:1207.1266, lit_1b42f38c44). For n=10, placing vertices at theta_i = i*pi/5 on the unit circle yields a strictly convex decagon with squared chord lengths 2 - 2*cos(k*pi/5) taking exactly 5 distinct values (k = 1, 2, 3, 4, 5) from every vertex.",
+      "classification": "KNOWN",
+      "delta": "None mathematically. The target clm_78a5e02d36 / art_e8d07e111c provides an exact coordinate Lean formalization of the classical regular decagon upper-bound/sharpness example (strict ordered-triple orientations and at most 5 distinct distances from every vertex) without numerical approximation. It confirms the known upper bound of 5 for n=10 rather than establishing a lower bound for arbitrary convex decagons, matching the author's KNOWN classification.",
+      "limitations": "Verified bibliographic records for Erdős & Fishburn (1994) and Nivasch et al. (2012) without reading the full paywalled DCG PDF; the regular n-gon having floor(n/2) distinct distances from each vertex is elementary plane geometry and the standard sharpness example for Erdős #982, so KNOWN is unambiguous. This review assesses only clm_78a5e02d36 / art_e8d07e111c and does not certify any lower bound on arbitrary convex decagons.",
+      "literature": [
+        {
+          "checked_scope": "Verified arXiv abstract and metadata for Nivasch, Pach, Pinchasi, Zerbib (2012) on Erdős's 1946 convex polygon pinned-distance conjecture (Erdős Problem #982).",
+          "citation": "Gabriel Nivasch, János Pach, Rom Pinchasi, Shira Zerbib, 'The number of distinct distances from a vertex of a convex polygon', arXiv:1207.1266 (2012) / Journal of Computational Geometry 4(1) (2013)",
+          "reference_section": "Introduction and main theorem on Erdős's 1946 conjecture (floor(n/2) distinct distances from some vertex of a convex n-gon)",
+          "relation_to_problem": "Provides the primary literature baseline for Erdős Problem #982 (convex n-gon pinned distances), showing the best asymptotic bound (13/36 + eps)n - O(1) and confirming that clm_1609ac63d4 / art_1974b1800f is only a classical Euclidean quadrilateral helper lemma (C1) rather than a resolution of the n=10 case.",
+          "url": "https://arxiv.org/abs/1207.1266"
+        },
+        {
+          "checked_scope": "Verified bibliographic record for Erdős and Fishburn (1994) on distances in convex n-gons (Discrete & Computational Geometry 11: 111-117), establishing standard planar angle/distance-ordering constraints for vertices of strictly convex polygons.",
+          "citation": "Paul Erdős and Peter C. Fishburn, 'A Postscript on Distances in Convex n-Gons', Discrete & Computational Geometry, Vol. 11 (1994), pp. 111-117",
+          "reference_section": "Convex polygon vertex distance constraints and elementary angular lower bounds (pp. 111-117)",
+          "relation_to_problem": "Foundational reference on convex n-gon distance constraints (Erdős Problem #982); the C4 three-60-degree-gap exclusion in an open semicircle of rays from a vertex of a strictly convex polygon (clm_a904c1c32f / art_2951c966fe) is elementary Euclidean plane geometry (law of cosines / dot-product angle >= pi/3 and interior angle < pi).",
+          "url": "https://dblp.org/rec/journals/dcg/ErdosF94"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

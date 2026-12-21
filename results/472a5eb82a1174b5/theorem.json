@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For the explicit 56-vertex rank-zero adjacency graph extracted from archive_9d37fe21122b4def8c5388633b0aef96 (bit masks in formal statement), any clique S has at most 16 vertices. A concrete 16-coloring certifies this finite graph bound; no claim that the full archived rank-zero/one/two arithmetic-to-graph reduction has been formalized.",
+  "title": "Sixteen-color certificate for the exact 56-vertex rank-zero greedy omission graph"
+}

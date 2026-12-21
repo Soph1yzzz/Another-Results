@@ -1,0 +1,1 @@
+theorem DecagonC4.three_longest_opposite_impossible (a b c d p q r u v w : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (hu : 0 ≤ u) (hv : 0 ≤ v) (hw : 0 ≤ w) (hs : u+v+w < Real.pi) (hp : p*p = a*a + b*b - 2*a*b*Real.cos u) (hq : q*q = b*b + c*c - 2*b*c*Real.cos v) (hr : r*r = c*c + d*d - 2*c*d*Real.cos w) : ¬ ((a ≤ p ∧ b ≤ p) ∧ (b ≤ q ∧ c ≤ q) ∧ (c ≤ r ∧ d ≤ r))

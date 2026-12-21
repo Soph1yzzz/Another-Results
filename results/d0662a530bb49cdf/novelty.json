@@ -1,0 +1,73 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "The original Odd19 certificate already computes the 142 primitive rows from six labels. Standard finite ternary enumeration and linear integer arithmetic are known; the Lean omega decision procedure and Erdős #963 literature provide contextual baseline, not a priority claim.",
+      "classification": "UNCERTAIN",
+      "delta": "A stand-alone signed Lean theorem verifies the exact conversion from a six-label ternary zero relation of support 4 or 6 to the original 142 primitive row alternatives. Independent lanes affirm conditional scope. This formalizes an internal certificate step rather than establishing a new mathematical bound.",
+      "limitations": "No proof that an arbitrary Odd19 set supplies the required five-generator envelope or the six-label relation; no full n64 proof, no independent novelty claim, and no broad theorem from this finite conversion.",
+      "literature": [
+        {
+          "checked_scope": "Search retrieved omega description for integer/natural linear arithmetic, linearization and disjunction splitting.",
+          "citation": "Lean Reference Manual, Tactic Reference, omega.",
+          "reference_section": "omega tactic",
+          "relation_to_problem": "Standard proof automation used for the existing rank tree; no novel mathematical tactic claimed.",
+          "url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference"
+        },
+        {
+          "checked_scope": "Search retrieved exact general statement, open status, greedy log3 baseline; did not establish priority of specific Odd19 constants.",
+          "citation": "T. F. Bloom, Erdős Problem #963.",
+          "reference_section": "Problem statement, open status and greedy bound",
+          "relation_to_problem": "General context only; current artifacts formalize conditional portions of previously archived internal finite certificate.",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    },
+    {
+      "baseline": "Parent Erdős #963 remains open; known ternary relation and parity methods appear in public research notes. Exact six columns/142 formulas are internal finite proof implementation.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact target normalizes support-4/6 ternary witnesses on six specified linear labels to 142 primitive integer rows. Independent 729-case regeneration confirms equality, but this is a finite arithmetic bridge, not a new global bound.",
+      "limitations": "Exact-name search yielded no exact public counterpart; limited search and no claim of priority. Mathematical normalization is elementary and already part of internal certificate; formalization progress distinct from novelty.",
+      "literature": [
+        {
+          "checked_scope": "Checked statement, open-status page, existing greedy bound, no exact 6 conditional Odd19 root row contradictions in visible source.",
+          "citation": "T. F. Bloom, Erdős Problem #963; Erdős 1965 p.188",
+          "reference_section": "Problem statement and greedy bound remark",
+          "relation_to_problem": "Exact parent problem baseline; not proof of root-branch novelty.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "The research note gives odd dimension-five ≤28 and real d≤5 ≤85, labels stronger target unresolved, discusses parity and short-presentation rank. It does not show the exact six conditional root lemmas of art_ce3be93e28.",
+          "citation": "Erdős Problems AI research wiki, Dissociated subsets: current argument",
+          "reference_section": "Current argument, lines 95–113 and 241–311; odd-slice bounds, parity fibers",
+          "relation_to_problem": "Useful non-peer-reviewed current research comparison; no priority conclusion.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Classical literature on Erdos Problem #963 (Erdos 1965, Lev-Yuster 2011 arXiv:1005.0155v1, Bloom erdosproblems.com/963) studies asymptotic and small-k bounds for dissociated subsets of finite real sets, but contains no published Lean 4 formalization of the n=64 (k=6) Odd19 root normalization bridge mapping support-4/6 {-1,0,1} zero-evaluation relations on columns [0,1,2,4,8,10] to the 142 primitive row equations.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Provides a standalone, kernel-verified Lean 4 algebraic normalization bridge (Odd19Raw.odd19_root_raw) reducing all support-4 and support-6 {-1,0,1} linear dependencies on the Odd19 root 6-columns [0,1,2,4,8,10] to the exact 142 primitive row equations, connecting the raw root witness space to downstream 142-to-18 row filtering in the n=64 Odd19 formalization pipeline.",
+      "limitations": "Covers only the algebraic normalization bridge on the 6-column Odd19 root slice [0,1,2,4,8,10] into the 142 primitive rows; does not by itself resolve the full Odd19 exclusion or Erdos #963 at n=64 (k=6) without the remaining downstream root/branch formalizations. Web searches for public Lean 4 formalizations of Erdos #963 Odd19 returned no prior matching artifact, though private or unindexed repositories cannot be ruled out.",
+      "literature": [
+        {
+          "checked_scope": "Erdos Problems #963 problem statement, known bounds for dissociated subsets of reals (including n=64, k=6), and links to formalization/status updates.",
+          "citation": "Thomas Bloom, Erdos Problems #963 (Dissociated subsets of finite sets of real numbers), erdosproblems.com/963.",
+          "reference_section": "Problem #963 main entry and commentary",
+          "relation_to_problem": "Primary reference for Erdos Problem #963 and the finite threshold question e+(k) / n=64 (k=6) to which Odd19Raw.odd19_root_raw provides a Lean 4 algebraic normalization bridge.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Lev and Yuster (2011), On the size of dissociated bases, arXiv:1005.0155v1 — general bounds on dissociated subsets of finite real sets and small-k/asymptotic analysis; verified absence of Lean 4 Odd19 root 142-row normalization bridge.",
+          "citation": "Vsevolod F. Lev and Raphael Yuster, On the size of dissociated bases, Electronic Journal of Combinatorics (2011), arXiv:1005.0155v1.",
+          "reference_section": "Full paper abstract, introduction, and small-k bounds",
+          "relation_to_problem": "Standard published baseline on dissociated subsets of real numbers (Erdos #963), confirming no prior formal Lean 4 Odd19 root 142-row algebraic normalization bridge exists in the paper.",
+          "url": "https://arxiv.org/abs/1005.0155v1"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

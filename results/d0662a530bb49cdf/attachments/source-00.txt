@@ -1,0 +1,49 @@
+import json,gzip,itertools,math
+from pathlib import Path
+q=json.load(gzip.open('odd19_certificate.json.gz','rt'))
+S=next(n['clause'] for R,n in q['nodes'] if not R); C=q['columns']
+def prim(w):
+ g=math.gcd(*w)
+ if not g:return tuple(w)
+ if next(x for x in w if x)<0:g=-g
+ return tuple(x//g for x in w)
+def row(t):return tuple(sum(t[j]*C[S[j]][i] for j in range(6)) for i in range(5))
+def dot(w):return '('+' + '.join(f'({v})*{x}' for v,x in zip(w,'abcde') if v)+')'
+def eq(w):return dot(w)+' = 0'
+def disj(ws):return ' ∨ '.join('('+eq(w)+')' for w in ws)
+rows=sorted({prim(row(t)) for t in itertools.product([-1,0,1],repeat=6) if sum(x!=0 for x in t) in (4,6)})
+assert len(rows)==142 and all(any(w) for w in rows)
+def inject(i,n):return 'Or.inr ('*i+('Or.inl h' if i<n-1 else 'h')+')'*i
+xs='a b c d e'
+src=['import Std','','namespace Odd19Raw','def Raw (a b c d e : Int) : Prop :=', '  '+disj(rows),'']
+for i,w in enumerate(rows):
+ src += [f'private theorem raw{i} ({xs} : Int) (h : {eq(w)}) : Raw {xs} :=', '  '+inject(i,len(rows)), '']
+src+=['def Ternary (k : Int) : Prop := k = -1 ∨ k = 0 ∨ k = 1','def count (k : Int) : Nat := if k=0 then 0 else 1','']
+vs=[f'k{i}' for i in range(6)]
+def expr(t):return ' + '.join(f'({v})*{dot(C[S[i]])}' for i,v in enumerate(t))
+def supp(t):return ' + '.join(f'count ({v})' for v in t)
+def hyps(t):
+ return f'(hs : {supp(t)} = 4 ∨ {supp(t)} = 6) (he : {expr(t)} = 0)'
+for j,first in enumerate(itertools.product(-1 if False else [-1,0,1],repeat=3)):
+ fs=list(map(str,first)); ks=vs[3:]
+ src += [f'private theorem case{j} ({xs} : Int) (k3 k4 k5 : Int) (h3 : Ternary k3) (h4 : Ternary k4) (h5 : Ternary k5) {hyps(fs+ks)} : Raw {xs} := by',
+         '  rcases h3 with h3 | h3 | h3 <;> rcases h4 with h4 | h4 | h4 <;> rcases h5 with h5 | h5 | h5 <;> subst k3 <;> subst k4 <;> subst k5']
+ for last in itertools.product([-1,0,1],repeat=3):
+  t=first+last
+  if sum(x!=0 for x in t) not in (4,6):src+=['  · simp [count] at hs']
+  else:
+   w=prim(row(t));idx=rows.index(w)
+   src += [f'  · apply raw{idx}', '    clear hs','    omega']
+ src += ['']
+head=f'theorem odd19_root_raw ({xs} : Int) (k0 k1 k2 k3 k4 k5 : Int)\n' + ' '.join(f'(h{i} : Ternary {v})' for i,v in enumerate(vs))+'\n    '+hyps(vs)+' : Raw '+xs
+src += [head+' := by','  rcases h0 with h0 | h0 | h0 <;> rcases h1 with h1 | h1 | h1 <;> rcases h2 with h2 | h2 | h2 <;> subst k0 <;> subst k1 <;> subst k2']
+for j in range(27):src.append(f'  · exact case{j} {xs} k3 k4 k5 h3 h4 h5 hs he')
+src+=['end Odd19Raw']
+rawhead=head.replace('theorem odd19_root_raw','theorem Odd19Raw.odd19_root_raw').replace(f'Ternary k','Odd19Raw.Ternary k').replace('count (','Odd19Raw.count (').replace(' : Raw '+xs, ' :\n   '+disj(rows))
+# expected declarations must be self-contained, expand Ternary and count.
+import re
+rawhead=re.sub(r'Odd19Raw.Ternary (k\d)',r'(\1 = -1 ∨ \1 = 0 ∨ \1 = 1)',rawhead)
+rawhead=re.sub(r'Odd19Raw.count \((k\d)\)',r'(if \1 = 0 then (0 : Nat) else 1)',rawhead)
+Path('odd19_root_raw.lean').write_text('\n'.join(src)+'\n')
+Path('odd19_root_raw.stmt').write_text(rawhead)
+print('raw source',Path('odd19_root_raw.lean').stat().st_size,'statement',Path('odd19_root_raw.stmt').stat().st_size)

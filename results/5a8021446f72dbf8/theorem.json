@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For two seven-point integer hexagons with centers 0 and positive odd g, with radii 2r,2s,2(r+s) and 2p,2q,2(p+q), respectively (positive r<s and p<q), each has an increasing triple whose restricted pair-sum sets and positive pair-difference sets are disjoint across the two triples. This formalizes the compatibility lemma in the known affine-fourteen proof; translation and swapping recover general centers.",
+  "title": "Parity-separated affine hexagons admit compatible triples (known theorem component)"
+}

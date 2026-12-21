@@ -1,0 +1,1 @@
+theorem odd_extension_preserves_ternary_free (S : Finset ℤ) (o : ℤ) (he : ∀ z ∈ S, z % 2 = 0) (ho : o % 2 = 1) (hS : ∀ w : ℤ → ℤ, (∀ z ∈ S, w z = -1 ∨ w z = 0 ∨ w z = 1) → (∑ z ∈ S, w z * z) = 0 → ∀ z ∈ S, w z = 0) : ∀ w : ℤ → ℤ, (∀ z ∈ insert o S, w z = -1 ∨ w z = 0 ∨ w z = 1) → (∑ z ∈ insert o S, w z * z) = 0 → ∀ z ∈ insert o S, w z = 0

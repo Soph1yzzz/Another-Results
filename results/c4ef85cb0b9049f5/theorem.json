@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "A finite sequence of learned clauses with unit antecedents supplied only as indices and a conflict antecedent index is a sound UNSAT certificate when the verifier reconstructs a candidate unit from the first non-falsified literal, verifies every other literal is falsified, requires a valid conflict, and reaches an empty learned clause. All index lookups are checked. This is the generic semantics of art_ba429f23a9, without a concrete replay or geometric claim.",
+  "title": "Soundness of RUP certificate replay omitting unit literals"
+}

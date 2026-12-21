@@ -1,0 +1,11 @@
+theorem real_evenfree19_of_integer_evenfree19
+    (hInt : ∀ P : Finset ℤ, (∀ x∈P, 0<x) → 19≤P.card →
+      ∃ C : Finset ℤ, C⊆P ∧ C.card=6 ∧
+        ∀ f : ℤ → ℤ, (∀ x∈C, f x=-1 ∨ f x=0 ∨ f x=1) →
+          (C.filter (fun x => f x ≠ 0)).card % 2 = 0 →
+          (∑ x∈C, f x*x)=0 → ∀ x∈C, f x=0)
+    (A : Finset ℝ) (hp : ∀ x∈A, 0<x) (hn : 19≤A.card) :
+    ∃ B : Finset ℝ, B⊆A ∧ B.card=6 ∧
+      ∀ f : ℝ → ℤ, (∀ x∈B, f x=-1 ∨ f x=0 ∨ f x=1) →
+        (B.filter (fun x => f x ≠ 0)).card % 2 = 0 →
+        (∑ x∈B, (f x:ℝ)*x)=0 → ∀ x∈B, f x=0

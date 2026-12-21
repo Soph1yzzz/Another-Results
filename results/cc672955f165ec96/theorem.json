@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"C1 and C4 necessary conditions in their strict-comparison versions; no inter-row consistency is imposed.\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "There is no assignment r(i,j)∈{0,1,2,3} to the 90 ordered pairs of distinct vertices of a cyclically ordered decagon satisfying the 840 C1 and 1260 C4 clauses specified in the artifact. In particular no globally symmetric four-rank assignment satisfies these necessary clauses. This finite combinatorial candidate has an independently replayed exact interval split certificate, not yet a Lean theorem or full geometric proof.",
+  "title": "Decagon C1+C4 contradiction under independent local four-ranks"
+}

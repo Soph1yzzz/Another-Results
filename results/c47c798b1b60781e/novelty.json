@@ -1,0 +1,44 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Erdős #963 greedy logarithm-base-three bound and maximal dissociated signed-span covering; standard ternary support counting. FormalConjectures 963 signedSums containment. Prior exact greedy support characterization in this research DB.",
+      "classification": "UNCERTAIN",
+      "delta": "For positive rejected labels strictly below every selected basis member with a nonzero ternary representation of support exactly three, each unordered support admits at most one such positive value; yields |X| <= binomial(|B|,3), formalized. An elementary local refinement, not a claimed new general theorem.",
+      "limitations": "Queries found standard signed-span bounds, no exact matching smaller-than-minimum support-three count; no evidence of novelty beyond elementary proof. No unrestricted n64 claim, no cap on support-five labels from this alone.",
+      "literature": [
+        {
+          "checked_scope": "Search-indexed theorem context and lemma statement: maximal dissociated set spans ambient set in signed cube.",
+          "citation": "On Unique Sums in Abelian Groups, Combinatorica (2023), Lemma 3",
+          "reference_section": "Additive dimension and maximal dissociated subset span",
+          "relation_to_problem": "Standard underlying maximal dissociation concept; does not identify exact ordered greedy Lean statement as new.",
+          "url": "https://link.springer.com/article/10.1007/s00493-023-00069-w"
+        },
+        {
+          "checked_scope": "Search excerpt explicitly states reduction preserving ternary relations, positivity, order and rational linear relations.",
+          "citation": "Erdős Problems research note, Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "Target, integer model reduction",
+          "relation_to_problem": "Direct prior account of positive real to integer reduction; no novelty claimed for formalized implication.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős #963 and FormalConjectures document ordinary maximal dissociated signed-span coverage. Count of ternary support and signed patterns is routine; exact smaller-than-minimum triple lemma not located.",
+      "classification": "UNCERTAIN",
+      "delta": "Positive smaller-than-u signed value on u<v<w must be |u+v−w|, so at most one label per triple; injection improves generic signed-pattern count in this special regime. Elementary local refinement, not proof of new global bound.",
+      "limitations": "Nonexhaustive search, exact equivalent may be known. No new priority claim, not general support-five count or Odd19 resolution.",
+      "literature": [
+        {
+          "checked_scope": "Search-indexed Lean proof of maximal dissociated set signedSums containment underlying log3 n bound. Does not show exact smaller signed triple injection.",
+          "citation": "Google DeepMind FormalConjectures, Erdős problem 963",
+          "reference_section": "Greedy proof, signedSums containment",
+          "relation_to_problem": "Established standard signed-span covering baseline, not exact support-three count.",
+          "url": "https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB963%C2%BB/"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

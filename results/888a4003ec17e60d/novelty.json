@@ -1,0 +1,66 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Original #963 remains open in general. Public research notes report n≤63 by valuation-layer methods; internal independently audited 14 positive / 28 arbitrary threshold candidate relies on real-to-integer reduction and finite enumeration.",
+      "classification": "UNCERTAIN",
+      "delta": "Formal kernel certification of the existing 27-real sharpness witness (13 positive magnitudes). This is verification of the internal archived example, not a new counterexample.",
+      "limitations": "Only Lean formal statement and independent alignment verified; external priority and novelty not established. The full conjecture remains open. No claim to have originated the mathematical bound; preflight literature and internal proof precede formalization.",
+      "literature": [
+        {
+          "checked_scope": "Exact universal real finite-set dissociated-subset inequality, greedy log_3 bound, current OPEN listing.",
+          "citation": "P. Erdős, Extremal problems in number theory (1965), p.188; T. F. Bloom, Erdős Problem #963",
+          "reference_section": "Statement and remarks",
+          "relation_to_problem": "Original problem; finite n=32 only; not novelty claim.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Reports n≤63 proof via valuations and odd dimension-four bound, and explicitly leaves arbitrary n open; no claim that it proves exact positive threshold 14. Earlier internal C++ proof gives 14/28 candidate.",
+          "citation": "Erdosproblems.ai, Dissociated subsets: current argument (research notes, not peer reviewed)",
+          "reference_section": "Small cases (valuation-layer argument), current gap",
+          "relation_to_problem": "External overlapping finite n32 scope; formalization is verification, not claimed new solution. Alternative elementary route may be more tractable than 144-domain.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős Problem #963 (Erdős 1965, p. 188) remains open in general; the greedy log_3 bound and the integer-interval example a_i = i are classical. For the finite n=32 / k=5 threshold, internal research notes and archived witnesses already established the 13-element positive integer witness {1,2,3,4,5,6,7,8,9,10,12,13,15} and its symmetric lift with 0 to a 27-element real set W27 avoiding dissociated 5-subsets.",
+      "classification": "UNCERTAIN",
+      "delta": "Provides a self-contained Lean 4 proof (real27_sharpness) lifting the previously verified 13-positive witness to the 27-element Finset R sharpness witness W27 in the original real-number problem statement. This is a formalization of a previously known finite sharpness lower bound (f(27) <= 4), not a proof of the upper bound f(28) >= 5 or a new mathematical discovery.",
+      "limitations": "External literature search did not locate a published peer-reviewed attribution specifically for the 13-element positive witness {1,2,3,4,5,6,7,8,9,10,12,13,15} or its 27-element real lift, and the general problem remains open; moreover, this claim only formalizes the lower-bound sharpness endpoint already established internally, so novelty relative to unpublished or folklore small-case computations remains uncertain.",
+      "literature": [
+        {
+          "checked_scope": "Checked statement of Erdős Problem #963 (asymptotic estimate of f(n) and whether f(n) >= floor(log_2 n) for every finite set A of n real numbers), noted open status in Formal Conjectures, greedy log_3 lower bound, and classical example a_i = i in Erdős [Er65, p. 188]. Verified no Lean formalization of the 27-element real sharpness witness W27 is recorded there.",
+          "citation": "P. Erdős, Extremal problems in number theory (1965), p. 188; Erdős Problem #963 summary and Formal Conjectures record (erdosproblemaday.com/problem/963)",
+          "reference_section": "Problem #963 statement, remarks, and Formal Conjectures status",
+          "relation_to_problem": "Authoritative statement and open status of Erdős Problem #963; confirms that the general problem remains open and that the finite sharpness witness W27 (card 27, no dissociated 5-subset) is a lower-bound sharpness formalization for the n=32 threshold rather than a general resolution.",
+          "url": "https://erdosproblemaday.com/problem/963"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős (1965, p. 188) posed Problem #963 on the maximum size f(n) of a dissociated subset guaranteed inside any n-element subset of R, and the DeepMind Formal Conjectures repository (963.lean) tracks the problem and small-n sharpness bounds. The symmetric 27-element real construction W27 = {0} ∪ (±witness13) with witness13 = {1,2,3,4,5,6,7,8,9,10,12,13,15} avoiding any dissociated 5-subset is an elementary finite sharpness witness establishing f(27) <= 4 (so 28 is tight for k=5), and the artifact explicitly states that it reuses an existing exact finite check.",
+      "classification": "KNOWN",
+      "delta": "No new mathematical result beyond formalizing/packaging the known elementary finite sharpness witness W27 of cardinality 27 with no dissociated 5-subset (matching the threshold n=28 for k=5, i.e., f(27) <= 4). The artifact explicitly notes 'Existing exact finite check reused', so its contribution is verification/formalization hygiene rather than a novel mathematical theorem.",
+      "limitations": "Scope is restricted to the single finite sharpness threshold n=27, k=5 (real27_sharpness) and reuses an existing exact finite check; it does not resolve the general asymptotic Erdős Problem #963 (f(n) >= floor(log_2 n)). Literature check covers Erdős (1965) and Formal Conjectures 963.lean, which confirm the problem context and small-n lower-bound benchmark.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős #963 problem statement in [Er65, p. 188] (as cited in Formal Conjectures and Erdos Problem a Day) defining f(n) and the conjecture f(n) >= floor(log_2 n).",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math., Vol. VIII (1965), 181-189 (p. 188)",
+          "reference_section": "p. 188 (dissociated subsets of n real numbers, f(n) >= floor(log_2 n))",
+          "relation_to_problem": "Original source of Erdős Problem #963; clm_f599b2c0ac formalizes the finite case n=32 (f(32) >= 5).",
+          "url": "https://www.renyi.hu/~p_erdos/1965-02.pdf"
+        },
+        {
+          "checked_scope": "Checked Formal Conjectures 963.lean formalization of Erdős Problem #963 (def f, theorem le_f, greedy variant) and open status for general n; note that finite cases up to n=32/64 have been addressed in 2026 preprints and internal hub archives.",
+          "citation": "Google DeepMind Formal Conjectures, FormalConjectures/ErdosProblems/963.lean (2026)",
+          "reference_section": "FormalConjectures/ErdosProblems/963.lean (def f, theorem le_f)",
+          "relation_to_problem": "Formal reference statement for Erdős Problem #963; clm_f599b2c0ac provides a Lean formalization of the finite case n=32 (f(32) >= 5) using the parity-layer route without claiming new mathematical discovery.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/963.lean"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

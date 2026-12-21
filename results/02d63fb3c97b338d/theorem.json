@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Finite set of distinct positive integers, t>=2, q>=1\",\"All entries congruent to the same unit residue modulo q\",\"Cardinality strictly greater than 2^(t-2)\",\"Let L=floor((t-q)/2); if L>0, L*max X <=(L+q)*min X\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Let t>=2 and q>=1 be integers, and X a finite set of distinct positive integers contained in one residue class a mod q with gcd(a,q)=1. Put L=floor((t-q)/2). If |X|>2^(t-2) and either L<=0 or L*max(X)<=(L+q)*min(X), then X contains a dissociated t-subset. In particular a finite odd positive set O with |O|>=33 and max O<=2 min O contains a dissociated seven-subset. Hence every odd layer without a dissociated seven-subset has at most 32 elements in every multiplicative interval [u,2u], u>0. This is a standalone general lemma, not a full proof of f(128)>=7.",
+  "title": "Short-relation residue-homogeneous narrow-interval dissociation theorem"
+}

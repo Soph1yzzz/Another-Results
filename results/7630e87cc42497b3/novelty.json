@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public baseline for Erdős Problem #963 (lit_3e658f522d) lists Erdős's greedy floor(log_3 n) bound, a comment-section asymptotic sketch f(n) ~ log_2 n, and a Formal Conjectures problem statement without public Lean 4 solutions. Adjacent distinct-subset-sums work such as Steinerberger (lit_5bc3159192) studies extremal max-element lower bounds for integer sets with distinct subset sums rather than sharpness lower bounds e_+(6) >= 14 for avoiding even-cardinality {-1,0,1}-relations in positive reals.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "art_e7ae7d5bc4 provides a self-contained, pure-kernel Lean 4 formalization (E6SharpnessA14.exists_14_pos_no_even_free_six, zero custom identifiers in the theorem signature) proving that the explicit 14-element positive real set A = {1,3,5,7,9,11,13,15,17,19,21,23,27,29} has no even-free 6-subset: every 6-element subset S admits a nonempty even-cardinality {-1,0,1}-relation summing to 0, verified by kernel decision over all C(14,6)=3003 ordered 6-tuples. This establishes the sharp lower bound e_+(6) >= 14 for the even-free 6-subset obstruction in the n=128 lane, without claiming to resolve Erdős #963 or f(128) >= 7.",
+      "limitations": "Targeted search across erdosproblems.com/963, arXiv, and Crossref did not locate a prior Lean 4 formalization of this explicit 14-element even-free 6-subset lower bound, though this is not an exhaustive priority check of all unpublished notes. The theorem certifies an explicit finite extremal witness (size 14) and does not settle the general Erdős #963 conjecture.",
+      "literature": [
+        {
+          "checked_scope": "Read full problem page text, notes on Erdős greedy log_3 bound, KoishiChan asymptotic log_2 sketch, OEIS A401005 link, and formalised statement status (Formal Conjectures). No proof expositions or Lean 4 solution for the 5-form star bound are listed.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, comments summary, and formalisation status section.",
+          "relation_to_problem": "Authoritative statement of Erdős Problem #963 on dissociated subsets of reals; establishes that the general conjecture f(n) >= floor(log_2 n) remains open and no public Lean 4 solution or 5-form star lemma is listed.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read Abstract and Section 1 (Introduction, pp. 1-2) of arXiv:2208.12182v2. Covers the distinct subset sums problem (Erdős-Moser), random-walk bounds, and Bohman/Conway-Guy constructions; does not address finite sign-pattern 5-form star bounds for dissociated subset extraction in R_{>0}.",
+          "citation": "Stefan Steinerberger, Some Remarks on the Erdős Distinct Subset Sums Problem, arXiv:2208.12182v2 [math.NT], 2 Jan 2023.",
+          "reference_section": "Abstract and Section 1 (Introduction, pp. 1-2).",
+          "relation_to_problem": "Adjacent distinct-subset-sums literature surveying Erdős-Moser bounds; confirms that standard distinct-subset-sums references focus on extremal max-element bounds rather than the 5-form star cardinality bound (|P|<=4) over R_{>0} formalized in clm_ad0ae627fd.",
+          "url": "https://arxiv.org/abs/2208.12182v2"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős #963 ordinary dissociation; Ferudun gives ordinary positive-set extremal examples including g⁺(6)≥24. Odd/even-free six-set obstruction is stronger in relation parity and differs from affine (balanced-only) dissociation. Existing public 14-point affine-six result does not imply ordinary six-set in odd positives.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact concrete odd 14-point set exhibits absence of every ordinary dissociated six-set, hence absence of every even-free six-set since any zero signed ternary relation on odd integers has even support. Independent JS direct 64-subset-sums replay all 3003 six-subsets found zero dissociated ones; submitted target is a Lean formalization of that explicit witness, not a universal upper bound.",
+      "limitations": "Targeted exact-set search and adjacent research search, not exhaustive priority. Larger ordinary positive obstructions do not automatically supply all-odd obstructions; 14 lower bound alone not exact sharpness unless matching independent upper bound proved. No general f(n) or n128 resolution.",
+      "literature": [
+        {
+          "checked_scope": "Ordinary dissociation lower examples (g⁺(6)≥24) concern arbitrary positive reals, not necessarily all odd/even-support relations. No exact 14-element odd example with all six-subsets carrying an even relation was located in retrieved abstract.",
+          "citation": "Alper Ferudun, Every Seven Positive Reals Contain a Dissociated Four-Element Subset: Small Cases of an Erdős Problem on Dissociated Sets, EP-963 (2026)",
+          "reference_section": "Abstract, small positive cases and g⁺(6)≥24",
+          "relation_to_problem": "Adjacent ordinary-dissociation extremal examples do not imply exact even-free obstruction.",
+          "url": "https://eulersolve.org/papers/ep-963/"
+        },
+        {
+          "checked_scope": "Public structural proof of AF6 among 14 reals and AF5-free seven-point additive hexagon; expressly not ordinary dissociation. Related public proof_sketch also describes AF5 on eight and parity splitting.",
+          "citation": "Erdős Problems research notes, Fourteen real points contain an affinely dissociated six-set (updated Sep 19)",
+          "reference_section": "Theorem; Seven-point extremizers; compatible triples",
+          "relation_to_problem": "Direct overlap with AF6/AF5 prerequisites in U, not the 21-unit mixed/homogeneous obstruction intersection or 28 odd claim; novelty of these prerequisites must not be claimed.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_fourteen"
+        },
+        {
+          "checked_scope": "Integer reduction and bounded-ratio/odd bounds; binary residue trees and notes on tiers.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound, Erdős Problems research index",
+          "reference_section": "Target; What is established; The route",
+          "relation_to_problem": "No exact bounded normalized-height61 Mixed8+22 theorem or residue-3 affine repair enumeration in this page; bounded ratio hypothesis differs from max primitive height.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

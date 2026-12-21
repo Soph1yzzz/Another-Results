@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "OpenStax standard dot-product cosine identity and sine/cosine addition formulas. Put a at angle zero. Positive det(a,b), det(a,c), det(a,d) put b,c,d in the open upper semicircle. Positive consecutive determinants force their angles strictly increasing within that semicircle, and consecutive unit dots <=1/2 force each of three gaps >=pi/3. Total >=pi contradicts det(a,d)>0.",
+      "classification": "KNOWN",
+      "delta": "Exact coordinate lemma implements this standard angular packing obstruction through polynomial inequalities without introducing angle definitions or trigonometry. Useful formal proof component; no new distance bound or novel underlying principle.",
+      "limitations": "Only applies when the five determinant signs, unit lengths and all three consecutive dot bounds hold; does not establish these from an arbitrary convex decagon, nor settle Erdős #982.",
+      "literature": [
+        {
+          "checked_scope": "Sine and cosine addition identities using unit-circle points; oriented increment composition.",
+          "citation": "OpenStax, Algebra and Trigonometry, §9.2",
+          "reference_section": "Sum and Difference Identities",
+          "relation_to_problem": "Matches dot_comp and det_comp identities; 60-degree gaps add to at least 180 degrees.",
+          "url": "https://openstax.org/books/algebra-and-trigonometry/pages/9-2-sum-and-difference-identities"
+        },
+        {
+          "checked_scope": "Dot product equals product of lengths times cosine of angle.",
+          "citation": "OpenStax, Calculus Volume 3, §2.3, Theorem 2.4",
+          "reference_section": "Evaluating a Dot Product",
+          "relation_to_problem": "For unit vectors, dot <= 1/2 means unsigned angle >= 60 degrees; oriented determinant positivity restricts to positive angles.",
+          "url": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product"
+        }
+      ]
+    },
+    {
+      "baseline": "Standard planar Euclidean vector geometry (Lagrange's identity (a·b)^2 + det(a,b)^2 = |a|^2|b|^2, unit-vector cosine/sine angle identities a·b = cos θ and det(a,b) = sin θ, and angle-addition formulas). Placing a at angle 0, positive determinants det(a,b), det(a,c), det(a,d) > 0 place b, c, d in the open upper semicircle (0, π), positive consecutive determinants det(b,c), det(c,d) > 0 strictly order their angles 0 < θ_b < θ_c < θ_d < π, and consecutive dot products ≤ 1/2 force each of the three consecutive angular gaps to be ≥ π/3, giving θ_d ≥ π, contradicting det(a,d) > 0.",
+      "classification": "KNOWN",
+      "delta": "The artifact proves this elementary semicircle 60-degree packing obstruction purely algebraically in Lean 4 using polynomial identities (dot_det_unit, dot_comp, det_comp) and real inequalities without trigonometry or angle APIs. This is a clean formalization helper lemma for convex-polygon distance proofs, not a new mathematical theorem or new bound on Erdős #982.",
+      "limitations": "Checked two independent planar vector-identity references and Erdős #982 literature metadata; the theorem itself is a local 4-vector unit-circle obstruction and does not establish the convex decagon n=10 bound or general Erdős #982.",
+      "literature": [
+        {
+          "checked_scope": "Unit-vector dot product (cos θ), 2D signed cross/determinant (sin θ), and Lagrange's identity (a·b)^2 + (a×b)^2 = |a|^2|b|^2 for planar unit vectors.",
+          "citation": "Wikipedia, Cross product — Unit vectors and Lagrange's identity",
+          "reference_section": "Geometric meaning and Lagrange's identity",
+          "relation_to_problem": "Directly matches dot_det_unit, dot_comp, and det_comp in art_22173eadd9: four unit vectors in an open half-plane with positive consecutive determinants have strictly increasing angles in (0, π), so three consecutive dot products ≤ 1/2 (each angle ≥ π/3) sum to ≥ π, contradicting det(a, d) > 0.",
+          "url": "https://en.wikipedia.org/wiki/Cross_product"
+        },
+        {
+          "checked_scope": "Dot product length-angle identity a·b = |a||b|cos θ, cross product magnitude |a×b| = |a||b|sin θ, and Lagrange's identity |a×b|^2 + (a·b)^2 = |a|^2|b|^2.",
+          "citation": "University of Illinois Dynamics Reference, Vectors and bases (rvv-ed, rvv-el)",
+          "reference_section": "Dot product from length/angle and Cross product length",
+          "relation_to_problem": "Confirms the standard geometric equivalence between unit-vector dot/determinant bounds (dot ≤ 1/2, det > 0) and consecutive angles ≥ π/3 in an open semicircle, establishing that unit_c4_coordinate_explicit is an algebraic formalization of a classical elementary lemma.",
+          "url": "https://dynref.engr.illinois.edu/rvv.html"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

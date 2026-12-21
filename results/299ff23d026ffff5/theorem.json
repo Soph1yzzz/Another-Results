@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For ten planar points with positive orientation of every increasing index triple, choose any pivot and four other vertices in its cyclic order. The six squared-distance comparisons asserting all three consecutive opposite sides are longest imply False. This formalizes C4 for every cyclic pivot, using exact local algebraic proof and wraparound index orientation. Does not assert full decagon theorem.",
+  "title": "Global cyclic C4 from strict coordinate orientations, no angle API"
+}

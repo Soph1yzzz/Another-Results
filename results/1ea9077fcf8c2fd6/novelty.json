@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public #963 general problem is open in Bloom's database, and standard Lean omega integer linear arithmetic is documented. Internal original Odd19 rank-tree certificate art_b2ac2f469e already supplies arithmetic contradictions; prior math is not newly established by these translations.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact 142 primitive row alternatives -> 18 root alternatives with parity, strict order and 33 nonzero assumptions; faithfully kernel-checks existing certificate filter, separately reproduced by two reviewers. This is new mechanical evidence, not novel arithmetic.",
+      "limitations": "Conditional arithmetic subtheorem only. No new overall mathematical bound, no full Odd19/n64 formalization or integrated final certification; exact novelty not established by limited public search.",
+      "literature": [
+        {
+          "checked_scope": "Search retrieved omega description for integer/natural linear arithmetic, linearization and disjunction splitting.",
+          "citation": "Lean Reference Manual, Tactic Reference, omega.",
+          "reference_section": "omega tactic",
+          "relation_to_problem": "Standard proof automation used for the existing rank tree; no novel mathematical tactic claimed.",
+          "url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference"
+        },
+        {
+          "checked_scope": "Search retrieved exact general statement, open status, greedy log3 baseline; did not establish priority of specific Odd19 constants.",
+          "citation": "T. F. Bloom, Erdős Problem #963.",
+          "reference_section": "Problem statement, open status and greedy bound",
+          "relation_to_problem": "General context only; current artifacts formalize conditional portions of previously archived internal finite certificate.",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdos Problem #963 (Bloom / Erdos 1965) asks whether every set of n distinct real numbers contains a dissociated subset of size >= floor(log2 n), with the n=64 (k=6) case remaining open in the public Erdos Problems registry. Standard Lean 4 omega linear integer arithmetic is established tooling, and the internal Odd19 rank-tree certificate (art_b2ac2f469e) already defines the 142-to-18 root row reduction computationally. No prior published literature or external Lean 4 formalization establishes odd19_root_row_filter.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "The Lean 4 theorem odd19_root_row_filter formally verifies the conditional filtering step reducing the 142 distinct primitive relations on an increasing positive odd 5-tuple (a, b, c, d, e) to the 18 surviving root rows of the Odd19 rank certificate under 33 explicit nonvanishing constraints, parity, and ordering hypotheses. This provides a machine-checked logical link for the root-branch filtering stage of the Odd19 formalization without asserting full Odd19 or n=64 resolution.",
+      "limitations": "This theorem is strictly conditional on the 142-relation raw disjunction and the 33 explicit nonvanishing constraints; it does not formally derive the 142 raw alternatives from non-dissociation of a 19-element odd set, nor does it prove the 33 nonvanishing constraints from the 19-label envelope, nor does it close the 18 resulting root branches or the full n=64 real-number theorem.",
+      "literature": [
+        {
+          "checked_scope": "Problem statement and known bounds for Erdős Problem #963 on dissociated subsets of real numbers (n=64, k=6 case and general f(n) >= floor(log_2 n)).",
+          "citation": "T. Bloom, Erdős Problem #963 (erdosproblems.com/963), citing P. Erdős (1965), Extremal problems in number theory, p. 188.",
+          "reference_section": "Problem #963 statement and commentary",
+          "relation_to_problem": "Primary problem source establishing the n=64, k=6 case of Erdős #963 as open in published literature without an explicit 19-odd-integer six-root-branch reduction.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Zenodo record 24797574 and erdosproblems.ai wiki notes on Erdős #963 odd-layer reductions and Lean 4 formalizations for k=6.",
+          "citation": "Erdős Problem #963 research wiki / Zenodo record 24797574 (dissociated subsets and parity-splitting reductions).",
+          "reference_section": "Known partial bounds and parity-splitting reductions for k=6",
+          "relation_to_problem": "Checks whether the exact six-root-branch case split for 19 positive odd integers (odd19_six_root_branches) was previously published or formalized.",
+          "url": "https://zenodo.org/records/24797574"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

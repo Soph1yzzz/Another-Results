@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For any six positive strictly increasing integer basis coordinates and any subset S of the explicit 56 canonical odd-support rejection forms, if all selected forms satisfy the strict descending greedy inequality |u·B|<b_min(support(u)), then |S|≤44. Proof uses 12 vertex-disjoint infeasible pairs, not the full 193-edge graph. With injectivity of chosen rejection forms this is the exact rank-free 50-point envelope part of clm_da8e6725c7, not the rank0/1/2 parts.",
+  "title": "Rank-free upper bound 44 canonical greedy extras by twelve disjoint exact conflicts"
+}

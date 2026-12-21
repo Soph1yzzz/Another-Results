@@ -1,0 +1,73 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Public sharp_dissociated_subset proof_sketch uses equality d(P)=d(A) under positive absolute-value reduction. General #963 proof_sketch uses ternary relations; each coefficient can be replaced by its negative when the corresponding coordinate is negative.",
+      "classification": "KNOWN",
+      "delta": "Exact support-preserving relation transport in Lean for arbitrary finite integer tuples, including zero coordinates; elementary coordinate sign choice.",
+      "limitations": "Does not establish raw clause coverage or odd19 contradiction; only transfers a relation already given.",
+      "literature": [
+        {
+          "checked_scope": "Retrieved explicit absolute-value reduction; coordinate sign flip of ternary coefficients preserves exact support and therefore dissociation.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "Target, positive absolute-value reduction d(P)=d(A)",
+          "relation_to_problem": "Known sign invariance reformulated as finite coordinate relation transport, supports raw certificate.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Retrieved exact statement: odd-support relations excluded by parity, two-term relations excluded by distinctness and positivity.",
+          "citation": "Dissociated subsets: current argument",
+          "reference_section": "2-adic valuation layers; three distinct positive odd integers dissociated",
+          "relation_to_problem": "This is exactly the elementary support restriction underlying odd19 clause extraction; formal implementation is not novel mathematics.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Under the standard definition of dissociated sets in Erdős Problem #963 (erdosproblems.com/963) and its reduction from arbitrary reals to positive reals (e.g., Zixuan He 2026, Zenodo 24797574, passing from 63 reals to 31 positive reals), sign-flip invariance of {-1, 0, 1} linear relations is completely elementary: negating any coordinate and negating its ternary coefficient preserves both the zero-sum equation and the exact support.",
+      "classification": "KNOWN",
+      "delta": "The candidate formalizes this elementary coordinate sign-flip transport for finite integer tuples (including zero coordinates) in Lean 4 as a helper lemma for raw certificate reductions. It is a clean formalization of a trivial known invariance rather than a new mathematical result.",
+      "limitations": "The erdosproblems.ai wiki pages cited by the author could not be directly accessed, though the underlying mathematical claim (sign-flip invariance of {-1, 0, 1} linear relations) is elementary and immediate from the definition of dissociation. This helper alone does not establish raw clause coverage or odd19.",
+      "literature": [
+        {
+          "checked_scope": "Checked problem statement and dissociated subset definition (distinct subset sums / no nontrivial {-1,0,1} relation); odd-parity and 2-term exclusion on distinct positive odd integers is immediate elementary modular arithmetic.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős, Extremal problems in number theory, 1965, p. 188)",
+          "reference_section": "Problem statement and background notes",
+          "relation_to_problem": "Authoritative definition of dissociated subsets; the elementary mod-2 parity and positivity support exclusion (even support >= 4 for distinct positive odd integers) is immediate from the definition.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Checked Zenodo record abstract and reported 2-adic odd-layer reduction (17 positive odd integers / 31 positive reals / 63 reals for k=6), which relies on the elementary fact that distinct positive odd integers admit no odd-cardinality or 2-term signed zero-sum relations.",
+          "citation": "Zixuan He (2026), A six-element dissociated subset of any 64 distinct real numbers, Zenodo preprint (24797574)",
+          "reference_section": "Abstract and odd-integer layer reduction",
+          "relation_to_problem": "Prior preprint on the exact n=64, k=6 problem using positive odd integer layers; confirms the elementary even-support >= 4 restriction is standard known background.",
+          "url": "https://zenodo.org/records/24797574"
+        }
+      ]
+    },
+    {
+      "baseline": "Public rational-rank defect note explicitly uses independent sign reversals preserving dissociation. Public sharp dissociated-subset proof sketch explicitly reduces nonzero real entries to absolute values with dissociation dimension unchanged.",
+      "classification": "KNOWN",
+      "delta": "Exact Lean statement exposes the elementary coordinate-level mechanism: choose g_i=f_i for nonnegative z_i and −f_i otherwise, so g_i z_i=f_i |z_i| identically, including z_i=0, and g_i nonzero iff f_i nonzero. Support preservation is immediate and the known sign-reversal argument applies without injectivity.",
+      "limitations": "Sources are public notes from related research development, not independent peer-reviewed papers. This is a known elementary transport lemma, not an odd19 certificate or a full #963 theorem.",
+      "literature": [
+        {
+          "checked_scope": "Read explicit individual sign invariance of dissociation and ternary relations.",
+          "citation": "The rational-rank defect at most one case — Erdős Problems",
+          "reference_section": "A single signed nonintegral residue class",
+          "relation_to_problem": "Sign reversal of a ternary coefficient preserves zero and its support. Exact indexed absolute-value transfer is the elementary underlying mechanism.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/corank_one"
+        },
+        {
+          "checked_scope": "Read d(P)=d(A) under nonzero absolute-value reduction and sign symmetry.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound — Erdős Problems",
+          "reference_section": "Opening reduction to positive magnitudes",
+          "relation_to_problem": "Sign reversal of a ternary coefficient preserves zero and its support. Exact indexed absolute-value transfer is the elementary underlying mechanism.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

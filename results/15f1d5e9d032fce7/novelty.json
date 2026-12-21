@@ -1,0 +1,65 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Erdos 963 current proof sketch reports bounded ratio L212 (tier 0), graded pivot conditions and obstruction L270; previous Another residue interval theorem yields six in a high block, but not necessarily the extension by a specified low odd element. General affine extraction and modular relation obstruction are standard methods.",
+      "classification": "UNCERTAIN",
+      "delta": "17 positive odd elements in [m,M] plus a positive odd x with x+2M<3m guarantee seven dissociated elements. Choose six affine-free high elements; balanced support has even signed sum modulo two; unbalanced support of at most six high elements has absolute value at least 3m−2M>x. Thus the chosen six can be extended, not merely a cardinality bound on the block.",
+      "limitations": "No claim of global n128, publication, or literature-exhaustive novelty. The hypotheses restrict the interval ratio and require a separated odd point. Existing graded pivot certificates may overlap; no implication established in either direction.",
+      "literature": [
+        {
+          "checked_scope": "Odd positive integers ratio <=2; claim n<3*2^(d-1). More general coefficient sum gap q and aspect ratio 1+theta bound. Independently unreviewed per source.",
+          "citation": "Plasma AI / Erdős Problems research wiki, L212 Dissociation bounds from aspect ratio and coefficient imbalance (author-recorded tier 0)",
+          "reference_section": "Statement lines 42–44; Argument and verification lines 49–55",
+          "relation_to_problem": "For d<=6 gives n<96, hence guarantees seven only for n>=96, whereas exact signed 33 case is stronger at fixed d=7. Same residue/pivot field and related methods; not proof of novelty.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        },
+        {
+          "checked_scope": "Binary residue tree pivot with distinct 2-adic differences excludes balanced relations, graded pivot budget and averaging for unbalanced relations.",
+          "citation": "Erdős Problems, Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "The route; averaging step",
+          "relation_to_problem": "Exact prior proof mechanism for balanced case, and closely related bounded ratio result; short support imbalance count is distinct but not established novel.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Even q>=4, coprime residue positive integers, d(O)<=q+1 implies |O|<=2^(d-1), via affine extraction and congruence transfer for d<=q and extension to d=q+1.",
+          "citation": "Plasma AI, One more dimension in the unit-congruence bound, author-recorded research note",
+          "reference_section": "Extension theorem and first paragraph",
+          "relation_to_problem": "Overlaps no-ratio region t<=q+1 of all-t theorem, and improves to t=q+2 in even q>=4 without spread constraint. New theorem gives complementary finite-ratio t beyond congruence regime; novelty remains uncertain.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        }
+      ]
+    },
+    {
+      "baseline": "Published problem remains general open; affine binary extraction is documented in current online research notes. Prior own signed interval theorem gives the six-set. Singleton separation is elementary support counting.",
+      "classification": "UNCERTAIN",
+      "delta": "Explicit 17-high-odd-plus-small-outlier pruning condition; not identified verbatim in search, but directly follows known extraction plus elementary odd parity and bound on signed support.",
+      "limitations": "Limited search, not exhaustive, no priority assertion. No general n128 resolution.",
+      "literature": [
+        {
+          "checked_scope": "Search result describes affine split with opposite-class extension and positive seven case; exact separated cluster theorem not identified.",
+          "citation": "Erdős Problems AI, Dissociated subsets: current argument",
+          "reference_section": "Affine binary split and positive cases",
+          "relation_to_problem": "Related affine binary extraction but not exact 17 high odds plus small outlier.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Known dyadic pivot mechanism and exclusion of balanced relations; ratio-two odd bound |O|<3*2^(d−1), not independent review.",
+          "citation": "Graded pivot certificates (Plasma AI, author-recorded)",
+          "reference_section": "Graded pivot lemma and special cases",
+          "relation_to_problem": "Known dyadic pivot mechanism and exclusion of balanced relations; ratio-two odd bound |O|<3*2^(d−1), not independent review.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/pivot_certificates"
+        },
+        {
+          "checked_scope": "For odd ratio-two sets d≤6 implies |O|<96; for general positive ratio≤4/3 d≤6 implies |P|≤63. Uses aggregate relation imbalance rather than finite-support count.",
+          "citation": "Dissociation bounds from aspect ratio and coefficient imbalance (L212)",
+          "reference_section": "Statement, q/theta specialized bound",
+          "relation_to_problem": "For odd ratio-two sets d≤6 implies |O|<96; for general positive ratio≤4/3 d≤6 implies |P|≤63. Uses aggregate relation imbalance rather than finite-support count.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

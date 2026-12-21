@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Given a finite vertex set U and its subset S, n pairwise disjoint pairs of vertices of U with no pair contained in S force |S|+n≤|U|. This elementary known cardinality bound is precisely the abstract matching pruning step in unrestricted Mixed9+20 and the concrete rank-two terminal bound; it does not claim novelty or certify either enumeration.",
+  "title": "Abstract disjoint-incompatible-pair omission bound (formal reusable lemma)"
+}

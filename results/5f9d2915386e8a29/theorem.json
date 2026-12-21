@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For finite integer sets C⊆B with no nontrivial zero ternary relation on B, if x∉B and insert x C has a nontrivial zero ternary relation, then x is a ternary signed sum of elements of C. In the verified descending greedy extraction C consists of larger accepted points, hence this is the representation bridge toward the odd19 envelope. No full theorem asserted.",
+  "title": "Greedy rejection gives ternary representation on selected prefix"
+}

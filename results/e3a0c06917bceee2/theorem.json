@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Under the verified Odd19 five-basis coverage hypotheses and |P|≥19, each of the ten canonical triple magnitudes |u+v−w| satisfies 0<|u+v−w|<u. Proof uses cardinal saturation of a filtered list of magnitude/minimum pairs; needed for exact sign chamber bridge.",
+  "title": "Odd19 saturation forces every canonical triple magnitude inside its strict bound"
+}

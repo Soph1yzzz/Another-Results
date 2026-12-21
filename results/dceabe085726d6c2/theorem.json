@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Real coordinate plane; dot2 is standard dot product and det2 is signed determinant.\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Four unit vectors a,b,c,d in the oriented plane with positive determinants ab,bc,cd,ac,ad cannot have all three consecutive dot products at most 1/2. Uses unit dot/determinant composition and exact real inequalities, so no angle API or floating approximations. Local geometric bridge, not the full decagon theorem.",
+  "title": "Algebraic unit-direction C4 obstruction without trigonometry"
+}

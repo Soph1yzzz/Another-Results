@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Erdős Problem #963 greedy lower bound via ternary spans; formal-conjectures records the greedy variant. Another internal prior clm_da8e6725c7 gave the rank-free envelope and rank-specific bounds using exact 193-conflict Farkas graph.",
+      "classification": "UNCERTAIN",
+      "delta": "This exact formal claim extracts twelve disjoint incompatible pairs of the explicit 56 canonical rejection forms, yielding card≤44 as trusted Lean evidence. It reproduces a part of the internal known rank-free 50-point envelope; independent formal delta, not independent mathematical priority.",
+      "limitations": "Neither full rank-specialized envelope nor general problem solved by this theorem; external search did not establish source of specific matching. Do not claim novelty beyond candidate.",
+      "literature": [
+        {
+          "checked_scope": "Integer reduction and bounded-ratio/odd bounds; binary residue trees and notes on tiers.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound, Erdős Problems research index",
+          "reference_section": "Target; What is established; The route",
+          "relation_to_problem": "No exact bounded normalized-height61 Mixed8+22 theorem or residue-3 affine repair enumeration in this page; bounded ratio hypothesis differs from max primitive height.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Asymptotic, uniform floor(log2 n)-6, energy bounds and stated lack of practical cutoff.",
+          "citation": "Erdős’s dissociated-subset problem, Cinna Davis research summary",
+          "reference_section": "Result; supporting notes; scope of independent verification",
+          "relation_to_problem": "Does not establish the exact bounded 30-element mixed residue claim; all-size question remains open according to page.",
+          "url": "https://itsdavis.com/solved-conjectures/results/erdos-963-dissociated-subsets/"
+        }
+      ]
+    },
+    {
+      "baseline": "Exact Farkas certificates for dissociation sign-pattern cases are known from Ferudun (7 positive reals→4); public notes distinguish other unsigned-support matching arguments, including a counterexample. Neither retrieved result gives 56 canonical rejected odd-support forms and a 44 cardinality cap.",
+      "classification": "UNCERTAIN",
+      "delta": "The exact formalized finite incompatibility matching on twelve disjoint pairs yields 56−12=44 selected forms for six ordered positive integer coordinates, i.e. rank-free 50-point envelope with injectivity. It is the previously developed Another envelope sublemma, not a full rank-exclusion or new general dissociation theorem.",
+      "limitations": "Method prior art; targeted search does not certify novelty or priority of the exact constant. Restricted canonical forms only; separate injectivity required to count labels, and no general n128 result. Author classification UNCERTAIN retained.",
+      "literature": [
+        {
+          "checked_scope": "Computer-assisted exact Farkas sign-pattern certificates plus exact integer enumeration over a triple, theorem seven positive reals→good four. No six-anchor 56-form 44-cardinality cap stated.",
+          "citation": "A. Ferudun, Every Seven Positive Reals Contain a Dissociated Four-Element Subset: Small Cases of an Erdős Problem on Dissociated Sets (2026)",
+          "reference_section": "Abstract and proof methods",
+          "relation_to_problem": "Prior use of exact Farkas certificates in same problem, different theorem and dimension; method itself not new.",
+          "url": "https://eulersolve.org/papers/ep-963/"
+        },
+        {
+          "checked_scope": "Specific seven-odd counterexample to unsigned support matching among maximum sets, unrelated to conflict graph of pairwise incompatible strict greedy forms; discusses distinction.",
+          "citation": "Dissociated subsets: current argument, Erdős Problems research",
+          "reference_section": "Unsigned-support matching refuted in existence form",
+          "relation_to_problem": "Related matching framework but distinct conclusion; no implication or refutation of 12 disjoint impossible pairs in explicit 56 forms.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

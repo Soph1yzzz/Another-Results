@@ -1,0 +1,10 @@
+theorem residue_interval_small_exception_dissociated
+    (P : Finset ℤ) (a q m M x L : ℤ) (n : ℕ)
+    (hn : 2 ≤ n)
+    (hL0 : 0 ≤ L) (hL : (n:ℤ) ≤ 2*L+2)
+    (hm : 0 < m) (hx : 0 < x) (hxo : ¬ q ∣ x)
+    (hM : m ≤ M) (hg : x + L*(M-m) < m)
+    (hp : ∀ y ∈ P, m ≤ y ∧ y ≤ M ∧ q ∣ y-a)
+    (hc : 2^(n-2) < P.card) :
+    ∃ T : Finset ℤ, T ⊆ insert x P ∧ T.card = n+1 ∧
+      ∀ A B : Finset ℤ, A ⊆ T → B ⊆ T → A.sum id = B.sum id → A = B

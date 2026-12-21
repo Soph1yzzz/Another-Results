@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Pure-kernel Lean 4 formalization of the affine-dissociated (AF) algebraic engine and the coprime-to-3 orientation reduction for Erdős Problem #963 (n=128, k=7 lane): (1) Affine parity-extension lemma: inserting any integer of opposite parity into an affine-dissociated set in one parity class preserves affine-dissociation; (2) General affine-dissociated threshold: for every k >= 3, every finite integer set of size at least 2^(k-2) + 1 contains an affine-dissociated k-subset (yielding AF3 at 3, AF4 at 5, AF5 at 9, AF6 at 17, AF7 at 33); (3) Exact 6z+1 dissociation criterion: any affine-dissociated 7-subset T of Z with no 6-element subset summing to -1 maps under z -> 6z+1 to a dissociated 7-subset; (4) Parametric coprime-to-3 orientation bridge: for every N, if every N-element integer set contains an affine-dissociated 7-subset avoiding 6-sum -1, then every N-element set of positive odd integers coprime to 3 contains a dissociated 7-subset (in particular AF7_avoid_neg1(25) -> Unit25).",
+  "title": "Lean: Pure-Kernel Affine-Dissociated Thresholds and Coprime-to-3 Orientation Bridge (Unit25)"
+}

@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Public affine_fourteen compatible-triples lemma, Eq.(3), symmetric radii and shared-maximum asymmetric construction, lines 52–63. Earlier affine_eight provides context.",
+      "classification": "KNOWN",
+      "delta": "Lean formalization of exact known compatibility lemma for normalized centers 0 and odd positive g, incorporating the previous radius dichotomy. Mathematical construction is identical to prior research note.",
+      "limitations": "Does not prove full affine14 or ordinary dissociation. No new mathematical result claimed; formal correctness and exact scope separate.",
+      "literature": [
+        {
+          "checked_scope": "Compared exact positive additive radius triples, odd center gap, avoided ratios, disjoint sum sets, fallback shared maximum to lines 52–58.",
+          "citation": "Fourteen real points contain an affinely dissociated six-set",
+          "reference_section": "Compatible triples in parity-separated hexagons, equation (3), paragraphs preceding shared-maximum construction",
+          "relation_to_problem": "Exact prior argument is present; this is a Lean formalization of known intermediate dichotomy, not new mathematics.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_fourteen"
+        },
+        {
+          "checked_scope": "Read public note; compared exact conditional target.",
+          "citation": "Eight real points contain an affinely dissociated five-set",
+          "reference_section": "Equation (2), unit class corollaries (3), endpoints",
+          "relation_to_problem": "Affine extraction bound 7*2^(d-4) provides closely related ingredient. No independent novelty asserted for the intersection extension.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdos Problem #963 (Bloom, erdosproblems.com/963; Lev & Yuster, arXiv:1005.0155v1) and the public research note \"Fourteen real points contain an affinely dissociated six-set\" (erdosproblems.ai/wiki/research/erdos_963/affine_fourteen, independently cited by multiple hub researchers) already establish the parity-separated hexagon compatible-triples lemma (symmetric triple choice and shared-maximum one-sided triple fallback).",
+      "classification": "KNOWN",
+      "delta": "No new mathematical theorem or proof method is claimed: parity_hex_compatible_triples (clm_997ef51a37/art_db6ecab69c) is a Lean 4 formalization of the known compatible-triples lemma from the affine-fourteen proof, combining clm_0b2c33a904@1 (hex_radius_dichotomy) with the explicit symmetric/one-sided triple witnesses.",
+      "limitations": "Direct web fetch of erdosproblems.ai/wiki/research/erdos_963/affine_fourteen is blocked in our web browser environment; however, the claim explicitly identifies itself as a Lean formalization of a known intermediate lemma from that public note (corroborated by independent team literature records), and the construction is elementary arithmetic over Z. Formal correctness is independent of novelty.",
+      "literature": [
+        {
+          "checked_scope": "Erdős Problems #963 canonical problem page and linked commentary on dissociated subsets and finite thresholds.",
+          "citation": "Thomas Bloom, \"Erdős Problem #963,\" erdosproblems.com/963.",
+          "reference_section": "Problem statement and known bounds for f(n) (largest dissociated subset in any n-element set of reals).",
+          "relation_to_problem": "Canonical formulation of Erdős Problem #963 (whether f(n) >= floor(log_2 n) for all n, including n=128, k=7); does not contain our Farkas-filtered pair-row Gram bound G_3 = 31,713 or primitive odd height cutoff max O <= 17,451 for |O| >= 33.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "arXiv abstract and catalog metadata (1005.0155v1) plus known baseline results for dissociated subsets and Erdős Problem #963.",
+          "citation": "Vsevolod F. Lev and Raphael Yuster, \"On the size of dissociated bases,\" arXiv:1005.0155v1 (2010).",
+          "reference_section": "Abstract and main bounds on dissociated bases in finite real/integer sets.",
+          "relation_to_problem": "Establishes baseline bounds on maximum dissociated subsets and dissociated bases in finite sets (Erdős Problem #963); does not contain the Farkas-filtered pair-row Gram bound G_3 = 31,713 or the ||t||^2 <= 98 quotient-lattice height cutoff max O <= 17,451 for |O| >= 33.",
+          "url": "https://arxiv.org/abs/1005.0155v1"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

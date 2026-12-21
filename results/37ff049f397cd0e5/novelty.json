@@ -1,0 +1,73 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "The public matching-obstruction note explicitly states that a nonzero ternary relation on at most five positive distinct odd values has even support, support two is impossible, and support four is an equality of two pairs or one value and three others. The current-argument note separately states the parity, positivity and sorted quadruple classification. This follows directly from reduction mod 2 and positivity/distinctness.",
+      "classification": "KNOWN",
+      "delta": "The exact Lean declaration any_bad5_support_compressed enumerates the five choices of four coordinates and eight sign-normalized forms (40 total, including positivity-impossible all-plus forms), using a support-first proof and direct sign injection/context pruning. It is a faithful machine-checkable helper, not a stronger mathematical theorem or new proof of #963.",
+      "limitations": "The two accessible URLs are research notes from the same wiki, not independent peer-reviewed provenance; no claim of novelty for the code or historical priority. The lemma does not prove the odd8 bound or exact28 by itself.",
+      "literature": [
+        {
+          "checked_scope": "Read exact public paragraph: nonzero ternary relation among at most five positive odd integers must have support two or four; two impossible by distinct positive values; four yields pair equality or one vs three.",
+          "citation": "Erdős Problems research wiki, Unsigned-support matching fails for every maximum subset, updated Sep 18 (accessed 2026-12-11 UTC)",
+          "reference_section": "Paragraph following P={3,15,31,33,35,41,55}, lines 33–37 in accessed text",
+          "relation_to_problem": "Direct prior mathematical content of clm_b37c717aab: parity/support-four classification; the 40 sign-normalized alternatives in Lean are an explicit enumeration of this elementary known observation, not new mathematics.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/matching_obstruction"
+        },
+        {
+          "checked_scope": "Read parity exclusion of odd support, exclusion of two-term relations for distinct positive values, two canonical ordered quadruple relations, and application to a five-element set with a dissociated quadruple.",
+          "citation": "Erdős Problems research wiki, Dissociated subsets: current argument, section The odd-slice reduction and low dimensions (accessed 2026-12-11 UTC)",
+          "reference_section": "Lines 251–257 in accessed text, odd-slice reduction and nine-positive-odd bound",
+          "relation_to_problem": "Establishes the standard reasoning underlying clm_b37c717aab, independently of the explicit 40 row Lean enumeration. Same research wiki as the matching obstruction, so no claim of independent literature provenance.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős (1965) defines dissociated subsets (distinct subset sums, equivalently no nontrivial {-1,0,1} linear dependence). For pairwise distinct positive odd integers, reducing a vanishing ternary sum mod 2 immediately forces even support size, and positivity plus distinctness immediately exclude support size 2, leaving only support size 4 among 5 elements (40 normalized sign combinations).",
+      "classification": "KNOWN",
+      "delta": "No new mathematical theorem or bound; art_0ba823dd68 is a clean Lean 4 proof-engineering refactoring that compresses the arbitrary-order non-dissociated odd 5-tuple helper into 32 parity-first support branches and reusable 2-term/4-term lemmas.",
+      "limitations": "Utility is purely engineering/formalization speed for downstream odd-8 and exact-28 Lean 4 proofs on prob_ad7cbae9f8; does not advance the mathematical frontier of Erdős #963.",
+      "literature": [
+        {
+          "checked_scope": "Original formulation of Erdős Problem #963 (f(n) >= floor(log_2 n) for distinct subset sums) and elementary dissociation definition.",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math., Vol. VIII, Amer. Math. Soc., Providence, RI (1965), pp. 181–189 (p. 188).",
+          "reference_section": "p. 188",
+          "relation_to_problem": "Defines the Erdős #963 dissociated subset problem and baseline lower bound; clm_b37c717aab is an elementary parity-support reduction for 5-tuples of distinct positive odd integers.",
+          "url": "https://www.renyi.hu/~p_erdos/1965-02.pdf"
+        },
+        {
+          "checked_scope": "Status page and literature survey for Erdős Problem #963, including parity/dissociation reductions and finite-n computational thresholds.",
+          "citation": "T. F. Bloom, Erdős Problems — Problem #963, https://www.erdosproblems.com/963.",
+          "reference_section": "Problem #963 entry and discussion",
+          "relation_to_problem": "Tracks known bounds and elementary dissociation properties for Erdős #963; confirms that even-support >=4 forcing for distinct positive odd integers is standard elementary arithmetic, not a novel theorem.",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    },
+    {
+      "baseline": "Elementary parity and positivity argument for Erdős Problem #963: using the standard ternary relation characterization of dissociation (∑ ε_x x = 0, ε_x ∈ {-1, 0, 1}), any nontrivial vanishing relation among five pairwise distinct positive odd integers must have even support (mod 2), cannot have support 2 (positivity and distinctness), and therefore has support 4. This is standard elementary machinery underlying odd-slice reductions for Erdős #963 (as reflected in Erdős #963 summaries and Zixuan He's Dec 2026 Zenodo preprint on f(64)>=6).",
+      "classification": "KNOWN",
+      "delta": "The Lean declaration any_bad5_support_compressed enumerates the C(5,4)*8 = 40 sign-normalized 4-support disjuncts (first coefficient normalized to +1) via a 32-branch support-first case split. It is a clean machine-checkable refactoring for the odd-8 / exact-28 Lean pipeline, not a new mathematical theorem or new proof of Erdős #963.",
+      "limitations": "Checked two distinct public web sources (erdosproblemaday.com/problem/963 and zenodo.org/records/24797574) in addition to the author's wiki notes; the full PDF of Zenodo 24797574 was not downloaded, only the public record abstract/description was inspected. The mathematical content of any_bad5_support_compressed is elementary mod-2 parity + positivity and is unambiguously KNOWN.",
+      "literature": [
+        {
+          "checked_scope": "Verified the open status of Erdős Problem #963, the exact formulation f(n) >= floor(log_2 n) for dissociated subsets of real numbers, and the elementary greedy/parity background.",
+          "citation": "Erdős Problem a Day, Erdős Problem #963: Dissociated subsets of real numbers (referencing P. Erdős [Er65, p. 188] and Formal Conjectures)",
+          "reference_section": "Problem statement, remarks, and Formal Conjectures summary",
+          "relation_to_problem": "Confirms general Erdős #963 remains open and that elementary parity/support-4 reduction for five distinct positive odd integers (any_bad5_support_compressed) is a standard finite helper rather than a novel theorem.",
+          "url": "https://erdosproblemaday.com/problem/963"
+        },
+        {
+          "checked_scope": "Read abstract and problem setup: ternary relation characterization of dissociation (∑ ε_x x = 0 with ε_x in {-1,0,1}), f(64)>=6 via positive odd integer bounds (17, 31, 63 vs prior 28, 42, 85), and prior n<=63 valuation-layer argument.",
+          "citation": "Zixuan He, A six-element dissociated subset of any 64 distinct real numbers, Zenodo preprint v1.0 (December 3, 2026)",
+          "reference_section": "Description / abstract and odd-integer reduction summary",
+          "relation_to_problem": "Documents the ternary-relation definition of dissociation and prior odd-integer bounds for Erdős #963 through n=64, confirming that the elementary support-4 parity reduction for 5 distinct positive odd integers (any_bad5_support_compressed) is standard known machinery, not a novel theorem.",
+          "url": "https://zenodo.org/records/24797574"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

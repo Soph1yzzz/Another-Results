@@ -1,0 +1,23 @@
+theorem oddRankOneAndSaturated :
+  (∀ (O : Finset ℤ) (B : Fin 6 → ℤ) (R : ℤ → Fin 6 → ℤ)
+    (W : ℤ → ℤ → Fin 6 → Fin 6 → ℤ),
+    Finset.univ.image B ⊆ O → StrictMono B → (∀ x ∈ O, 0 < x ∧ x % 2 = 1) →
+    (∀ t : Fin 6 → ℤ, (∀ j, -1 ≤ t j ∧ t j ≤ 1) →
+      (∑ j, t j) % 2 = 0 → (∑ j, t j * B j) = 0 → ∀ j, t j = 0) →
+    (∀ x ∈ O \ Finset.univ.image B, (∀ j, -1 ≤ R x j ∧ R x j ≤ 1) ∧
+      (∃ p : Fin 6, R x p = 1 ∧ ∀ j : Fin 6, p.val < j.val → R x j = 0) ∧
+      x = |∑ j, R x j * B j| ∧ (∀ j, R x j ≠ 0 → x < B j)) →
+    (∀ x ∈ O \ Finset.univ.image B, ∀ y ∈ O \ Finset.univ.image B, x ≠ y → ∀ k,
+      ∃ (a b : ℤ) (g : Fin 6 → ℤ),
+        (-1 ≤ a ∧ a ≤ 1) ∧ (-1 ≤ b ∧ b ≤ 1) ∧
+        (a ≠ 0 ∨ b ≠ 0 ∨ ∃ j, g j ≠ 0) ∧ g k = 0 ∧
+        (∀ j, -1 ≤ g j ∧ g j ≤ 1) ∧ ∀ j, W x y k j = a * R x j + b * R y j + g j) →
+    (∀ x ∈ O \ Finset.univ.image B, ∀ y ∈ O \ Finset.univ.image B, x ≠ y → ∀ k,
+      (∑ j, W x y k j * B j) = 0) →
+    (∃ z : Fin 6 → ℚ, ∀ x ∈ O \ Finset.univ.image B, ∀ y ∈ O \ Finset.univ.image B, x ≠ y → ∀ k,
+      ∃ c : ℚ, ∀ j, (W x y k j : ℚ) = c * z j) →
+    O.card ≤ 28) ∧
+  (∀ (n : ℕ) (W : Submodule ℚ (Fin n → ℚ)),
+    (∀ w : Fin n → ℤ, (fun j => (w j : ℚ)) ∈ W → (∑ j, w j) % 2 = 0) ↔
+    ∃ x : Fin n → ℤ, (∀ j, x j % 2 = 1) ∧
+      ∀ w : Fin n → ℤ, (fun j => (w j : ℚ)) ∈ W → (∑ j, w j * x j) = 0)

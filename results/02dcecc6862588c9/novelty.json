@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Proper k-coloring implies clique size ≤k, standard graph theory and branch-and-bound upper bound; Strickland and cited dissertation explicitly use it.",
+      "classification": "KNOWN",
+      "delta": "Lean Boolean-list checker soundness, with explicit vertex bound and all ordered adjacency pairs. Reusable proof-certificate helper only.",
+      "limitations": "Does not establish concrete graphs are generated correctly, concrete color checks evaluate in kernel, or exact original odd33 theorem.",
+      "literature": [
+        {
+          "checked_scope": "Any proper coloring gives an upper bound on maximum clique size.",
+          "citation": "Strickland, Teaching Note—Using the Maximum Clique Problem to Motivate Branch-and-Bound, INFORMS Trans Educ 8(2), 96–99 (2008)",
+          "reference_section": "§2–3, clique and chromatic bound",
+          "relation_to_problem": "Exact underlying inequality for certificate checker.",
+          "url": "https://pubsonline.informs.org/doi/pdf/10.1287/ited.1070.0005"
+        },
+        {
+          "checked_scope": "Chromatic upper bounds for pruning standard maximum-clique algorithms.",
+          "citation": "Chromatic upper bounds for standard algorithms, UFC dissertation (2025)",
+          "reference_section": "Chapter 6, chromatic upper bounds",
+          "relation_to_problem": "Standard usage of coloring bounds, not novelty of certificate implementation.",
+          "url": "https://repositorio.ufc.br/bitstream/riufc/82778/3/2025_dis_rnldavid.pdf"
+        }
+      ]
+    },
+    {
+      "baseline": "Classical clique-number ≤ chromatic-number inequality, already formalized in Mathlib's SimpleGraph.Coloring.Vertex.",
+      "classification": "KNOWN",
+      "delta": "Boolean executable checker is a minimal independent certificate formulation: literal List.range all pairs and bounded colors imply injection on clique. Useful for rank-one finite certificates, not a new graph theorem.",
+      "limitations": "No exact 1259 graph generation/replay or equivalence to rank-one mathematical conditions included; no novelty of exact source code asserted.",
+      "literature": [
+        {
+          "checked_scope": "Formal existing inequality between clique and chromatic numbers.",
+          "citation": "Mathlib4, SimpleGraph.Coloring.Vertex",
+          "reference_section": "SimpleGraph.cliqueNum_le_chromaticNumber",
+          "relation_to_problem": "Generic checker theorem instantiates known graph coloring result.",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.html"
+        },
+        {
+          "checked_scope": "Proper coloring partitions graph into classes; clique number ≤ chromatic number.",
+          "citation": "MATH 350 Lecture Notes, Fall 2017",
+          "reference_section": "Page 42, clique number and chromatic number",
+          "relation_to_problem": "Elementary classical graph theory baseline.",
+          "url": "https://honza.ucw.cz/teach/m350.2017/lnotes2017-sarkis.pdf"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

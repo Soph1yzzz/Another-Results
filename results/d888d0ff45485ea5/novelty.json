@@ -1,0 +1,87 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Kalmanson inequalities for convex-Euclidean cyclic order, defined in The trouble with the second quantifier and The multi-stripe travelling salesman problem. Strictness for strict convexity follows by splitting the crossing diagonals at their common interior point and applying strict triangle inequality.",
+      "classification": "KNOWN",
+      "delta": "Self-contained coordinate Lean derivation with explicit Cramer's-rule witnesses and Euclidean square-root homogeneity; both strict crossing inequalities. Mathematical content known.",
+      "limitations": "Necessary geometric constraints only, not sufficient for planar realizability or the n=10 result. Prior crossing-sum relaxation remained satisfiable.",
+      "literature": [
+        {
+          "checked_scope": "Retrieved Kalmanson pair inequalities; exact candidate is strict Euclidean convex position specialization, strictness follows from previously established noncollinear triangle inequalities.",
+          "citation": "The trouble with the second quantifier",
+          "reference_section": "Definition of Kalmanson numbering, geometrically motivated illustration Fig.5",
+          "relation_to_problem": "Known crossing-sum distance inequalities, not novel; explicit coordinate formalization useful for C1.",
+          "url": "https://link.springer.com/article/10.1007/s10288-021-00477-y"
+        },
+        {
+          "checked_scope": "Retrieved Kalmanson pair inequalities; exact candidate is strict Euclidean convex position specialization, strictness follows from previously established noncollinear triangle inequalities.",
+          "citation": "The multi-stripe travelling salesman problem",
+          "reference_section": "Theorem 2.2 and definition of Kalmanson matrix",
+          "relation_to_problem": "Known crossing-sum distance inequalities, not novel; explicit coordinate formalization useful for C1.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5691149/"
+        },
+        {
+          "checked_scope": "Retrieved the triangle inequality and equality characterization passages; nonzero determinant excludes scalar dependence for planar vectors.",
+          "citation": "Linear Algebra as an Introduction to Abstract Mathematics",
+          "reference_section": "Theorem 9.3.4 and Remark 9.3.5, p.123",
+          "relation_to_problem": "Known strict Euclidean triangle inequality; exact candidate is coordinate specialization, not new mathematical result.",
+          "url": "https://www.math.ucdavis.edu/~tracy/courses/math22B/LNS_book.pdf"
+        },
+        {
+          "checked_scope": "Read cited text and compared strict orientation and interior intersection conditions to exact Lean declaration.",
+          "citation": "Moise geometry textbook, Separation in Planes and Space",
+          "reference_section": "p.84, Theorem 1 (convex quadrilateral diagonals)",
+          "relation_to_problem": "Classical theorem, strict cyclic orientations imply the convex cyclic order; diagonals meet internally.",
+          "url": "https://www.ime.usp.br/~toscano/disc/2021/Moise.pdf"
+        }
+      ]
+    },
+    {
+      "baseline": "V. G. Deineko, R. van Dal, and G. Rote (1995, Lemma 1) explicitly prove the strict crossing-diagonal sum inequality c(p,q) + c(r,s) < c(p,r) + c(q,s) for non-collinear convex quadrilaterals by splitting the diagonals at their interior intersection v and applying the strict triangle inequality. K. Kalmanson (1975, Canadian Journal of Mathematics 27(5), Lemma 2) established the same quadrangle/edgeconvexity inequalities for convex polygons.",
+      "classification": "KNOWN",
+      "delta": "The candidate provides a self-contained coordinate Lean 4 proof of both strict crossing-diagonal inequalities (C1) for strictly convex quadrilaterals using explicit Cramer's-rule intersection witnesses and Euclidean square-root homogeneity. This is a clean formalization of a classical elementary theorem rather than a new mathematical result.",
+      "limitations": "Only standard geometry/TSP literature references were checked; the crossing inequalities C1 are necessary geometric constraints only and do not by themselves establish the Erdős #982 n=10 bound without C4 and the finite combinatorial certificate.",
+      "literature": [
+        {
+          "checked_scope": "Checked Section 3 / Lemma 1 proving strict inequality c(p,q) + c(r,s) < c(p,r) + c(q,s) for non-collinear convex quadrilaterals by splitting both diagonals at their interior intersection v and applying strict triangle inequality.",
+          "citation": "V. G. Deineko, R. van Dal, and G. Rote (1995), The Convex-Hull-and-Line Traveling Salesman Problem: A Solvable Case",
+          "reference_section": "Section 3 / Lemma 1 (strict diagonal sum inequality for convex quadrilaterals)",
+          "relation_to_problem": "Directly states and proves the strict crossing-diagonal sum inequality for convex quadrilaterals in R^2; exact candidate is a Lean coordinate formalization of this classical result.",
+          "url": "https://page.mi.fu-berlin.de/rote/Papers/pdf/The+convex-hull-and-line+traveling+salesman+problem:+A+solvable+case.pdf"
+        },
+        {
+          "checked_scope": "Checked Lemma 2 (convex quadrilaterals are edgeconvex, i.e., satisfy the crossing-diagonal sum inequalities) and the Euclidean triangle inequality argument.",
+          "citation": "K. Kalmanson (1975), Edgeconvex circuits and the traveling salesman problem, Canadian Journal of Mathematics 27(5), 1000-1010",
+          "reference_section": "Section 4, Lemma 2 (edgeconvexity of convex quadrilaterals)",
+          "relation_to_problem": "Original source of the Kalmanson/quadrangle inequalities for convex planar configurations; confirms the strict crossing-diagonal inequality is classical known mathematics.",
+          "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0008414X00016291"
+        }
+      ]
+    },
+    {
+      "baseline": "Altman (1972), p.330, explicitly invokes strict sum of diagonals greater than a pair of opposite sides in every convex quadrilateral. Dirichlet Principle p.56 states both strict inequalities and obtains them by splitting diagonals at their intersection and adding triangle inequalities.",
+      "classification": "KNOWN",
+      "delta": "Claim formalizes the same result using coordinates with four positive orientation determinants, explicit Cramer intersection, square-root length homogeneity and strict noncollinear triangle inequalities. Useful self-contained C1 bridge, not a new geometric result or mathematical proof route.",
+      "limitations": "The orientation convention is a computational presentation of strictly convex cyclic ordering, not an additional geometric theorem. No finite decagon elimination or general #982 bound follows from this component alone.",
+      "literature": [
+        {
+          "checked_scope": "Read explicit strict diagonal-sum vs opposite-side sum theorem for every convex quadrilateral.",
+          "citation": "E. Altman, Some theorems on convex polygons (1972)",
+          "reference_section": "p.330, inequality (A)",
+          "relation_to_problem": "Exact coordinate formulation specializes the classical convex quadrilateral strict inequalities; used for C1.",
+          "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/DA46D2AE99BE9FDFED775A10D868A2DE/S0008439500061361a.pdf/some-theorems-on-convex-polygons.pdf#page=2"
+        },
+        {
+          "checked_scope": "Read both strict inequalities and proof by summing strict triangle inequalities at interior diagonal intersection.",
+          "citation": "Dirichlet Principle, quadrangle inequality",
+          "reference_section": "p.56, Quadrangle inequality",
+          "relation_to_problem": "Exact coordinate formulation specializes the classical convex quadrilateral strict inequalities; used for C1.",
+          "url": "https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Gramatas/Tematiskie/Dirihlee_2_2005.pdf#page=58"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

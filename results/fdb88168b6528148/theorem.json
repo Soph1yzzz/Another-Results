@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For a positive integer set P in a coprime residue class modulo q, assume 2L+q≤|P|, t≥5, t≤2L+q+1, every L+q-subset has sum greater than every L-subset, and |P|>7·2^(t−5). Then P contains a dissociated t-subset.",
+  "title": "Sharp affine-eight extraction in residue extreme-sum theorem"
+}

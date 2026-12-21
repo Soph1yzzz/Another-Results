@@ -1,0 +1,73 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Public #963 proof_sketch explicitly excludes odd-support relations by parity and two-term relations by distinct positive values; odd_reflection applies even-support restriction. Exact algebra follows immediately modulo 2.",
+      "classification": "KNOWN",
+      "delta": "Generic Fin n Lean formalization for injective positive odd values and ternary coefficients, proves even support and at least four. Useful raw clause bridge, no novelty claim.",
+      "limitations": "Not the odd19 theorem, and assumes numeric oddness; the general even-free version uses support parity independently.",
+      "literature": [
+        {
+          "checked_scope": "Retrieved exact statement: odd-support relations excluded by parity, two-term relations excluded by distinctness and positivity.",
+          "citation": "Dissociated subsets: current argument",
+          "reference_section": "2-adic valuation layers; three distinct positive odd integers dissociated",
+          "relation_to_problem": "This is exactly the elementary support restriction underlying odd19 clause extraction; formal implementation is not novel mathematics.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Read cited public research notes and compared hypotheses, conclusion and proof route to exact candidate; not an exhaustive priority search.",
+          "citation": "Odd reflection notes",
+          "reference_section": "Interval obstruction and reflected set scope",
+          "relation_to_problem": "Related elimination of unbalanced even relations in constrained positive odd sets; narrower/different hypotheses.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/odd_reflection"
+        }
+      ]
+    },
+    {
+      "baseline": "Under the standard definition of dissociated subsets (Erdős Problem #963, erdosproblems.com/963) and its 2-adic odd-layer reduction (e.g., Zixuan He 2026, Zenodo 24797574), it is immediate elementary modular arithmetic that any nontrivial {-1, 0, 1} linear relation among distinct positive odd integers must have even support (by reducing modulo 2) and support size at least 4 (since distinct positive integers cannot satisfy a + b = 0 or a - b = 0).",
+      "classification": "KNOWN",
+      "delta": "The candidate provides a generic Fin n Lean 4 formalization of this elementary parity-and-positivity support restriction (even support of cardinality at least 4) as a reusable bridge lemma for odd-layer clause extraction. It is a clean formalization of a trivial known fact rather than a new mathematical theorem.",
+      "limitations": "The erdosproblems.ai wiki pages cited by the author could not be directly accessed, though the underlying mathematical claim (even support >= 4 for distinct positive odd integers) is completely elementary and immediately follows from mod-2 parity and positivity. This helper alone does not prove odd19 or n=64, k=6.",
+      "literature": [
+        {
+          "checked_scope": "Checked problem statement and dissociated subset definition (distinct subset sums / no nontrivial {-1,0,1} relation); odd-parity and 2-term exclusion on distinct positive odd integers is immediate elementary modular arithmetic.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős, Extremal problems in number theory, 1965, p. 188)",
+          "reference_section": "Problem statement and background notes",
+          "relation_to_problem": "Authoritative definition of dissociated subsets; the elementary mod-2 parity and positivity support exclusion (even support >= 4 for distinct positive odd integers) is immediate from the definition.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Checked Zenodo record abstract and reported 2-adic odd-layer reduction (17 positive odd integers / 31 positive reals / 63 reals for k=6), which relies on the elementary fact that distinct positive odd integers admit no odd-cardinality or 2-term signed zero-sum relations.",
+          "citation": "Zixuan He (2026), A six-element dissociated subset of any 64 distinct real numbers, Zenodo preprint (24797574)",
+          "reference_section": "Abstract and odd-integer layer reduction",
+          "relation_to_problem": "Prior preprint on the exact n=64, k=6 problem using positive odd integer layers; confirms the elementary even-support >= 4 restriction is standard known background.",
+          "url": "https://zenodo.org/records/24797574"
+        }
+      ]
+    },
+    {
+      "baseline": "Public matching-obstruction note explicitly uses even support and impossibility of support two for distinct positive odd entries; finite-group observations use the same parity and two-term exclusion argument for distinct signed residue representatives.",
+      "classification": "KNOWN",
+      "delta": "Exact Lean target generalizes the stated five-point parity observation to any finite injective positive odd list. Every supported term is odd modulo two, so a vanishing sum has even cardinality; cardinality zero is excluded by nontriviality and two by positivity/injectivity. The argument is identical regardless of n, so this is a known elementary consequence useful as a reusable verified lemma.",
+      "limitations": "Sources share the same public research repository and need not be independent peer-reviewed works. No ordinary dissociation threshold or complete odd19 extraction follows solely from support parity.",
+      "literature": [
+        {
+          "checked_scope": "Read explicit parity-based restriction of nonzero ternary support to two or four for five positive odd entries, and two-term exclusion.",
+          "citation": "Unsigned-support matching fails for every maximum subset — Erdős Problems notes",
+          "reference_section": "First proof paragraph",
+          "relation_to_problem": "Known support parity and size-two obstruction; arbitrary n follows from identical reduction modulo 2 and positivity/injectivity.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/matching_obstruction"
+        },
+        {
+          "checked_scope": "Read analogous odd-residue argument: odd support excluded by parity and two-term relations excluded by taking distinct antipodal classes.",
+          "citation": "Checked finite-group observations — Erdős Problems notes",
+          "reference_section": "Odd residues of dimension at most three",
+          "relation_to_problem": "Known support parity and size-two obstruction; arbitrary n follows from identical reduction modulo 2 and positivity/injectivity.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/finite_group_observations"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

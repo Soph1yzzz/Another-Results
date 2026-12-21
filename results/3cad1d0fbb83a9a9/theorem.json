@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "There exist ten real coordinate pairs with every increasing index triple positively oriented and every squared distance between distinct vertices belonging to the five-value set 2−2 cos(kπ/5), k=1..5. This gives the upper/sharpness witness for the n=10 candidate, using exact circle geometry and all signed index differences. Does not establish lower bound.",
+  "title": "Exact regular decagon sharpness coordinate witness"
+}

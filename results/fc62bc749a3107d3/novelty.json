@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Existing affine binary extraction and L212 aspect-ratio/imbalance bounds, own signed residue interval theorem. The public affine14 and affine8 results can sharpen the extraction threshold, independently from gap criterion.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Uses extremal fixed-cardinality subset-sum comparison, permits outliers where global ratio fails. Example 33 odds 501,31 odds 1001..1061,1201; smallest four sum3510 > largest two 2262 despite ratio above two. Trimming and common-padding extends strict gap to shorter potential unequal-count relations. Signed Lean theorem.",
+      "limitations": "Improvement relative to our ratio criterion under stated size and residue conditions, not exhaustive global prior-art comparison; affine14 suggests stronger count. No claim of general odd bound or resolution of #963, no final novelty certification.",
+      "literature": [
+        {
+          "checked_scope": "Search and previously direct review of L212; formula uses global maximum/minimum ratio, not fixed-cardinality extreme subset sums. Public author-recorded scope is not independently certified.",
+          "citation": "Plasma AI, Dissociation bounds from aspect ratio and coefficient imbalance (L212)",
+          "reference_section": "Statement: bounded aspect ratio and coefficient imbalance",
+          "relation_to_problem": "Comparison baseline for extreme-sums weakening. Also external affine-fourteen improves cardinality threshold if available.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        },
+        {
+          "checked_scope": "Inspected theorem and congruence transfer mechanism. Unit class and bound on support imply balanced relations; no modular small-set augmentation in inspected theorem.",
+          "citation": "Plasma AI, One more dimension in the unit-congruence bound",
+          "reference_section": "Extension theorem and affine extraction transfer",
+          "relation_to_problem": "Known congruence transfer and affine extraction baseline. New proposed theorem adds a residue-class core to a low modularly dissociated set under explicit sum gap.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        }
+      ]
+    },
+    {
+      "baseline": "Prior affine extraction and unit residue transfer rely on coefficient sum congruence; Plasma AI congruence extension and affine-eight notes provide stronger unconditional bounds in selected even q/d ranges, e.g. d<=q+1 and further endpoints. General #963 remains open.",
+      "classification": "UNCERTAIN",
+      "delta": "The reviewed theorem uses strict separation of L largest versus L+q smallest sums, common-element padding and positivity trimming to rule out unequal-side collisions through t<=2L+q+1 for arbitrary positive q (coprime a). This is a conditional criterion, not domination of unconditional bounds. Exact identical statement not located in limited search.",
+      "limitations": "Standard ingredients, possible folklore; incomplete external literature coverage; author-recorded online notes not necessarily peer-reviewed; no proven publication novelty and no global n128 result.",
+      "literature": [
+        {
+          "checked_scope": "Extension theorem, q even >=4, unit residue class, maximum dimension d<=q+1, cardinal bound |O|<=2^(d-1).",
+          "citation": "Plasma AI, One more dimension in the unit-congruence bound",
+          "reference_section": "Extension theorem, lines 29–43",
+          "relation_to_problem": "Relevant baseline congruence transfer and affine extraction, no identical arbitrary-q extreme-sum padding theorem identified.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        },
+        {
+          "checked_scope": "Affine extraction and congruence endpoints; stronger unconditional bounds for selected even q and d, including q>=6,d=q+2, q>=10,d=q+3.",
+          "citation": "Plasma AI, Eight real points contain an affinely dissociated five-set",
+          "reference_section": "Congruence endpoints and proportional range",
+          "relation_to_problem": "Prior affine and modular transfer methods; exact extreme-gap criterion for arbitrary q,L,t not identified.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

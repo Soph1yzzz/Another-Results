@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Two increasing triples, one entirely even and one entirely odd, with disjoint pair-sum and positive pair-difference sets, have no nontrivial balanced ternary relation on the six entries. Parity forces an even number of nonzero coefficients in each triple; either zero or two per triple. Pair-sum and difference hypotheses eliminate remaining balanced four-support relations. Known local structural implication of affine14 proof.",
+  "title": "Compatible even/odd triples combine to an affine-free six-tuple"
+}

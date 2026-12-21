@@ -1,0 +1,62 @@
+#include<bits/stdc++.h>
+using namespace std;
+constexpr int N=90; using V=array<int,N>; using Lit=pair<int,int>;
+vector<vector<Lit>> C;
+int idx(int i,int j){return i*9+j-(j>i);}
+void add(initializer_list<Lit> l){C.emplace_back(l);}
+long long nodes=0,leaves=0,steps=0;int maxdepth=0;long long limit=2000000;bool abort_search=false;
+ofstream out;
+bool dfs(V lo,V hi,int depth){
+ if(++nodes>limit){abort_search=true;return true;}
+ maxdepth=max(maxdepth,depth);
+ vector<array<int,3>> changes;
+ int fail=-1;
+ bool ch=true;
+ while(ch&&fail<0){ch=false;
+  for(int k=0;k<(int)C.size();k++){
+   int num=0,x=-1,y=-1;bool sat=false;
+   for(auto [a,b]:C[k]){
+    if(hi[a]<lo[b]){sat=true;break;}
+    if(lo[a]<hi[b]){num++;x=a;y=b;}
+   }
+   if(sat)continue;
+   if(num==0){fail=k;break;}
+   if(num==1){
+    int low=max(lo[y],lo[x]+1),high=min(hi[x],hi[y]-1);
+    if(low!=lo[y] || high!=hi[x]){lo[y]=low;hi[x]=high;changes.push_back({k,x,y});ch=true;steps++;}
+   }
+  }
+ }
+ if(fail>=0){leaves++;out<<"L "<<changes.size();for(auto a:changes)out<<" "<<a[0];out<<" "<<fail<<"\n";return false;}
+ // Pick most active variable, favor short and tight clauses.
+ double score[N]={};bool unsat=false;
+ for(auto &c:C){bool sat=false;int k=0;for(auto [a,b]:c){if(hi[a]<lo[b]){sat=true;break;}if(lo[a]<hi[b])k++;}
+  if(sat)continue;unsat=true;double w=1.0/(k*k);
+  for(auto [a,b]:c)if(lo[a]<hi[b]){score[a]+=w;score[b]+=w;}
+ }
+ if(!unsat){cerr<<"SAT "<<nodes<<"\n";return true;}
+ int v=-1;double best=-1;
+ for(int i=0;i<N;i++)if(lo[i]<hi[i]){double s=score[i]/(hi[i]-lo[i]);if(s>best){best=s;v=i;}}
+ if(v<0){cerr<<"internal error\n";return true;}
+ int mid=(lo[v]+hi[v])/2;
+ out<<"B "<<changes.size();for(auto a:changes)out<<" "<<a[0];out<<" "<<v<<" "<<mid<<"\n";
+ V h=hi,l=lo;h[v]=mid;l[v]=mid+1;
+ if(dfs(lo,h,depth+1))return true;
+ if(dfs(l,hi,depth+1))return true;
+ if(nodes%10000==0)cerr<<nodes<<" "<<leaves<<" "<<steps<<" "<<maxdepth<<"\n";
+ return false;
+}
+int main(){
+ for(int i=0;i<10;i++)for(int j=i+1;j<10;j++)for(int k=j+1;k<10;k++)for(int l=k+1;l<10;l++){
+ add({{idx(i,j),idx(i,k)},{idx(l,k),idx(l,j)}});
+ add({{idx(j,i),idx(j,l)},{idx(k,l),idx(k,i)}});
+ add({{idx(i,l),idx(i,k)},{idx(j,k),idx(j,l)}});
+ add({{idx(l,i),idx(l,j)},{idx(k,j),idx(k,i)}});
+ }
+ for(int i=0;i<10;i++)for(int a=1;a<10;a++)for(int b=a+1;b<10;b++)for(int c=b+1;c<10;c++)for(int d=c+1;d<10;d++){
+ int aa=(i+a)%10,bb=(i+b)%10,cc=(i+c)%10,dd=(i+d)%10;
+ add({{idx(aa,bb),idx(aa,i)},{idx(bb,aa),idx(bb,i)},{idx(bb,cc),idx(bb,i)},{idx(cc,bb),idx(cc,i)},{idx(cc,dd),idx(cc,i)},{idx(dd,cc),idx(dd,i)}});
+ }
+ V lo{},hi;hi.fill(3);out.open("decagon_bounds.trace");bool sat=dfs(lo,hi,0);out.close();
+ cout<<"result "<<(abort_search?"UNKNOWN":sat?"SAT":"UNSAT")<<" nodes "<<nodes<<" leaves "<<leaves<<" steps "<<steps<<" depth "<<maxdepth<<"\n";
+}

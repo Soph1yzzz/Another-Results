@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Let D be any finite set of integer multiples of m, with arbitrary integer relation weights. If u,v have nonzero distinct signed residues (m does not divide u,v,u+v,u−v), any zero relation with external coefficients p,q∈{-1,0,1} forces p=q=0. This isolates the key extension implication in mixed-layer obstruction without assuming affine dimension estimates or full n128.",
+  "title": "Mixed residue arithmetic bridge: distinct signed classes force zero external coefficients"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "If a bit is absent from the local bad mask, and for each applicable clause (required-mask bit true) at least one child bad mask omits that bit, then the union of local bad and all intersections of required masks with child bad masks also omits that bit. Consequently it cannot equal a full mask containing the bit. Generic finite Boolean checker soundness, not a concrete Odd15 proof.",
+  "title": "Bottom-up bad-mask union/intersection soundness"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Under the prior rank-two plane hypotheses, suppose additionally every row is primitive (no common positive divisor ≥2). Then an antipodal-free family of nonzero rows in [-3,3]^ι has size at most 16, improving 24. Projection onto an invertible two-column minor gives a nonzero pair and determines projective slope. There are exactly 16 possible rational slopes including vertical; equal slopes imply proportional primitive rows and hence equality up to sign. This is a local structural bound, not a claim of the full #963 threshold.",
+  "title": "Primitive short annihilators in a rank-two plane: at most 16 projective directions"
+}

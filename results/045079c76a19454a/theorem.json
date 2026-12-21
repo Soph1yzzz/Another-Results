@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"b1,...,b6 integers with 0<b1<b2<b3<b4<b5<b6.\",\"Exactly the listed 193 pairs; code D and P given by literal closed formal statement.\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For every six positive strictly increasing integers b1,...,b6, for each of the 193 explicitly listed canonical (base3 signed form/pivot) code pairs in FarkasClosedAll, both forms cannot simultaneously satisfy the strict pivot magnitude inequality. D(n)=Σ_i (digit_i(n mod729)-1)b_i, P(n)=b_(1+floor(n/729)) for these listed codes. Verified arithmetic bank only; does not certify rank36 graph construction, the entire rank36 proof, or general real-domain reduction.",
+  "title": "Exact 193-pair strict descending-gap Farkas conflict bank"
+}

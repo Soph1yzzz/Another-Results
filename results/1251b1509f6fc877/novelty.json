@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Balogh–Füredi–Roy arXiv:2103.15850v2 §5.1 directly records repeated positive distances multiplicity two and at most k−2 internal middle witnesses for the broader weak Sidon class. ℓ=k−1 yields the same difference-count lower bound. Kayll's earlier abstract defines the broader weak Sidon class and documents related bounds.",
+      "classification": "KNOWN",
+      "delta": "Independent reasoning specialized to dissociated real k-sets; shifted binary powers provide a simple sharp positive integer realization. No novelty is claimed for either the lower bound or the elementary equality construction.",
+      "limitations": "Existing paper directly covers bound; no exhaustive search for identical shifted-powers construction. Kayll abstract checked only. Do not classify as novel or use for priority.",
+      "literature": [
+        {
+          "checked_scope": "Read source PDF pp.8–9: every repeated positive gap has multiplicity two; distinct repeated gaps map injectively to internal 3-AP centers, at most k−2. With ℓ=k−1 this is exactly the full difference-count lower bound for weak Sidon sets.",
+          "citation": "J. Balogh, Z. Füredi, S. Roy, An Upper Bound on the Size of Sidon Sets, arXiv:2103.15850v2 (2021)",
+          "reference_section": "§5.1 pp.8–9, counting differences up to order ℓ",
+          "relation_to_problem": "Dissociated sets are weak Sidon; same order argument works for reals. Lower bound known in stronger setting, independently rediscovered here; shifted powers equality examples are a direct construction and not a priority assertion.",
+          "url": "https://arxiv.org/abs/2103.15850v2"
+        },
+        {
+          "checked_scope": "Retrieved abstract defining weak Sidon by pair sums with i<j and its asymptotic bound. Did not read full paper here.",
+          "citation": "P. Mark Kayll, A note on weak Sidon sequences, Discrete Mathematics 299 (2005), 141–144, doi:10.1016/j.disc.2004.05.019",
+          "reference_section": "Abstract",
+          "relation_to_problem": "Documents broader weak Sidon class and earlier study. The actual k−2 repeated difference bound is directly checked in Balogh–Füredi–Roy §5.1, not attributed to this abstract.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0012365X05002736"
+        }
+      ]
+    },
+    {
+      "baseline": "Balogh-Furedi-Roy arXiv:2103.15850v2 section 5.1 pp.8-9 proves multiplicity two and k-2 middle AP centers for weak Sidon sets; all pairwise differences have lower bound binom(k,2)-(k-2). Ruzsa 1993 Theorem 4.7 proof gives earlier same injection and ≤k coarse bound, sharpened by exclusion of extremes. Same proof for real weak Sidon sets.",
+      "classification": "KNOWN",
+      "delta": "Known lower bound specialized to dissociated real sets. Valid translated binary powers sharpness witness, no novel priority asserted.",
+      "limitations": "Same exact lower bound in prior work. No exhaustive prior search for equality construction.",
+      "literature": [
+        {
+          "checked_scope": "Every repeated positive distance of weak Sidon integer set has multiplicity two and injects into internal AP center, at most k−2. Setting ℓ=k−1 yields the exact claimed lower bound. Same center proof applies verbatim to finite real weak Sidon sets; alternatively rationally specialize while preserving finitely many equalities/inequalities. Dissociated implies weak Sidon.",
+          "citation": "J. Balogh, Z. Füredi, S. Roy, An upper bound on the size of Sidon sets, arXiv:2103.15850v2 (17 June 2021).",
+          "reference_section": "PDF §5.1 Counting differences up to order ℓ, pp. 8–9 (arXiv v2); https://real.mtak.hu/164304/1/2103.15850v2.pdf",
+          "relation_to_problem": "Direct prior art for clm_f2e66caeac@1 lower bound including k=7 value16; do not present as new. This source does not check the translated powers sharpness witness explicitly.",
+          "url": "https://arxiv.org/abs/2103.15850"
+        },
+        {
+          "checked_scope": "Defines weak Sidon as excluding solutions with four distinct elements. Explicitly proves difference multiplicity at most 2 and injectivity of repeated positive gap middle witnesses; states coarse ≤k count, which sharpens to k−2 because extremes cannot be centers. Balogh-Furedi-Roy states sharper bound directly.",
+          "citation": "I. Z. Ruzsa, Solving a linear equation in a set of integers I, Acta Arithmetica 65 (1993), 259–282.",
+          "reference_section": "Definition 4.5, proof of Theorem 4.7, pp.268–269.",
+          "relation_to_problem": "Independent earlier source for exactly the same injection mechanism under weaker hypothesis; clm_f2e66caeac lower bound known, sharpness construction separately simple.",
+          "url": "https://matwbn.icm.edu.pl/ksiazki/aa/aa65/aa6537.pdf"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

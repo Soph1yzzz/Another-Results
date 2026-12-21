@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For two planar displacement vectors with nonzero determinant, the Euclidean length of their sum is strictly smaller than the sum of their lengths. Direct algebraic proof by the two-dimensional Lagrange identity and square roots. Known geometric helper for C1, not a new theorem.",
+  "title": "Strict planar triangle inequality from nonzero oriented determinant"
+}

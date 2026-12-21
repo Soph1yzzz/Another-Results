@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Two crossing segments with interior intersection at the origin admit opposing rays (a,b), −s(a,b), (c,d), −t(c,d) for s,t>0 and nonzero determinant. Both sums of opposite sides are strictly less than the sum of diagonal lengths. Scalar coordinate form of C1, not yet construction of crossing witnesses for every strictly convex polygon.",
+  "title": "Strict crossing-sum inequalities for diagonals intersecting in opposite rays"
+}

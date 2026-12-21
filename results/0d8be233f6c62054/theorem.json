@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For any finite real set A, the positive magnitude set P = {|a|:a∈A}\\{0} has positive elements and |A|≤2|P|+1. Hence |A|≥128 implies |P|≥64. Proof A⊆P∪(-P)∪{0}. This is the elementary cardinality step of the archived 128-to-64 positive-counterexample reduction.",
+  "title": "Cardinality of nonzero positive magnitudes of a finite real set"
+}

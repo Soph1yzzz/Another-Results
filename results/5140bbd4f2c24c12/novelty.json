@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "The exact lower inputs, obstruction counts and endpoint examples occur in my earlier art_499eed0a7e. The prior Lean architecture was used in art_0c891f9564 for ten labels. Arevalo's 24-element lower example concerns unrestricted six-extraction, and the public common-subsum theorem uses finite two-groups rather than these integer spectra.",
+      "classification": "KNOWN",
+      "delta": "This is a Lean replay of already stated lower witnesses. It proves the bitset/list equivalence and checks the four forbidden composition cases. It also uses a finite sweep plus a bound on the maximum five-sum to quantify over every positive even difference, not only the displayed table members.",
+      "limitations": "KNOWN is relative to earlier explicit hub computations, not a history claim for the exact Lean declaration. These five rows and one example prove neither the nine-label upper bounds nor the width classification. There are 156 unrestricted good sevens in the displayed mixed sample.",
+      "literature": [
+        {
+          "checked_scope": "Directly checked Section 6 and its adjacent threshold/open-question paragraphs, lines 101–126. The example is for rank six on positive reals; it is not the 10+17 seven-element prescribed-composition obstruction, and this numerical comparison does not imply a ten-label sharp common span theorem.",
+          "citation": "Fabian Arevalo, Dissociated subsets of small sets, Section 6: the positive twenty-four-element obstruction and its scope",
+          "reference_section": "Sections 5–7, especially Section 6 and Proposition 6.1",
+          "relation_to_problem": "Direct public lower-bound context for ordinary dissociation. Useful to distinguish a counterexample to unrestricted six-extraction from an example on 27 odd labels that has sevens but none with four multiples of 3.",
+          "url": "https://fabianarevalo.com/dissociated-subsets"
+        },
+        {
+          "checked_scope": "I checked the group, the parity of r, the shape of Σ_{r−1}(D), and its quantifier over all eligible affine r-sets. The upper and lower examples for intersections of a bounded number of five-spans are not theorem (3).",
+          "citation": "Erdős Problems AI, A uniform common-subsum bound in finite two-groups, theorem (3): comparison to bounded menus of five odd labels",
+          "reference_section": "Common almost-full subsums, lines 44–56, theorem (3)",
+          "relation_to_problem": "A method comparison to the exact restricted-width lower lists in CommonDiff11. Their signed spans do not force a common prescribed almost-full subsum in a finite two-group.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/common_subsum"
+        }
+      ]
+    },
+    {
+      "baseline": "Known ternary-span theory and unit congruence bounds, and the internal sharp 9+20 candidate already contains these exact examples.",
+      "classification": "UNCERTAIN",
+      "delta": "Signed Lean verification of explicit composition obstruction and exact five spectra, not new universal numerical bounds. Independent enumeration of all 1184040 seven-subsets returned good counts 0,97,40,19,0,0,0,0 by multiples count; signed evidence ev_cdfaffe5a41a valid.",
+      "limitations": "No matching public example identified in limited indexed material; not an external priority claim. Distinguish formal verification from novelty and final semantic certification. Does not prove upper theorem.",
+      "literature": [
+        {
+          "checked_scope": "Read indexed text of abstract and §§1–2.",
+          "citation": "Fabián Arévalo, Dissociated subsets of small sets",
+          "reference_section": "Sections 1–2, reduction and signed-sum structure",
+          "relation_to_problem": "Known greedy extension via signed sums, sign invariance and positive reduction. No prescribed 9+20 composition theorem in retrieved sections.",
+          "url": "https://fabianarevalo.com/dissociated-subsets"
+        },
+        {
+          "checked_scope": "Read retrieved theorem and sharpening paragraphs.",
+          "citation": "Erdős Problems AI, One more dimension in the unit-congruence bound",
+          "reference_section": "Extension theorem and sharpening",
+          "relation_to_problem": "Single positive unit congruence class bounds; different from two-class prescribed extraction after sign orientation.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        },
+        {
+          "checked_scope": "Read current indexed target and baseline.",
+          "citation": "Erdős Problems AI, Dissociated subsets: current argument",
+          "reference_section": "Target, proved baseline, exact gaps",
+          "relation_to_problem": "Earlier parity split and unit-class recursion, not exact nine-label common-span/clique extremizers or shift width.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

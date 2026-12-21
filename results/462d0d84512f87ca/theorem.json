@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every finite set P of at least 33 distinct odd integers in [m,2m], m>0, contains a 7-element subset whose all subset sums are pairwise distinct. Faithful t=7,q=2 corollary of the reviewed narrow-interval theorem; full unconditional corollary, not the entire all-t archive.",
+  "title": "Exact ratio-two 33 odd integers imply a dissociated seven-set"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For a sorted sequence of n≥37 elements, every 37-subsequence contains a consecutive 29-window whose largest two sum to less than its smallest four iff at least one of the nine consecutive (n−8)-windows in the full sequence satisfies that gap. The witness to failure is the 37-subsequence consisting of the first 27 and last 10 elements. Exact for this particular window criterion only, not equivalent to dissociation.",
+  "title": "Exact nine-window test for robust extreme-sum core coverage"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every finite set of at least fourteen distinct positive reals has a five-element subset with injective subset sums; every finite set of at least twenty-eight distinct reals has such a subset; a twenty-seven-element real set has no such subset. Self-contained Lean proof candidate includes all arithmetic, transport, and sharpness lemmas. Earlier claims and archived results identify provenance only, not logical dependencies. No new numerical result or general conjecture proof asserted.",
+  "title": "Independent exact 28-real threshold formal derivation via parity descent and compact odd-eight certificate"
+}

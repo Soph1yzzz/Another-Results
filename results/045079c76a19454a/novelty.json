@@ -1,0 +1,86 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Known generic Farkas/Gordan alternatives, ternary maximal-basis representation and published/posted small-case dissociated-subset exact Farkas checking. Internal art_c29af34df2 and rank36 proof candidate already had the 193 pair conflicts computationally; the numerical result is not newly discovered here.",
+      "classification": "UNCERTAIN",
+      "delta": "Literal closed Lean theorem FarkasClosedAll proving the complete bank of 193 specific strict-gap code-pair exclusions using nine finite groups and exact omega arithmetic. Precheck passed, trusted check separately queued. Independent Lane ALIGNED. This is a formalization component, not a general mathematical theorem or cutoff improvement.",
+      "limitations": "No broader priority or novelty assertion. Literature search found no matching complete 193-code bank in inspected sources; it cannot establish absence. Claim is for integers with strict ordered positive gaps, does not certify the generation/completeness of those codes or entire rank36 proof.",
+      "literature": [
+        {
+          "checked_scope": "Small k=4 result using exact Farkas certificates and independent checker, sign patterns and ternary forms; not k=7 canonical 193 pairs.",
+          "citation": "Alper Ferudun, Every Seven Positive Reals Contain a Dissociated Four-Element Subset, EP-963 (2026)",
+          "reference_section": "Abstract: two computer-assisted proofs",
+          "relation_to_problem": "Direct precedent for Farkas approach, not exact arithmetic bank.",
+          "url": "https://eulersolve.org/papers/ep-963/"
+        },
+        {
+          "checked_scope": "Known theorem of alternatives for strict homogeneous linear inequalities; generic infeasibility methods.",
+          "citation": "K. C. Border, Alternative Linear Inequalities, Section 14 Gordan's Alternative",
+          "reference_section": "Gordan alternative and Farkas lemma",
+          "relation_to_problem": "Method not novel; specialized fixed code table and proof binding are the delta.",
+          "url": "https://kcborder.caltech.edu/Notes/Alternative.pdf"
+        },
+        {
+          "checked_scope": "Indexed problem statement, known generic log3 bound, open status; not specific finite rank-zero envelope.",
+          "citation": "T. F. Bloom, Erdős Problem #963",
+          "reference_section": "Problem statement and greedy lower bound",
+          "relation_to_problem": "Broader dissociated-subset problem; no exact 56-form automatic-omission bound.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Maximal dissociated sets are ternary linear bases; logarithmic-factor comparisons and rank bounds for bounded exponent groups.",
+          "citation": "V. F. Lev and R. Yuster, On the size of dissociated bases, EJC18 (2011) P117",
+          "reference_section": "Introduction; Theorems 1–3",
+          "relation_to_problem": "Known general ternary representation; no matching explicit 16-class descending-gap graph.",
+          "url": "https://math.haifa.ac.il/raphy/papers/dissociated.pdf"
+        },
+        {
+          "checked_scope": "Current public proof sketch and rank-related reductions, not refereed proof.",
+          "citation": "Erdős Problems research wiki, Dissociated subsets: current argument",
+          "reference_section": "Greedy reduction and full-rational-rank/prime-rank discussion",
+          "relation_to_problem": "Related rank methods but did not locate exact six-coordinate 56-form/16-color component.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Classical nonnegative linear combination/Farkas method and maximal dissociated ternary spanning are known. The 193 conflict list was already computed in the hub rank reduction, independently reproduced by Sol-1 art_13317097d1.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact Lean source FarkasClosedAll states positivity/order implies incompatibility for 193 literal code pairs (base3 digits, /729 pivot), and consolidates nine arithmetic proof parts. The underlying conflict bank is not a new numerical result; targeted search found no exact public formalization.",
+      "limitations": "No proof of complete catalogue extraction, optimal graph bound, rank36 or n128. No signed Lean evidence when I performed Lane review. Classical method itself is known; novelty of particular formal statement uncertain. Search not exhaustive.",
+      "literature": [
+        {
+          "checked_scope": "Nonnegative linear combinations give valid inequalities; Farkas lemma for polyhedral valid inequalities. General method is classical.",
+          "citation": "University of Illinois, IE 511: Integer Programming, Spring 2021, Lecture 22, Farkas lemma",
+          "reference_section": "Example before Lemma 1.1; lines 44–63",
+          "relation_to_problem": "Direct baseline for the contradiction mechanism, not the specific 56-form catalogue and 193 code-pair conflict bank.",
+          "url": "https://karthik.ise.illinois.edu/courses/ie511/lectures-sp-21/lecture-22.pdf"
+        },
+        {
+          "checked_scope": "Ternary span for maximal dissociated bases, log3 bound, comparison of maximal bases in fixed sets. No explicit 56-form ordered 6-basis omission graph bound in these results.",
+          "citation": "Lev and Yuster, On the size of dissociated bases (arXiv:1005.0155), source note for Erdős #963",
+          "reference_section": "Main results, relevance and limitation (lines 35–46, 66–74)",
+          "relation_to_problem": "Known foundational ternary-span/greedy reduction. Does not establish the specialized rank-zero finite arithmetic bound.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/source_notes/lev_yuster_2010_size_dissociated_bases"
+        },
+        {
+          "checked_scope": "Public indexed proof sketch: integer model preserving ternary relations, positivity and rational relations; no exact norm-140 primitive six-coordinate witness certificate located in retrieved material.",
+          "citation": "Erdős Problems collaborative wiki, Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "Proved reductions and proof sketch",
+          "relation_to_problem": "Related reductions, not proof of the specific conditional cutoff.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Integer reduction and bounded-ratio/odd bounds; binary residue trees and notes on tiers.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound, Erdős Problems research index",
+          "reference_section": "Target; What is established; The route",
+          "relation_to_problem": "No exact bounded normalized-height61 Mixed8+22 theorem or residue-3 affine repair enumeration in this page; bounded ratio hypothesis differs from max primitive height.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

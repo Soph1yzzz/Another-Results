@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Completely unconditional pure-kernel Lean 4 theorem over ℚ, ℤ, ℕ, and arbitrary finite sets (standard axioms propext, Classical.choice, Quot.sound only; zero external hypotheses, zero sorry, zero native_decide).\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Unconditional pure-kernel Lean 4 formalization of five algebraic and binary-incidence theorems forming the core of the sharp rank >= 4 (29 positive / 58 arbitrary real) dissociated-seven proof (clm_b82fc575aa): (1) Fano plane non-realizability over ℚ; (2) Unique-relation quotient contraction lemma (for any dissociated 4-tuple in ℚ^d with a unique-up-to-scale linear relation of support >= 3, at most one element fails to leave the remaining three dissociated modulo its span); (3) Exact through-v and avoiding-v hyperplane incidence identities in F_2^4; (4) Sharp |S| >= 29 full-support theorem (if every avoiding hyperplane has size <= 14, then a_v >= z + 1 for every nonzero v in F_2^4); (5) Exact F_2^3 constant-hyperplane Fourier uniformity identity (3c = sum b + 2 b(x), yielding uniform coset weight 2 at c=6 and 4 at c=12).",
+  "title": "Lean 4 Pure-Kernel Fano Non-Realizability, Quotient Contraction, F_2^4 Incidence Identities, and 29-Point Full Support"
+}

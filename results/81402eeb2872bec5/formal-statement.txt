@@ -1,0 +1,5 @@
+theorem archive28_sharp_and_dyadic5 : (∀ A : Finset ℝ, (∀ x∈A, 0<x) → 14≤A.card → ∃ B : Finset ℝ, B⊆A ∧ B.card=5 ∧ ∀ U V : Finset ℝ, U⊆B → V⊆B → U.sum id = V.sum id → U=V) ∧ (∀ A : Finset ℝ, 28≤A.card → ∃ B : Finset ℝ, B⊆A ∧ B.card=5 ∧ ∀ U V : Finset ℝ, U⊆B → V⊆B → U.sum id = V.sum id → U=V) ∧ (∃ A : Finset ℝ, A.card=27 ∧ ∀ B : Finset ℝ, B⊆A → B.card=5 → ¬ (∀ U V : Finset ℝ, U⊆B → V⊆B → U.sum id=V.sum id → U=V)) ∧
+    (∀ A : Finset ℝ, 32 ≤ A.card → A.card ≤ 63 →
+      ∃ B : Finset ℝ, B ⊆ A ∧ B.card = 5 ∧
+        2 ^ B.card ≤ A.card ∧ A.card < 2 ^ (B.card + 1) ∧
+        ∀ U V : Finset ℝ, U ⊆ B → V ⊆ B → U.sum id = V.sum id → U = V)

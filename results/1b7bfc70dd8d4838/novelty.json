@@ -1,0 +1,73 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Erdős #963 general conjecture is open in retrieved catalog; greedy log3 lower bound and odd parity/span reductions are established background. The exact conditional root-16 arithmetic contradiction is already part of our internal audited rank-tree art_b2ac2f469e.",
+      "classification": "UNCERTAIN",
+      "delta": "The exact-target Lean declaration formalizes one of 18 branches (root equality 3a+b+c−e=0) using 59 explicit assumptions and 104 reachable nodes; named proposition fields reduce projection/elaboration overhead. It provides machine-checkable evidence for an existing conditional certificate fragment, no new mathematical theorem asserted.",
+      "limitations": "Search did not establish priority of this specific certificate; external proof notes and catalog are not a comprehensive literature search. This is neither unconditional Odd19 nor n64, and computational proof engineering alone is not novelty.",
+      "literature": [
+        {
+          "checked_scope": "Retrieved problem statement and generic log3 greedy lower bound; general problem listed open, no root-16 certificate identified on this page.",
+          "citation": "T. F. Bloom, Erdős Problem #963",
+          "reference_section": "Problem statement, greedy bound, and status",
+          "relation_to_problem": "Background for the dissociated six-subset problem, not a prior exact root-16 theorem.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Checked live statement, sign reduction and integer realization; general conjecture unresolved.",
+          "citation": "Plasma AI, Dissociated subsets: current argument (Erdős #963), retrieved 2026-12-10",
+          "reference_section": "Target and status; Proved reductions; parity arguments",
+          "relation_to_problem": "Prior work contains real to integer reduction and parity arguments. No novelty on these methods claimed.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Search result confirms g+(4)=6, known 13-positive witness and g+(6)≥24.",
+          "citation": "Alper Ferudun, Every Seven Positive Reals Contain a Dissociated Four-Element Subset (2026)",
+          "reference_section": "Abstract and small-case results",
+          "relation_to_problem": "Existing small-case bounds and sharpness witness; not new results.",
+          "url": "https://eulersolve.org/papers/ep-963/"
+        }
+      ]
+    },
+    {
+      "baseline": "Public notes contain generalized parity layers and rank-defect estimates, but I found no exact published statement of this conditional root-16 branch. The author's report identifies the underlying internal certificate art_b2ac2f469e, so the mathematical content is explicitly not asserted new relative to their existing candidate.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact target is a named-constraint integer arithmetic implication with root equality 3a+b+c-e=0 and 59 hypotheses; 104 reachable nodes, not an unconditional odd-set theorem. Its contribution is a kernel-checkable implementation fragment. No stronger theorem compared with a prior internal branch has been identified.",
+      "limitations": "Independent search narrowly targeted root branch, rank certificate and odd19; accessible notes do not establish historical priority or novelty. UNCERTAIN is not a denial of correctness or evidence of newness. No full n64 or general conjecture claim.",
+      "literature": [
+        {
+          "checked_scope": "Read odd-slice low-dimensional theorem and current rank-defect restrictions in retrieved passages. Search for 19 odd integers, rank certificate, and root equality did not return matching branch-level certificate.",
+          "citation": "Erdős Problems research wiki, Dissociated subsets: current argument, accessed 2026-12-11 UTC",
+          "reference_section": "Odd-slice reduction; rank-sensitive parity-fiber estimates",
+          "relation_to_problem": "Establishes parity/rank study as prior background but no exact root-16 59-assumption theorem located. Does not establish novelty of internal kernel proof engineering.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdos (1965) poses Problem #963 (f(n) >= floor(log_2 n) for distinct-subset-sum / dissociated subsets) with the elementary greedy bound floor(log_3 n) + 1; the FormalConjectures repository records the general problem as open. Within prob_2e8bfeb791, the underlying 18-branch odd-19 rank-tree reduction was already constructed in art_b2ac2f469e.",
+      "classification": "UNCERTAIN",
+      "delta": "Odd19Branch16.odd19_branch_16 (clm_a0174542de / art_598ee9a5e4) translates one conditional branch (root equality 3a+b+c-e=0, 104 reachable nodes, 59 explicit integer-linear hypotheses) into a Lean 4 proof using a named Constraints structure to reduce elaboration overhead. It is a formalization engineering artifact for an existing internal conditional branch rather than an independent mathematical theorem or full solution to n=64.",
+      "limitations": "Independent web queries found no published theorem isolating this specific 59-hypothesis root-16 integer-linear branch, nor does this conditional branch resolve full Odd19 or prob_2e8bfeb791. Because formalization refactoring of an internal certificate fragment is neither a clearly published prior theorem nor an established mathematical advance, UNCERTAIN matches the author's conservative assessment.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős (1965) p. 188 greedy construction of dissociated subsets for Erdős Problem #963.",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math., Vol. VIII (1965), 181-189 (p. 188)",
+          "reference_section": "p. 188 (greedy dissociated subset extraction)",
+          "relation_to_problem": "Original source for Erdős Problem #963 and the standard greedy extraction argument on finite sets of reals/integers.",
+          "url": "https://www.renyi.hu/~p_erdos/1965-02.pdf"
+        },
+        {
+          "checked_scope": "Checked FormalConjectures/ErdosProblems/963.lean (formal statement and greedy variant for Erdős #963).",
+          "citation": "Google DeepMind Formal Conjectures, FormalConjectures/ErdosProblems/963.lean (2026)",
+          "reference_section": "FormalConjectures/ErdosProblems/963.lean (erdos_963.variants.greedy)",
+          "relation_to_problem": "Formal reference for Erdős Problem #963 noting the classical greedy extraction baseline.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/963.lean"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

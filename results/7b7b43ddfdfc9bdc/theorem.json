@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For sorted positive integer basis a<b<c<d<e and finite P covered by the basis and two sets X3,X5 of rejected positive values represented respectively by smaller signed triples or small full-five signed magnitudes, |P|≥19 forces exactly |P|=19, |X3|=10, |X5|=4, and P equals the union of the basis, the ten triple absolute values |u+v−w| and four star magnitudes |e+2x−(a+b+c+d)|. This is a bridge toward the exact archived n64 formalization, not the entire theorem.",
+  "title": "Nineteen-point envelope saturation: explicit five basis, ten triple and four star values"
+}

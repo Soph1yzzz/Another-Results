@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For five pairwise distinct positive odd integers, any failure of dissociation forces a four-support ternary equality, with the first participating coefficient normalized to +1. This refactors the existing odd-eight proof helper into 32 support cases and reusable two/four-term lemmas.",
+  "title": "Parity-first support compression of arbitrary-order non-dissociated odd five-tuples"
+}

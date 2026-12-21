@@ -1,0 +1,80 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Classical squared-norm expansion and integrality of dot products imply the estimate directly: if norm² of each vector ≤5 and distinct integer vectors differ with squared distance at least 1, their integer dot product is ≤4. The general estimate for k distinct integral vectors bounded by m is k²(m−1)+k.",
+      "classification": "KNOWN",
+      "delta": "An exact Lean proof applies this elementary estimate to at most six distinct signed columns and positive integral common-factor division, replacing an internal finite enumeration with a short proof. This is workflow and formalization improvement, not a claimed new mathematical theorem.",
+      "limitations": "No exact published statement of the specific 150 constant was located. KNOWN classification refers to the elementary consequence of classical identities, not verified priority of a literal formulation. The result does not solve n128.",
+      "literature": [
+        {
+          "checked_scope": "Inspected indexed abstract/excerpt only; publisher page could not be opened. Does not claim the specific six-vector bound.",
+          "citation": "A simple proof of a reverse Minkowski theorem for integral lattices (2026), Journal of Number Theory",
+          "reference_section": "Search-indexed introductory unit-length lattice observation",
+          "relation_to_problem": "Explicitly uses integer squared norms and integer inner products to obtain elementary separation bounds.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022314X2500201X"
+        },
+        {
+          "checked_scope": "Search excerpt describing the centroid identity; not a priority source for the specific application.",
+          "citation": "Kvant Math Problem 742, vector identity exposition",
+          "reference_section": "Vector solution, squared sum and pairwise distances",
+          "relation_to_problem": "The underlying expansion of a squared vector sum through pairwise squared distances is classical.",
+          "url": "https://tamnd.github.io/brain/practice/maths/kvant/742/"
+        },
+        {
+          "checked_scope": "Inspected indexed statement, not a comprehensive literature survey.",
+          "citation": "Erdős Problems #963, T. F. Bloom",
+          "reference_section": "Problem statement",
+          "relation_to_problem": "Original extraction problem; the norm lemma is only a local integer-vector bound.",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    },
+    {
+      "baseline": "Classical polarization identity and integer rounding: for distinct integral vectors of squared norms at most K, the dot product is at most K−1 since the squared difference is positive integral. Expanding the squared sum gives nK+n(n−1)(K−1), with positive integral division preserving it.",
+      "classification": "KNOWN",
+      "delta": "Target n≤6, K=5 is the immediate 150 specialization. The use to replace the full-witness norm enumeration in this specific project is useful engineering but no independent mathematical novelty of the inequality is established.",
+      "limitations": "Search verified standard identity sources; did not locate an exact published phrasing of this numerical specialization. KNOWN here means immediate elementary consequence rather than verified prior publication of the exact title. No claim of global #963 novelty.",
+      "literature": [
+        {
+          "checked_scope": "Search-indexed text of the polarization identities, not an exact prior statement of the specialized six-vector bound.",
+          "citation": "S. Treil, Linear Algebra Done Wrong, Chapter 5, Inner product spaces, polarization identities",
+          "reference_section": "Chapter 5, polarization identities",
+          "relation_to_problem": "Standard norm/inner-product identities immediately imply the pairwise integer dot bound used in the target.",
+          "url": "https://www.math.brown.edu/streil/teaching/MA_54_s04/book-5-4.pdf"
+        },
+        {
+          "checked_scope": "Indexed relevant section; not a literature priority claim.",
+          "citation": "G. Nagy, Linear Algebra, July 2012, p. 250, parallelogram law",
+          "reference_section": "Inner products, parallelogram law",
+          "relation_to_problem": "Classical Euclidean norm identity from which the same bound is a direct integer rounding consequence.",
+          "url": "https://users.math.msu.edu/users/gnagy/teaching/la.pdf"
+        }
+      ]
+    },
+    {
+      "baseline": "Elementary Euclidean squared-norm expansion and integrality of inner products in Z^n: for any distinct integral vectors v_1,...,v_k in Z^n with ||v_i||^2 <= M, ||v_i - v_j||^2 >= 1 implies 2<v_i, v_j> = ||v_i||^2 + ||v_j||^2 - ||v_i - v_j||^2 <= 2M - 1, hence <v_i, v_j> <= M - 1 by integrality, and ||sum v_i||^2 <= M*k + (M-1)*k*(k-1) = (M-1)*k^2 + k. At M=5, k<=6 this gives 4*36 + 6 = 150, and dividing by any integer g >= 1 preserves the bound. This is a direct, routine consequence of classical integral-lattice inner-product folklore (cf. Elkies 2009).",
+      "classification": "KNOWN",
+      "delta": "The artifact provides a clean, enumeration-free Lean 4 proof of the M=5, k<=6 instance (bound 150) with positive integer divisor preservation, replacing a prior internal finite enumeration (fullnorm.cpp). This is a useful formalization simplification for prob_bbff1f8205, not a mathematically novel theorem or progress on the general Erdős #963 conjecture.",
+      "limitations": "Search was limited to web-indexed summaries and standard lattice-theory notes; no verbatim publication of the exact specialized constant 150 for (M=5, k<=6) was located. The KNOWN classification reflects that the statement is an immediate one-line corollary of standard integral inner-product inequalities rather than an established named theorem in the literature.",
+      "literature": [
+        {
+          "checked_scope": "Checked indexed text excerpt showing standard integral-lattice inner product / Cauchy-Schwarz argument on distinct vectors in Z^n; does not state the specific 6-vector constant 150.",
+          "citation": "Noam D. Elkies, Theta functions and weighted theta functions of Euclidean lattices, with some applications (Arizona Winter School 2009)",
+          "reference_section": "Integral Euclidean lattices: Cauchy-Schwarz and integral inner products of distinct lattice vectors",
+          "relation_to_problem": "Standard folklore background for integral inner-product bounds on distinct vectors in Z^n; clm_400b088b15 applies the same elementary squared-norm expansion and integrality argument (||v_i - v_j||^2 >= 1 => <v_i, v_j> <= 4 for ||v_i||^2 <= 5, giving <= 4k^2+k = 150 at k=6).",
+          "url": "https://people.math.harvard.edu/~elkies/aws09.pdf"
+        },
+        {
+          "checked_scope": "Checked indexed problem statement for Erdős Problem #963 on dissociated subsets of R; confirms clm_400b088b15 is only a local integer-vector norm helper lemma, not a resolution of the open problem.",
+          "citation": "P. Erdős (1965), Extremal problems in number theory, p. 188; T. F. Bloom, Erdős Problems #963",
+          "reference_section": "Problem #963 statement (dissociated subsets f(n) >= floor(log_2 n))",
+          "relation_to_problem": "Ambient open problem for prob_bbff1f8205; clm_400b088b15 supplies an elementary enumeration-free norm bound <= 150 for an auxiliary witness-row reduction without advancing the general bound on f(n).",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

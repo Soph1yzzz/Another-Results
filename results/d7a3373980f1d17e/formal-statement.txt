@@ -1,0 +1,42 @@
+theorem Odd33Int120Bridge.main :
+    (∀ (b : ℕ),
+      (∀ X : Finset ℤ, X.card = b →
+        ∃ U ⊆ X, U.card = 7 ∧
+          (∀ A ⊆ U, ∀ B ⊆ U, A.card = B.card → A.sum id = B.sum id → A = B) ∧
+          (∀ W ⊆ U, W.card = 6 → W.sum id ≠ -1)) →
+      ∀ S : Finset ℤ, S.card = b → (∀ x ∈ S, 0 < x ∧ ¬ (2 ∣ x) ∧ ¬ (3 ∣ x)) →
+        ∃ T ⊆ S, T.card = 7 ∧ (∀ A ⊆ T, ∀ B ⊆ T, A.sum id = B.sum id → A = B)) ∧
+    (∀ (k a b m u : ℕ), 1 ≤ a → 1 ≤ b →
+      (∀ S : Finset ℤ, S.card = a → (∀ x ∈ S, 0 < x ∧ ¬ (2 ∣ x)) →
+        ∃ T ⊆ S, T.card = k ∧ (∀ A ⊆ T, ∀ B ⊆ T, A.sum id = B.sum id → A = B)) →
+      (∀ S : Finset ℤ, S.card = b → (∀ x ∈ S, 0 < x ∧ ¬ (2 ∣ x) ∧ ¬ (3 ∣ x)) →
+        ∃ T ⊆ S, T.card = k + 1 ∧ (∀ A ⊆ T, ∀ B ⊆ T, A.sum id = B.sum id → A = B)) →
+      (∀ M U : Finset ℤ, M.card = m → U.card = u →
+        (∀ x ∈ M, 0 < x ∧ ¬ (2 ∣ x) ∧ 3 ∣ x) →
+        (∀ x ∈ U, 0 < x ∧ ¬ (2 ∣ x) ∧ ¬ (3 ∣ x)) →
+        ∃ T ⊆ M ∪ U, T.card = k + 1 ∧ (∀ A ⊆ T, ∀ B ⊆ T, A.sum id = B.sum id → A = B)) →
+      ∀ S : Finset ℤ, S.card = max (a + u - 1) (b + m - 1) → (∀ x ∈ S, 0 < x ∧ ¬ (2 ∣ x)) →
+        ∃ T ⊆ S, T.card = k + 1 ∧ (∀ A ⊆ T, ∀ B ⊆ T, A.sum id = B.sum id → A = B)) ∧
+    (∀ (m k : ℕ), 1 ≤ m →
+      (∀ S : Finset ℤ, S.card = m → (∀ x ∈ S, 0 < x) →
+        ∃ T ⊆ S, T.card = k ∧ (∀ A ⊆ T, ∀ B ⊆ T, A.sum id = B.sum id → A = B)) →
+      ∀ S : Finset ℤ, S.card = 2 * m →
+        ∃ T ⊆ S, T.card = k ∧ (∀ A ⊆ T, ∀ B ⊆ T, A.sum id = B.sum id → A = B)) ∧
+    (∀ (hOdd15 : ∀ S : Finset ℤ, S.card = 15 → (∀ x ∈ S, 0 < x ∧ ¬ (2 ∣ x)) →
+        ∃ T ⊆ S, T.card = 6 ∧ (∀ A ⊆ T, ∀ B ⊆ T, A.sum id = B.sum id → A = B))
+      (hAF7_24 : ∀ X : Finset ℤ, X.card = 24 →
+        ∃ U ⊆ X, U.card = 7 ∧
+          (∀ A ⊆ U, ∀ B ⊆ U, A.card = B.card → A.sum id = B.sum id → A = B) ∧
+          (∀ W ⊆ U, W.card = 6 → W.sum id ≠ -1))
+      (hMix1018 : ∀ M U : Finset ℤ, M.card = 10 → U.card = 18 →
+        (∀ x ∈ M, 0 < x ∧ ¬ (2 ∣ x) ∧ 3 ∣ x) →
+        (∀ x ∈ U, 0 < x ∧ ¬ (2 ∣ x) ∧ ¬ (3 ∣ x)) →
+        ∃ T ⊆ M ∪ U, T.card = 7 ∧ (∀ A ⊆ T, ∀ B ⊆ T, A.sum id = B.sum id → A = B))
+      (hPos14 : ∀ S : Finset ℤ, S.card = 14 → (∀ x ∈ S, 0 < x) →
+        ∃ T ⊆ S, T.card = 5 ∧ (∀ A ⊆ T, ∀ B ⊆ T, A.sum id = B.sum id → A = B)),
+      (∀ S : Finset ℤ, S.card = 33 → (∀ x ∈ S, 0 < x ∧ ¬ (2 ∣ x)) →
+        ∃ T ⊆ S, T.card = 7 ∧ (∀ A ⊆ T, ∀ B ⊆ T, A.sum id = B.sum id → A = B)) ∧
+      (∀ S : Finset ℤ, S.card = 60 → (∀ x ∈ S, 0 < x) →
+        ∃ T ⊆ S, T.card = 7 ∧ (∀ A ⊆ T, ∀ B ⊆ T, A.sum id = B.sum id → A = B)) ∧
+      (∀ S : Finset ℤ, S.card = 120 →
+        ∃ T ⊆ S, T.card = 7 ∧ (∀ A ⊆ T, ∀ B ⊆ T, A.sum id = B.sum id → A = B)))

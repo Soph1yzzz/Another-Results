@@ -1,0 +1,44 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Known maximal ternary representation and odd parity restrictions; public odd-layer reduction. Existing hub triple support count for descending greedy.",
+      "classification": "UNCERTAIN",
+      "delta": "Combines rejection support classification and triple count to show |B|=5 whenever |P|≥19 and a descending basis has at most five points, before chamber saturation.",
+      "limitations": "Conditional on descending representation hypothesis; not full odd19 or n64, novelty cannot be certified from search.",
+      "literature": [
+        {
+          "checked_scope": "Search-indexed theorem context and lemma statement: maximal dissociated set spans ambient set in signed cube.",
+          "citation": "On Unique Sums in Abelian Groups, Combinatorica (2023), Lemma 3",
+          "reference_section": "Additive dimension and maximal dissociated subset span",
+          "relation_to_problem": "Standard underlying maximal dissociation concept; does not identify exact ordered greedy Lean statement as new.",
+          "url": "https://link.springer.com/article/10.1007/s00493-023-00069-w"
+        },
+        {
+          "checked_scope": "Indexed text explicitly states a maximal dissociated set spans A and adding an element outside signed sumset preserves dissociation.",
+          "citation": "Wolfram MathWorld, Dissociated Set (citing Tao and Vu 2006)",
+          "reference_section": "Maximal dissociated sets and signed span",
+          "relation_to_problem": "Contrapositive is the standard signed representation step.",
+          "url": "https://mathworld.wolfram.com/DissociatedSet.html"
+        }
+      ]
+    },
+    {
+      "baseline": "Known ternary maximal basis span and parity elimination of even/odd supports, see problem 963 public proof sketch.",
+      "classification": "UNCERTAIN",
+      "delta": "Specific descending basis adapter: for |B|≤4, every rejection is triple-supported, at most one qualifying magnitude per triple. Thus |P|≤8, stronger threshold than 19, and |B|=5 under stated hypotheses.",
+      "limitations": "Elementary conditional bridge; no exact prior statement found, no unconditional 19-element dissociation conclusion or world-first claim.",
+      "literature": [
+        {
+          "checked_scope": "Indexed proof sketch states odd-support relations excluded by parity and proposed bound |O|≤2^(d(O)-1); does not contain the exact basis-cardinality adapter in the retrieved excerpt.",
+          "citation": "Erdős Problems AI, Dissociated subsets: current argument (Problem 963)",
+          "reference_section": "Odd support parity and reduction to positive odd sets",
+          "relation_to_problem": "Same underlying parity argument. Claim restricts all outside representations to strictly larger basis elements; then support size at most four allows only triple supports, each yielding at most one qualifying value.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

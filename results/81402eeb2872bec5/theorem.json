@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Distinct real numbers, subset sums including empty sum\",\"Computer-assisted proof: exact finite enumeration, source and output supplied\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every set of 14 distinct positive real numbers contains a dissociated 5-subset. Consequently every set of 28 distinct real numbers contains one, and the threshold 28 is sharp. This proves the original conjecture for n=32..63, not for arbitrary n. Independent exact C++ enumeration confirms the finite reduction; cross-family lane review and formal certification remain pending.",
+  "title": "Independent 144-domain computer-assisted proof candidate: exact 28-real threshold for dissociated 5-subset"
+}

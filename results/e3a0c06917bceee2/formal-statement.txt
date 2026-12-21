@@ -1,0 +1,8 @@
+theorem odd19_each_triple_bound (a b c d e : ℤ) (P X3 X5 : Finset ℤ)
+    (ha : 0<a) (hab : a<b) (hbc : b<c) (hcd : c<d) (hde : d<e)
+    (hc : 19 ≤ P.card)
+    (hcover : P ⊆ ({a,b,c,d,e} : Finset ℤ) ∪ X3 ∪ X5)
+    (h3 : ∀ x∈X3, ∃ u v w s t r : ℤ, u∈({a,b,c,d,e} : Finset ℤ) ∧ v∈({a,b,c,d,e} : Finset ℤ) ∧ w∈({a,b,c,d,e} : Finset ℤ) ∧
+        0<x ∧ x<u ∧ u<v ∧ v<w ∧ (s = -1 ∨ s = 1) ∧ (t = -1 ∨ t = 1) ∧ (r = -1 ∨ r = 1) ∧ x=s*u+t*v+r*w)
+    (h5 : ∀ x∈X5, ∃ z ∈ ([(-a) + (-b) + (-c) + (-d) + (-e), a + (-b) + (-c) + (-d) + (-e), (-a) + b + (-c) + (-d) + (-e), (-a) + (-b) + c + (-d) + (-e), (-a) + (-b) + (-c) + d + (-e), (-a) + (-b) + (-c) + (-d) + e, a + b + (-c) + (-d) + (-e), a + (-b) + c + (-d) + (-e), a + (-b) + (-c) + d + (-e), a + (-b) + (-c) + (-d) + e, (-a) + b + c + (-d) + (-e), (-a) + b + (-c) + d + (-e), (-a) + b + (-c) + (-d) + e, (-a) + (-b) + c + d + (-e), (-a) + (-b) + c + (-d) + e, (-a) + (-b) + (-c) + d + e] : List ℤ), -a < z ∧ z < a ∧ x = |z|) :
+    ∀ p ∈ ([(|a+b-c|,a),(|a+b-d|,a),(|a+b-e|,a),(|a+c-d|,a),(|a+c-e|,a),(|a+d-e|,a),(|b+c-d|,b),(|b+c-e|,b),(|b+d-e|,b),(|c+d-e|,c)] : List (ℤ × ℤ)), 0 < p.1 ∧ p.1 < p.2

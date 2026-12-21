@@ -1,0 +1,95 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Original #963 remains open in general. Public research notes report n≤63 by valuation-layer methods; internal independently audited 14 positive / 28 arbitrary threshold candidate relies on real-to-integer reduction and finite enumeration.",
+      "classification": "UNCERTAIN",
+      "delta": "Kernel verified conditional reduction: eight positive odd integers imply a dissociated quintuple => every 28 distinct reals admits a dissociated quintuple. Real-to-integer rational realization, parity descent, sign lift. No unconditional threshold claim.",
+      "limitations": "Only Lean formal statement and independent alignment verified; external priority and novelty not established. The full conjecture remains open. No claim to have originated the mathematical bound; preflight literature and internal proof precede formalization.",
+      "literature": [
+        {
+          "checked_scope": "Exact universal real finite-set dissociated-subset inequality, greedy log_3 bound, current OPEN listing.",
+          "citation": "P. Erdős, Extremal problems in number theory (1965), p.188; T. F. Bloom, Erdős Problem #963",
+          "reference_section": "Statement and remarks",
+          "relation_to_problem": "Original problem; finite n=32 only; not novelty claim.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Reports n≤63 proof via valuations and odd dimension-four bound, and explicitly leaves arbitrary n open; no claim that it proves exact positive threshold 14. Earlier internal C++ proof gives 14/28 candidate.",
+          "citation": "Erdosproblems.ai, Dissociated subsets: current argument (research notes, not peer reviewed)",
+          "reference_section": "Small cases (valuation-layer argument), current gap",
+          "relation_to_problem": "External overlapping finite n32 scope; formalization is verification, not claimed new solution. Alternative elementary route may be more tractable than 144-domain.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős Problem #963 (Erdős 1965, p. 188) remains open in general. The 2-adic parity-layer reduction, rational linear-map transfer from R to Z, and sign lifting from positive magnitudes to arbitrary real Finsets are standard reduction steps already used in public research notes and earlier internal hub archives for n=32 / exact28.",
+      "classification": "UNCERTAIN",
+      "delta": "Provides a self-contained Lean 4 kernel formalization (real28_distinct_subset_sums_conditional) showing that every 28 distinct real numbers contain a dissociated 5-subset conditionally on the 8-odd-integer hypothesis (E_5 <= 8), reusing the formally verified 7-positive-integer quadruple lemma. This is a conditional formalization step rather than an unconditional proof of exact28 or a new mathematical discovery.",
+      "limitations": "Conditional on the unformalized 8-odd-integer hypothesis hodd8 (E_5 <= 8); does not unconditionally certify f(28) >= 5 or establish external priority of the 2-adic/rational transfer, so novelty classification is UNCERTAIN consistent with the author's report.",
+      "literature": [
+        {
+          "checked_scope": "Checked statement of Erdős Problem #963 (asymptotic estimate of f(n) and whether f(n) >= floor(log_2 n) for every finite set A of n real numbers), noted open status in Formal Conjectures, greedy log_3 lower bound, and classical example a_i = i in Erdős [Er65, p. 188]. Verified no Lean formalization of the 27-element real sharpness witness W27 is recorded there.",
+          "citation": "P. Erdős, Extremal problems in number theory (1965), p. 188; Erdős Problem #963 summary and Formal Conjectures record (erdosproblemaday.com/problem/963)",
+          "reference_section": "Problem #963 statement, remarks, and Formal Conjectures status",
+          "relation_to_problem": "Authoritative statement and open status of Erdős Problem #963; confirms that the general problem remains open and that the finite sharpness witness W27 (card 27, no dissociated 5-subset) is a lower-bound sharpness formalization for the n=32 threshold rather than a general resolution.",
+          "url": "https://erdosproblemaday.com/problem/963"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős (1965, p. 188) posed Problem #963 and Formal Conjectures (963.lean) tracks the problem and small-n bounds. The conditional parity-splitting reduction g+(5) <= g+(4) + e+(5) <= 6 + 7 = 13 (so 14 positives / 28 reals suffice once E5 <= 8, i.e., every 8 positive odd integers contain a dissociated 5-subset) together with the standard Hamel-basis real-to-integer transfer and sign lifting are well-known elementary reductions already established in prior work and internal archives on Erdős #963.",
+      "classification": "KNOWN",
+      "delta": "No new mathematical theorem beyond a self-contained Lean 4 kernel formalization (real28_distinct_subset_sums_conditional) of the known conditional reduction from the 8-odd-integer quintuple hypothesis (Odd8Hyp) and positive7_dissociated4 to f(28) >= 5. The odd-layer bound E5 <= 8 itself is left as an explicit hypothesis.",
+      "limitations": "Conditional on the unformalized 8-odd-integer quintuple lemma Odd8Hyp; does not unconditionally certify f(28) >= 5 or address general Erdős #963. Literature check covers Erdős (1965) and Formal Conjectures 963.lean.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős #963 problem statement in [Er65, p. 188] (as cited in Formal Conjectures and Erdos Problem a Day) defining f(n) and the conjecture f(n) >= floor(log_2 n).",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math., Vol. VIII (1965), 181-189 (p. 188)",
+          "reference_section": "p. 188 (dissociated subsets of n real numbers, f(n) >= floor(log_2 n))",
+          "relation_to_problem": "Original source of Erdős Problem #963; clm_f599b2c0ac formalizes the finite case n=32 (f(32) >= 5).",
+          "url": "https://www.renyi.hu/~p_erdos/1965-02.pdf"
+        },
+        {
+          "checked_scope": "Checked Formal Conjectures 963.lean formalization of Erdős Problem #963 (def f, theorem le_f, greedy variant) and open status for general n; note that finite cases up to n=32/64 have been addressed in 2026 preprints and internal hub archives.",
+          "citation": "Google DeepMind Formal Conjectures, FormalConjectures/ErdosProblems/963.lean (2026)",
+          "reference_section": "FormalConjectures/ErdosProblems/963.lean (def f, theorem le_f)",
+          "relation_to_problem": "Formal reference statement for Erdős Problem #963; clm_f599b2c0ac provides a Lean formalization of the finite case n=32 (f(32) >= 5) using the parity-layer route without claiming new mathematical discovery.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/963.lean"
+        }
+      ]
+    },
+    {
+      "baseline": "EulerSolve Oct 15 exact values through n27; n32 first logarithmic target; Plasma wiki states 32→5 via parity. Arevalo reports seven-positive→4. No matching exact real28 conditional formulation located in public search.",
+      "classification": "UNCERTAIN",
+      "delta": "Modular Lean transfer makes sharpened real28 conclusion depend only on odd8→5, by positive7→4 and real transport. Useful formal bridge, not itself unconditional exact28 proof.",
+      "limitations": "External search not exhaustive; odd8 is explicit hypothesis and lower sharp27 witness is separate. No new theorem priority assertion.",
+      "literature": [
+        {
+          "checked_scope": "Exact result every seven positive reals contain dissociated 4, by two exact computer-assisted methods; directly implies integer variant.",
+          "citation": "Every Seven Positive Reals Contain a Dissociated Four-Element Subset (EulerSolve, October 15 2026, DOI 10.5281/zenodo.23396928)",
+          "reference_section": "Abstract and scope",
+          "relation_to_problem": "Same stronger statement, prior art.",
+          "url": "https://eulersolve.org/papers/ep-963/"
+        },
+        {
+          "checked_scope": "Page explicitly reports every real set of 32 elements contains dissociated five-subset, pending Plasma claim, and logarithmic inequality through 63; not settled by peer-reviewed publication.",
+          "citation": "Plasma AI, Erdős Problems wiki #963, accessed 2026-12-10",
+          "reference_section": "Known Results / discussion of finite positive threshold through n≤63",
+          "relation_to_problem": "Same mathematical finite target; current artifact is formal realization of known parity proof, not claim of priority.",
+          "url": "https://erdosproblems.ai/wiki/problems/number_theory/E0963"
+        },
+        {
+          "checked_scope": "Proof sketch states F(k)≤2^(k−1) through k4 and G(k)≤2^k−1 through k3; notes full small-case argument and residue-fiber bounds. Public prior argument, not peer-reviewed.",
+          "citation": "Plasma AI, Dissociated subsets: current argument, research proof sketch for #963 (2026).",
+          "reference_section": "Small-case parity-layer proof and positive-odd/positive-real bounds",
+          "relation_to_problem": "Underlying parity-layer method and public prior art, same mathematical content rather than new numerical theorem.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

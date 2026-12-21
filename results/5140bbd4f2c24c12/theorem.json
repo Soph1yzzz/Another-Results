@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "List subset sums are formed with multiplicity by successive doubling from [0]. In the specified nine multiples and nineteen nonmultiples every seven-subselection using at least four multiples has repeated subset sums. For each of five explicit positive odd nine-label rows, no six is dissociated, some five is dissociated, and for every positive even integer d the prescribed table contains d if and only if all dissociated fives have two subset sums differing by d. The first two tables exhibit 25 common differences and the last three contain all positive even differences through 46. These are concrete lower witnesses and exact per-row spectra, not a classification or a universal upper theorem.",
+  "title": "Lean: 9+19 composition obstruction and exact common difference spectra on the five disjoint nine-label endpoint examples"
+}

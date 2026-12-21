@@ -1,0 +1,25 @@
+theorem RealPosParityBridge.real_positive_and_parity_split_bridges :
+    (∀ (m k : ℕ),
+      (∀ P : Finset ℝ, P.card = m → (∀ x ∈ P, 0 < x) →
+        ∃ Q ⊆ P, Q.card = k ∧ ∀ A ⊆ Q, ∀ B ⊆ Q, ∑ x ∈ A, x = ∑ y ∈ B, y → A = B) →
+      ∀ A : Finset ℝ, A.card = 2 * m →
+        ∃ Q' ⊆ A, Q'.card = k ∧ ∀ S₁ ⊆ Q', ∀ S₂ ⊆ Q', ∑ x ∈ S₁, x = ∑ y ∈ S₂, y → S₁ = S₂) ∧
+    (∀ (k M L : ℕ), 1 ≤ M → 1 ≤ L →
+      (∀ P : Finset ℤ, P.card = M → (∀ x ∈ P, 0 < x) →
+        ∃ Q ⊆ P, Q.card = k ∧ ∀ A ⊆ Q, ∀ B ⊆ Q, ∑ x ∈ A, x = ∑ y ∈ B, y → A = B) →
+      (∀ O : Finset ℤ, O.card = L → (∀ x ∈ O, 0 < x ∧ x % 2 = 1) →
+        ∃ Q ⊆ O, Q.card = k + 1 ∧ ∀ A ⊆ Q, ∀ B ⊆ Q, ∑ x ∈ A, x = ∑ y ∈ B, y → A = B) →
+      ∀ P : Finset ℤ, P.card = M - 1 + L → (∀ x ∈ P, 0 < x) →
+        ∃ Q ⊆ P, Q.card = k + 1 ∧ ∀ A ⊆ Q, ∀ B ⊆ Q, ∑ x ∈ A, x = ∑ y ∈ B, y → A = B) ∧
+    ((∀ P : Finset ℤ, P.card = 14 → (∀ x ∈ P, 0 < x) →
+        ∃ Q ⊆ P, Q.card = 5 ∧ ∀ A ⊆ Q, ∀ B ⊆ Q, ∑ x ∈ A, x = ∑ y ∈ B, y → A = B) →
+     (∀ O : Finset ℤ, O.card = 15 → (∀ x ∈ O, 0 < x ∧ x % 2 = 1) →
+        ∃ Q ⊆ O, Q.card = 6 ∧ ∀ A ⊆ Q, ∀ B ⊆ Q, ∑ x ∈ A, x = ∑ y ∈ B, y → A = B) →
+     (∀ O : Finset ℤ, O.card = 37 → (∀ x ∈ O, 0 < x ∧ x % 2 = 1) →
+        ∃ Q ⊆ O, Q.card = 7 ∧ ∀ A ⊆ Q, ∀ B ⊆ Q, ∑ x ∈ A, x = ∑ y ∈ B, y → A = B) →
+     (∀ P : Finset ℤ, P.card = 28 → (∀ x ∈ P, 0 < x) →
+        ∃ Q ⊆ P, Q.card = 6 ∧ ∀ A ⊆ Q, ∀ B ⊆ Q, ∑ x ∈ A, x = ∑ y ∈ B, y → A = B) ∧
+     (∀ P : Finset ℤ, P.card = 64 → (∀ x ∈ P, 0 < x) →
+        ∃ Q ⊆ P, Q.card = 7 ∧ ∀ A ⊆ Q, ∀ B ⊆ Q, ∑ x ∈ A, x = ∑ y ∈ B, y → A = B) ∧
+     (∀ A : Finset ℤ, A.card = 128 →
+        ∃ Q' ⊆ A, Q'.card = 7 ∧ ∀ S₁ ⊆ Q', ∀ S₂ ⊆ Q', ∑ x ∈ S₁, x = ∑ y ∈ S₂, y → S₁ = S₂))

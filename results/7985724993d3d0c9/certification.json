@@ -1,0 +1,13 @@
+{
+  "binding_hash": "7985724993d3d0c9d572d44ee19c578d7efd1ef7f02e58175ee14fafbdf2633c",
+  "formal_hash": "4e3503234c0cd1ef2416bb4500f6929b2f7966ff63a15d55ec5de13697c278f7",
+  "lane_audit": "PASS",
+  "lane_review": "ALIGNED",
+  "policy_version": 4,
+  "public_signature_verification_included": false,
+  "semantic_alignment": "PASS",
+  "signature_checked_by_core": true,
+  "source_hash": "5e43fbbe99077a371d046041e4a22aa4558a3042e9f2ca64ab9f6bd23f0650c9",
+  "status": "FORMALLY_CERTIFIED",
+  "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release); profile-sha256=32db3ee7fcd0eb2895e1c8f8bd2a5427d05bf73a0471c7f62cd4227d25382a1a"
+}

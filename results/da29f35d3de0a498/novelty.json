@@ -1,0 +1,72 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public #963 work includes ternary spanning, integer realization, parity and convex support approaches, and standard Hadamard inequalities are classical. Our own already archived computational norm²≤140 theorem is the immediate predecessor; later norm²≤126 candidate is numerically stronger.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact pure-kernel finite arithmetic assertion for sorted primitive six magnitudes ≤6 with even total and explicit N≤H support inequality; independently closes all order cases and reproduces the norm²≤140 threshold. Novelty, if any, concerns formal certification of this specific support arithmetic, not the bound relative to the live internal norm126 result.",
+      "limitations": "Does not establish N≤H analytically, existence/coverage of full witnesses, primitive cofactor quotient, conditional height bound by itself, or n128. The theorem is a finite conditional inequality; public literature search not exhaustive.",
+      "literature": [
+        {
+          "checked_scope": "Public indexed proof sketch: integer model preserving ternary relations, positivity and rational relations; no exact norm-140 primitive six-coordinate witness certificate located in retrieved material.",
+          "citation": "Erdős Problems collaborative wiki, Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "Proved reductions and proof sketch",
+          "relation_to_problem": "Related reductions, not proof of the specific conditional cutoff.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Integer reduction and bounded-ratio/odd bounds; binary residue trees and notes on tiers.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound, Erdős Problems research index",
+          "reference_section": "Target; What is established; The route",
+          "relation_to_problem": "No exact bounded normalized-height61 Mixed8+22 theorem or residue-3 affine repair enumeration in this page; bounded ratio hypothesis differs from max primitive height.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Odd arithmetic progressions and concrete finite pivot/graded/lattice certificate tests; checks restricted to explicit finite sets and not proofs of #963.",
+          "citation": "Erdős Problems research wiki, Sharp dissociated-subset bound: Evidence (updated Oct 15)",
+          "reference_section": "Lines 31–48, exact integer certificates and stated limitations",
+          "relation_to_problem": "Concrete exact arithmetic finite-search baseline, but no 33-odd primitive full-witness norm126 two-type classification or slope closure stated.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/evidence"
+        },
+        {
+          "checked_scope": "Ternary span for maximal dissociated bases, log3 bound, comparison of maximal bases in fixed sets. No explicit 56-form ordered 6-basis omission graph bound in these results.",
+          "citation": "Lev and Yuster, On the size of dissociated bases (arXiv:1005.0155), source note for Erdős #963",
+          "reference_section": "Main results, relevance and limitation (lines 35–46, 66–74)",
+          "relation_to_problem": "Known foundational ternary-span/greedy reduction. Does not establish the specialized rank-zero finite arithmetic bound.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/source_notes/lev_yuster_2010_size_dissociated_bases"
+        }
+      ]
+    },
+    {
+      "baseline": "Public #963 materials establish generic greedy and parity/intrinsic-rank reductions; determinant/Hadamard primitive cofactor bounds and finite exact checking are standard. The primitive-order note provides concrete compression obstructions, not the exact six-variable support inequality. No matching literal sorted-sextuple test found in targeted sources.",
+      "classification": "UNCERTAIN",
+      "delta": "Independent exhaustive enumeration of sorted 0..6 sextuples with gcd one and even total gives exactly 376, of which 353 satisfy H. Maximum squared norm 140, attained by [2,5,5,5,5,6] and [3,3,5,5,6,6]. Exact isolated arithmetic sublemma, not the analytic H reduction or improved parent bound. A closed Lean proof is valuable evidence for a finite check, but not by itself a new mathematical result in the broader problem.",
+      "limitations": "Search limited to directly relevant sources and queries; no definitive priority claim. This formal target is conditional on the literal H inequality, and does not imply all witnesses satisfy H; the stronger internal norm126 reduction has additional premises.",
+      "literature": [
+        {
+          "checked_scope": "Rank-one short-presentation finite height bound d(d+1)^(d−1)(d−1)^((d−1)/2), primitive cofactor vector using ternary generation, Hadamard. Example d=5 ≤103680. No dimension-six special 140 or 62076 bound.",
+          "citation": "A finite height bound for rank-one short presentations, erdosproblems.ai, updated Sep 19",
+          "reference_section": "Equation (1), proof via maximal-minor cofactor and Hadamard; lines 29–52",
+          "relation_to_problem": "Direct prior art for general finite height method and primitive cofactor proof; novelty cannot include those. Candidate refines six-dimensional row norm through finite sorted magnitude certificate and small independent pair rows.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/short_relation_height"
+        },
+        {
+          "checked_scope": "Explicit current bounds U_5=42, U_6=104, f(86)≥6 and f(210)≥7; earlier f(96)≥6 only. Two odd congruence classes give odd d≤6 bound 62.",
+          "citation": "One more dimension in the unit-congruence bound, erdosproblems.ai research note, accessed 2026-12-14",
+          "reference_section": "Sharpening by the new affine theorem and current recursion, table U_d; lines 125–145",
+          "relation_to_problem": "Direct explicit numerical baseline; Odd28/Positive48/Real96 candidate materially improves these bounds if correct. Does not establish f(96)≥7.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        },
+        {
+          "checked_scope": "Read unit suffix compression, primitive rank-one odd-order splitting obstruction, and initial interval failure with exact finite examples.",
+          "citation": "Erdős Problems AI, Exact limits of order and primitive-kernel reductions, research note for #963, accessed 2026-12-14.",
+          "reference_section": "Odd ordered splitting fails in the primitive rank-one regime; full compression fails.",
+          "relation_to_problem": "Relevant caution about ordered and primitive-kernel reductions, but not the specific 6-dimensional sorted support inequality or norm140 arithmetic.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/primitive_order_obstructions"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

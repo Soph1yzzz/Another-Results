@@ -1,0 +1,46 @@
+import json,gzip,itertools,math
+q=json.load(gzip.open('odd19_certificate.json.gz','rt'))
+S=next(n['clause'] for R,n in q['nodes'] if not R)
+C=q['columns']; D=set(map(tuple,q['forbidden']))
+expected=list(map(tuple,dict((tuple(s),r) for s,r in q['clauses'])[tuple(S)]))
+def prim(w):
+ g=math.gcd(*w)
+ if not g:return tuple(w)
+ if next(x for x in w if x)<0:g=-g
+ return tuple(x//g for x in w)
+rows=sorted({prim([sum(t[j]*C[S[j]][i] for j in range(6)) for i in range(5)]) for t in itertools.product([-1,0,1],repeat=6) if sum(x!=0 for x in t) in (4,6)})
+def tag(w):
+ if sum(w)%2:return 'parity'
+ # q['forbidden'] includes strict rows; those were not excluded in producer clause filter unless D.
+ if w in expected:return 'valid'
+ suff=[sum(w[i:]) for i in range(5)]
+ if not min(suff)<0<max(suff):return 'sign'
+ assert w in D
+ return 'forbidden'
+assert all(any(w) for w in rows)
+F=[w for w in rows if tag(w)=='forbidden']
+def dot(w):return '('+' + '.join(f'({v})*{x}' for v,x in zip(w,'abcde') if v)+')'
+def eq(w):return dot(w)+' = 0'
+def disj(ws):return ' ∨ '.join('('+eq(w)+')' for w in ws)
+def inject(i,n):
+ return 'Or.inr ('*i+('Or.inl h' if i<n-1 else 'h')+')'*i
+head='theorem odd19_root_row_filter (a b c d e : Int)\n'
+order=['0 < a','a < b','b < c','c < d','d < e']
+odd=[f'{v} % 2 = 1' for v in 'abcde']
+head+='\n'.join(f'    (ho{i} : {x})' for i,x in enumerate(order))+'\n'
+head+='\n'.join(f'    (hp{i} : {x})' for i,x in enumerate(odd))+'\n'
+head+='\n'.join(f'    (hn{i} : {dot(w)} ≠ 0)' for i,w in enumerate(F))+'\n'
+head+='    (hraw : '+disj(rows)+') :\n    '+disj(expected)
+# Avoid passing unused hypotheses to omega by clearing them in each case.
+src=['import Std','',head+' := by','  rcases hraw with '+' | '.join(['h']*len(rows))]
+for w in rows:
+ t=tag(w)
+ if t=='valid': src.append('  · exact '+inject(expected.index(w),len(expected)))
+ elif t=='forbidden':src.append('  · exact False.elim (hn'+str(F.index(w))+' h)')
+ else:
+  clear=[f'hn{i}' for i in range(len(F))]+([f'ho{i}' for i in range(5)] if t=='parity' else [f'hp{i}' for i in range(5)])
+  src+=['  · exfalso','    clear '+' '.join(clear),'    omega']
+open('odd19_root_filter.lean','w').write('\n'.join(src)+'\n')
+open('odd19_root_filter.stmt','w').write(head)
+from collections import Counter
+print('root',S,'rows',len(rows),Counter(map(tag,rows)),'forbidden hypotheses',len(F))

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Given the positive odd-eight integer dissociation lemma (separately kernel verified in art_5223424e05), prove the conjunction: positive 14-set upper bound, real 28-set upper bound, and a sharp real 27-element counterexample. This is a resource-bounded modular formalization, not an unconditional new mathematical result.",
+  "title": "Modular exact-28 theorem conditional on positive odd-eight lemma"
+}

@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Standard reverse unit propagation adds implied clauses; explicit hint checking is LRAT/GRIT. Cruz-Filipe et al. CADE 2017 certified checkers and Lean standard library LRAT check_sound establish more general variants.",
+      "classification": "KNOWN",
+      "delta": "Small independent generic Lean formalization using foldr and explicit literals, signed ev_183c3505bda0, helpful to decagon certificate reconstruction, but not new mathematical content.",
+      "limitations": "Single-clause hinted implication, not indexed full-certificate efficient implementation or exact decagon theorem. No novel claim; not a substitute for exact target verification.",
+      "literature": [
+        {
+          "checked_scope": "LRAT format explicit unit propagation hints and certified checker implementations Coq/ACL2; soundness of hinted clausal proof validation well known.",
+          "citation": "Cruz-Filipe, Heule, Hunt, Kaufmann, Schneider-Kamp, Efficient Certified RAT Verification, CADE 2017, arXiv:1612.02353",
+          "reference_section": "Abstract, introduction and clausal proof validation",
+          "relation_to_problem": "Generic RUP checker is a restricted known proof-rule implementation, not new mathematics. Decagon certificate may benefit.",
+          "url": "https://arxiv.org/abs/1612.02353"
+        },
+        {
+          "checked_scope": "Verified LRAT unsat checker in Lean standard library, theorem check_sound. More general than our one-clause RUP checked implication.",
+          "citation": "Lean standard library documentation: Std.Tactic.BVDecide.LRAT.Checker",
+          "reference_section": "check and check_sound declarations",
+          "relation_to_problem": "Prior formal implementation; policy denies bv_decide in this hub; no use made of forbidden tactics, own generic RUP rule is known.",
+          "url": "https://lean-lang.org/doc/api/Std/Tactic/BVDecide/LRAT/Checker.html"
+        }
+      ]
+    },
+    {
+      "baseline": "RUP soundness, i.e. unit propagation contradiction on F plus negated target establishes target entailment, is a well-established result in DRUP/DRAT/LRAT proof checking. Propositional Proof Skeletons (TACAS 2023) states explicitly; Lean Std provides verified LRAT check_sound.",
+      "classification": "KNOWN",
+      "delta": "Self-contained Lean list-fold implementation of soundness for explicit antecedents and conflict, useful for local certificate integration; mathematical theorem is standard. No new result on #982 or new generic proof-system theory.",
+      "limitations": "No equivalence to full LRAT or proof of completeness claimed; implementation-specific theorem not located verbatim, but underlying soundness already known.",
+      "literature": [
+        {
+          "checked_scope": "RUP clause implied by input formula when unit propagation under target negation produces conflict; verified checkers with hints.",
+          "citation": "Reeves et al., Propositional Proof Skeletons (TACAS 2023)",
+          "reference_section": "Definitions of RUP, DRUP, LRAT and soundness",
+          "relation_to_problem": "Exact underlying generic proof checker correctness principle, not decagon-specific.",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-30823-9_17"
+        },
+        {
+          "checked_scope": "Existing Lean formal LRAT checker verifies CNF unsatisfiability upon accepted trace; includes formal soundness.",
+          "citation": "Lean Std.Tactic.BVDecide.LRAT.Checker",
+          "reference_section": "check, check_sound",
+          "relation_to_problem": "Existing formal SAT-certificate checking baseline; separate local RUP checker may be useful under verifier policy but no new mathematical theorem.",
+          "url": "https://lean-lang.org/doc/api/Std/Tactic/BVDecide/LRAT/Checker.html"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

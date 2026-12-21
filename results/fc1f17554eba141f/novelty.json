@@ -1,0 +1,95 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public #963 general problem is open in Bloom's database, and standard Lean omega integer linear arithmetic is documented. Internal original Odd19 rank-tree certificate art_b2ac2f469e already supplies arithmetic contradictions; prior math is not newly established by these translations.",
+      "classification": "UNCERTAIN",
+      "delta": "Six root conditional contradictions from previously archived exact rank certificate. New signed Lean evidence for exact theorem target; only index9 is new coverage relative to subsequently discovered concurrent worker059 signed 0,5,6,8,14,17. No new mathematical theorem or priority asserted.",
+      "limitations": "Conditional arithmetic subtheorem only. No new overall mathematical bound, no full Odd19/n64 formalization or integrated final certification; exact novelty not established by limited public search.",
+      "literature": [
+        {
+          "checked_scope": "Search retrieved omega description for integer/natural linear arithmetic, linearization and disjunction splitting.",
+          "citation": "Lean Reference Manual, Tactic Reference, omega.",
+          "reference_section": "omega tactic",
+          "relation_to_problem": "Standard proof automation used for the existing rank tree; no novel mathematical tactic claimed.",
+          "url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference"
+        },
+        {
+          "checked_scope": "Search retrieved exact general statement, open status, greedy log3 baseline; did not establish priority of specific Odd19 constants.",
+          "citation": "T. F. Bloom, Erdős Problem #963.",
+          "reference_section": "Problem statement, open status and greedy bound",
+          "relation_to_problem": "General context only; current artifacts formalize conditional portions of previously archived internal finite certificate.",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdos Problem #963 asks whether every set of n real numbers contains a dissociated subset of size >= floor(log2 n). Prior published literature establishes the general lower bound floor(log2 n / 2) and computational/casework bounds for small n, with the n=64 (k=6) real case still open in the public Erdos Problems registry and the n=64 odd-layer reduction (Odd19) being an active internal decomposition. No prior published theorem or formal Lean 4 proof establishes the six integer-linear root-branch refutations (Odd19Branch0, 5, 6, 8, 9, 17) extracted from the Odd19 certificate.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "The verified Lean 4 theorem odd19_six_root_branches (ev_0161afa67206, FORMAL_VERIFIED) formally proves in Lean 4 an explicitly conditional conjunction of six integer-linear contradictions (Odd19Branch0, Odd19Branch5, Odd19Branch6, Odd19Branch8, Odd19Branch9, Odd19Branch17) over (a b c d e : Int) under extracted positivity, nonzero, and disjunctive clause hypotheses from the Odd19 certificate (art_b2ac2f469e / checkpoint art_aef9020475). This advances machine-checked verification of six specific root branches within the Odd19 case split without claiming full Odd19 or n=64 resolution.",
+      "limitations": "This theorem is strictly conditional on the extracted branch hypotheses and covers only 6 of the root branches in the Odd19 decomposition. It does not formally derive those hypotheses from an arbitrary 19-element odd set, nor does it cover the remaining root alternatives or resolve the full Odd19 or n=64 (k=6) Erdős #963 problem. Full resolution requires formally verifying all remaining root branches and the bridge from an arbitrary set of 64 reals.",
+      "literature": [
+        {
+          "checked_scope": "Problem statement and known bounds for Erdős Problem #963 on dissociated subsets of real numbers (n=64, k=6 case and general f(n) >= floor(log_2 n)).",
+          "citation": "T. Bloom, Erdős Problem #963 (erdosproblems.com/963), citing P. Erdős (1965), Extremal problems in number theory, p. 188.",
+          "reference_section": "Problem #963 statement and commentary",
+          "relation_to_problem": "Primary problem source establishing the n=64, k=6 case of Erdős #963 as open in published literature without an explicit 19-odd-integer six-root-branch reduction.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Zenodo record 24797574 and erdosproblems.ai wiki notes on Erdős #963 odd-layer reductions and Lean 4 formalizations for k=6.",
+          "citation": "Erdős Problem #963 research wiki / Zenodo record 24797574 (dissociated subsets and parity-splitting reductions).",
+          "reference_section": "Known partial bounds and parity-splitting reductions for k=6",
+          "relation_to_problem": "Checks whether the exact six-root-branch case split for 19 positive odd integers (odd19_six_root_branches) was previously published or formalized.",
+          "url": "https://zenodo.org/records/24797574"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős #963 remains open in catalog; greedy bound and later research wiki parity bounds do not resolve exact 19-odd envelope. The wiki reports odd dimension-five bound 28 and d≤5 real cap 85.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact target is six conditional integer linear-arithmetic root contradictions in art_ce3be93e28, not n64 or odd19 globally. Four inspected sparse branches are direct linear combinations of stated inequalities; remaining branches use explicit disjunctions. No counterpart found in checked sources, but these are auxiliary verification components of an internal existing argument.",
+      "limitations": "Limited public source search; absence of exact intermediate formula or Lean source is not proof of mathematical novelty, and no claim of global solution or publication priority follows.",
+      "literature": [
+        {
+          "checked_scope": "Checked statement, open-status page, existing greedy bound, no exact 6 conditional Odd19 root row contradictions in visible source.",
+          "citation": "T. F. Bloom, Erdős Problem #963; Erdős 1965 p.188",
+          "reference_section": "Problem statement and greedy bound remark",
+          "relation_to_problem": "Exact parent problem baseline; not proof of root-branch novelty.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "The research note gives odd dimension-five ≤28 and real d≤5 ≤85, labels stronger target unresolved, discusses parity and short-presentation rank. It does not show the exact six conditional root lemmas of art_ce3be93e28.",
+          "citation": "Erdős Problems AI research wiki, Dissociated subsets: current argument",
+          "reference_section": "Current argument, lines 95–113 and 241–311; odd-slice bounds, parity fibers",
+          "relation_to_problem": "Useful non-peer-reviewed current research comparison; no priority conclusion.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdos 1965 general greedy log3 bound; established decision procedures for integer affine constraints such as the Omega test.",
+      "classification": "UNCERTAIN",
+      "delta": "The exact conjunction of six conditional integer-linear contradictions (Odd19 roots 0,5,6,8,9,17) is certificate-specific and not found verbatim in public prior literature. Four of these root contradictions are short sums of positive forms; root 9 certificate is larger. This is not an unconditional bound or resolution.",
+      "limitations": "Other internal artifacts overlap roots 0,5,6,8,17; no claim of independent mathematical novelty for these subcases. Public search cannot establish absence; full Odd19 hypothesis derivation and remaining branches still needed.",
+      "literature": [
+        {
+          "checked_scope": "General dissociated-subset problem and greedy log base 3 lower bound; no exact Odd19 root equations or six finite contradictions reported.",
+          "citation": "T. F. Bloom, Erdős Problem 963; Erdős, Extremal problems in number theory (1965), p.188",
+          "reference_section": "Statement and greedy bound",
+          "relation_to_problem": "Baseline for problem, not exact finite rank certificate; catalogue open status does not establish novelty of component.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Generic decidability of linear integer arithmetic; not exact six Odd19 branch statements",
+          "citation": "William Pugh and David Wonnacott, Going beyond Integer Programming with the Omega Test to Eliminate False Data Dependences, 1992",
+          "reference_section": "Omega project integer affine constraints and Presburger formula decision methods",
+          "relation_to_problem": "The tactic used is established methodology, not itself a new mathematical theorem.",
+          "url": "https://www.cs.umd.edu/projects/omega/"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "A nonzero ternary relation on the coordinatewise absolute values of any finite integer tuple yields a nonzero ternary relation on the original signed tuple with identical support. This bridges the absolute greedy-envelope values and raw signed linear-form clauses.",
+  "title": "Absolute-value ternary relation transport preserves exact support"
+}

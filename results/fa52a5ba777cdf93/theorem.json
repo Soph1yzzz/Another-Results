@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For positive distinct additive radius triples {r,s,r+s} and {p,q,p+q} with r<s,p<q, and positive odd center gap g, either some symmetric triple half-radii u,v have no common pair-difference (u≠v,u≠2v,2u≠v) and no intersection between {-u,0,u} and {g-v,g,g+v}, or the radius triples share a member maximal in at least one. This is a local component of the known affine14 proof, not a novel mathematical theorem.",
+  "title": "Formal radius dichotomy for parity-separated affine hexagons (known proof component)"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "A positive rejected integer with ternary representation supported on exactly three strictly larger basis elements admits the increasing signed triple representation required by the verified Odd19 envelope. No parity hypothesis needed once support size is supplied.",
+  "title": "Sorted signed triple extraction from a three-element ternary support"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Explicit conditional root-16 integer-linear contradiction (3a+b+c−e=0), 104 reachable nodes, 59 exact hypotheses. Structure fields replace nested conjunction projections to reduce verifier elaboration overhead. Does not assert full Odd19.",
+  "title": "Odd19 rank certificate root branch 16 with named hypothesis structure"
+}

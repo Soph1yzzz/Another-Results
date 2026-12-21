@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Standard matching/vertex-cover inequality: any vertex cover meets each pairwise disjoint matching edge, hence cardinality of the cover is at least the matching size. Equivalently, an independent set omits at least one endpoint of each matching edge.",
+      "classification": "KNOWN",
+      "delta": "Lean 4 formalization of this elementary statement on finite subsets, reusable when deleted slots and incompatible pairs bound the size of a candidate. The formal artifact has independently passed Lane and signed Lean verification; no mathematical novelty is claimed.",
+      "limitations": "The standard matching inequality is not a classification of the underlying dissociation instances or a proof of #963. Literature check is sufficient to identify known elementary baseline, not exhaustive priority analysis.",
+      "literature": [
+        {
+          "checked_scope": "Stable-set complement is a vertex cover; matching number at most cover number; together yield α(G)+ν(G)≤|V|. Applies to any disjoint-pair omission bound including the concrete seven-pair certificate.",
+          "citation": "A Course in Combinatorial Optimization, §3.1, Matchings, covers, and Gallai’s theorem, equations (1)–(3) and Theorem 3.1 (course text hosted IIT Delhi).",
+          "reference_section": "§3.1 eqs. (1), (3), Theorem 3.1",
+          "relation_to_problem": "Standard known combinatorial argument; the precise rank-two terminal graph depends on earlier internal reductions, not a new theorem of graph matching.",
+          "url": "https://www.cse.iitd.ac.in/~naveen/courses/CSL851/dict.pdf#page=39"
+        },
+        {
+          "checked_scope": "α(G)+τ(G)=|V(G)| established via independent-set complement. Pairwise disjoint edges require separate cover vertices, giving ν≤τ directly.",
+          "citation": "Graph theory notes, University of Manitoba repository, Chapter 5, Lemma 5.5.3.",
+          "reference_section": "Chapter 5, Lemma 5.5.3 and Theorem 5.5.4",
+          "relation_to_problem": "Independent source for standard graph-theoretic cardinality argument, not the problem-specific modular coverage.",
+          "url": "https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/e30d277b-ce98-470c-9f13-131ae385666f/content#page=172"
+        }
+      ]
+    },
+    {
+      "baseline": "Standard finite-set pigeonhole principle: an injection of a finite n-set into another finite set forces cardinality ≥n.",
+      "classification": "KNOWN",
+      "delta": "A Lean rendering of an elementary matching/vertex omission count, not a novel mathematical result.",
+      "limitations": "Concrete enumerations still require proof that actual symbolic pairs are disjoint and incompatible.",
+      "literature": [
+        {
+          "checked_scope": "Finite cardinality inequality for injections in the indexed excerpt.",
+          "citation": "Ted Sundstrom, Mathematical Reasoning: Writing and Proof, §9.1, p.459",
+          "reference_section": "Pigeonhole principle",
+          "relation_to_problem": "Choose a vertex outside S from each disjoint pair, inject into U\\S.",
+          "url": "https://people.math.sc.edu/girardi/m300/book/Sundstrom2-1.pdf#page=477"
+        },
+        {
+          "checked_scope": "The indexed text states non-injectivity of a function from a larger to smaller finite set.",
+          "citation": "Introduction, Oxford mathematics notes, finite sets and cardinality",
+          "reference_section": "Finite cardinality and pigeonhole principle",
+          "relation_to_problem": "Equivalent standard cardinality comparison for the injection constructed in the theorem.",
+          "url": "https://people.maths.ox.ac.uk/hewitt/publications/introduction.pdf#page=24"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For any three distinct sorted indices into the explicit lexicographic list of 56 five-rank subsets of eight, at least one of the thirteen displayed strictly increasing integer eight-point inputs has repeated pair sum in all three patterns.",
+  "title": "No three fixed rank patterns cover thirteen explicit eight-point inputs"
+}

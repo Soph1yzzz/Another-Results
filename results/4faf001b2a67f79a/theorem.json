@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Completely unconditional pure-kernel Lean 4 theorem over Fin r → ℤ and ℤ (standard axioms propext, Classical.choice, Quot.sound only; zero external assumptions, zero native_decide).\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Unconditional pure-kernel Lean 4 formalization of the binary-hyperplane and zero-class rigidity backbone for finite-rank Erdős #963 (as used in the rank >= 4 binary-core reduction): (1) Additive binary-hyperplane extension (appending any outsider u with χ(u) ≡ 1 mod 2 to a dissociated subset T of ker(χ mod 2) preserves dissociation); (2) Multi-step F_2-independent extension (union of any dissociated subset T_0 ⊆ 2ℤ^r with any F_2-linearly independent set V ⊆ ℤ^r is dissociated of size |T_0| + |V|); (3) Exact three-hyperplane codimension-2 identity |S| + 2|C| = |H_1| + |H_2| + |H_3|; (4) Unconditional positive 4-set dissociated triple theorem; (5) Unconditional zero-class bound z <= 3 for any 7-free positive-valued set in ℤ^r containing 4 F_2-independent vectors.",
+  "title": "Lean 4 Pure-Kernel Unconditional Binary-Hyperplane Core, Codimension-2 Identity, and Zero-Class Bound (z <= 3)"
+}

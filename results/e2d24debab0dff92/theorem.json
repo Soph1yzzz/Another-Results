@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For finite P of distinct integers in [m,M], m>0, t≥2, q>0, IsCoprime a q, q divides x-a for all x in P, let L=floor((t-q)/2). If L>0 assume LM≤(L+q)m. If |P|>2^(t−2), P has a t-element subset with pairwise distinct subset sums. Explicit bounds m,M give the original min/max formulation by taking actual extrema.",
+  "title": "Direct all-parameter residue interval dissociation theorem in Lean"
+}

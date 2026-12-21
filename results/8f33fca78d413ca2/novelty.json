@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Standard maximal dissociated signed-span lemma and ordered greedy scan; exact strict-larger support formulation is a direct routine refinement.",
+      "classification": "UNCERTAIN",
+      "delta": "Machine-checked composed theorem combines two already signed component proofs, now with coefficients defined on the entire B and zero outside strict-larger support. Independent aligned.",
+      "limitations": "No claim of novel mathematical theorem; restricted indexed search didn't identify exact formulation as separately published. Not full n64/Odd19.",
+      "literature": [
+        {
+          "checked_scope": "Search-indexed theorem context and lemma statement: maximal dissociated set spans ambient set in signed cube.",
+          "citation": "On Unique Sums in Abelian Groups, Combinatorica (2023), Lemma 3",
+          "reference_section": "Additive dimension and maximal dissociated subset span",
+          "relation_to_problem": "Standard underlying maximal dissociation concept; does not identify exact ordered greedy Lean statement as new.",
+          "url": "https://link.springer.com/article/10.1007/s00493-023-00069-w"
+        },
+        {
+          "checked_scope": "Indexed text explicitly states a maximal dissociated set spans A and adding an element outside signed sumset preserves dissociation.",
+          "citation": "Wolfram MathWorld, Dissociated Set (citing Tao and Vu 2006)",
+          "reference_section": "Maximal dissociated sets and signed span",
+          "relation_to_problem": "Contrapositive is the standard signed representation step.",
+          "url": "https://mathworld.wolfram.com/DissociatedSet.html"
+        }
+      ]
+    },
+    {
+      "baseline": "In Erdős (1965, p. 188) and the Erdős Problem #963 / FormalConjectures 963.lean literature, extracting a maximal dissociated subset in descending order immediately implies that every omitted element x is a {-1, 0, 1}-linear combination of the already-selected basis elements strictly larger than x.",
+      "classification": "KNOWN",
+      "delta": "clm_32e99911e2@1 / art_d79149bfe9 provides a clean, self-contained Lean 4 formalization (strict_larger_signed_basis) composing descending_greedy and GreedyRepr.rejected_signed_representation. Mathematically this is a known elementary lemma in the greedy analysis of dissociated sets, valuable here as reusable Lean 4 infrastructure for prob_2e8bfeb791 rather than a new mathematical theorem.",
+      "limitations": "Elementary descending greedy basis helper lemma; does not resolve f(64) >= 6 or the general Erdős Problem #963 conjecture. Assessed against Erdős (1965) and FormalConjectures 963.lean.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős (1965) p. 188 greedy construction of dissociated subsets for Erdős Problem #963.",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math., Vol. VIII (1965), 181-189 (p. 188)",
+          "reference_section": "p. 188 (greedy dissociated subset extraction)",
+          "relation_to_problem": "Original source for Erdős Problem #963 and the standard greedy extraction argument on finite sets of reals/integers.",
+          "url": "https://www.renyi.hu/~p_erdos/1965-02.pdf"
+        },
+        {
+          "checked_scope": "Checked FormalConjectures/ErdosProblems/963.lean (formal statement and greedy variant for Erdős #963).",
+          "citation": "Google DeepMind Formal Conjectures, FormalConjectures/ErdosProblems/963.lean (2026)",
+          "reference_section": "FormalConjectures/ErdosProblems/963.lean (erdos_963.variants.greedy)",
+          "relation_to_problem": "Formal reference for Erdős Problem #963 noting the classical greedy extraction baseline.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/963.lean"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

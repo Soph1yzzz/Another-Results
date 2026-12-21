@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "The symmetric lift of the verified 13-positive witness, together with zero, gives a 27-element real set with no dissociated five-subset. This certifies only the sharpness/lower-bound direction, not the 28-element upper theorem. Existing exact finite check reused.",
+  "title": "Sharpness endpoint in original real Finset language: 27-element counterexample to dissociated quintuple"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For n>0, if every finite set of at least n positive integers containing an odd element has a ternary-free k-subset, then every finite set of at least n positive integers has such a subset.",
+  "title": "All-even scaling reduction for positive integer dissociation bounds"
+}

@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "General dissociation bounds and affine extraction; internal exact 37-point conditional pruning. The mathematical ingredient of this proof is the usual increasing index bound i≤u(i)≤n−37+i.",
+      "classification": "UNCERTAIN",
+      "delta": "Reduces a universal 37-subsequence 29-window test to nine fixed windows, with a canonical first-27/last-10 adversarial subsequence for the converse.",
+      "limitations": "Exact for this auxiliary gap criterion, not necessary/sufficient for dissociation. No exact precedent found in limited searches; elementary order-statistic method is not itself novel. No unconditional 128-point bound.",
+      "literature": [
+        {
+          "checked_scope": "Reviewed general dissociation approach and current gap; searched exact 29/37 window criterion and monotone extremal subsequence variants, no matching result found in retrieved sources.",
+          "citation": "Dissociated subsets: current argument",
+          "reference_section": "General logarithmic bound and current gap; bounded-ratio extraction sketch link",
+          "relation_to_problem": "Context only; not evidence for exact nine-window criterion or its priority.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Read public note; compared exact conditional target.",
+          "citation": "Eight real points contain an affinely dissociated five-set",
+          "reference_section": "Equation (2), unit class corollaries (3), endpoints",
+          "relation_to_problem": "Affine extraction bound 7*2^(d-4) provides closely related ingredient. No independent novelty asserted for the intersection extension.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdos Problem #963 (Bloom, erdosproblems.com/963; Lev & Yuster, arXiv:1005.0155v1) and internal dependency clm_9eb9b11244@1 (odd37_extreme_interval_prune) establish the odd-37 29-point extreme-sum core pruning framework. The mathematical core of clm_429fb193fb is the standard monotone order-statistic bound i <= u(i) <= n - 37 + i for strictly increasing index maps u : Fin 37 -> Fin n.",
+      "classification": "UNCERTAIN",
+      "delta": "clm_429fb193fb/art_dc934c41e5 proves an exact iff equivalence showing that for a monotone sequence of length n >= 37, every 37-subsequence has a consecutive 29-window satisfying the 2-vs-4 extreme-sum inequality iff one of the nine fixed (n-8)-windows in the full sequence satisfies it, with the first-27/last-10 subsequence witnessing necessity. This is a clean computational simplification for the auxiliary extreme-sum filter, not a characterization of dissociation or a general bound on Erdos #963.",
+      "limitations": "Web searches returned no exact published formulation of this specific nine-window 29/37 extreme-sum equivalence, and absence of search hits does not establish priority. Because the proof is an elementary order-statistic argument tailored to an internal auxiliary pruning test, UNCERTAIN is the appropriate classification.",
+      "literature": [
+        {
+          "checked_scope": "Erdős Problems #963 canonical problem page and linked commentary on dissociated subsets and finite thresholds.",
+          "citation": "Thomas Bloom, \"Erdős Problem #963,\" erdosproblems.com/963.",
+          "reference_section": "Problem statement and known bounds for f(n) (largest dissociated subset in any n-element set of reals).",
+          "relation_to_problem": "Canonical formulation of Erdős Problem #963 (whether f(n) >= floor(log_2 n) for all n, including n=128, k=7); does not contain our Farkas-filtered pair-row Gram bound G_3 = 31,713 or primitive odd height cutoff max O <= 17,451 for |O| >= 33.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "arXiv abstract and catalog metadata (1005.0155v1) plus known baseline results for dissociated subsets and Erdős Problem #963.",
+          "citation": "Vsevolod F. Lev and Raphael Yuster, \"On the size of dissociated bases,\" arXiv:1005.0155v1 (2010).",
+          "reference_section": "Abstract and main bounds on dissociated bases in finite real/integer sets.",
+          "relation_to_problem": "Establishes baseline bounds on maximum dissociated subsets and dissociated bases in finite sets (Erdős Problem #963); does not contain the Farkas-filtered pair-row Gram bound G_3 = 31,713 or the ||t||^2 <= 98 quotient-lattice height cutoff max O <= 17,451 for |O| >= 33.",
+          "url": "https://arxiv.org/abs/1005.0155v1"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Known seven-positive small case, formalized through parity split and mixed four-odd three-even pair-label constraints. This is a supporting lemma for the archived exact28 threshold, not a novel mathematical result.",
+  "title": "Seven positive integers contain a dissociated quadruple — formalization of known small case"
+}

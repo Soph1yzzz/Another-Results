@@ -1,0 +1,88 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Original #963 remains open in general. Public research notes report n≤63 by valuation-layer methods; internal independently audited 14 positive / 28 arbitrary threshold candidate relies on real-to-integer reduction and finite enumeration.",
+      "classification": "UNCERTAIN",
+      "delta": "Formal verification of seven distinct positive integers implying a dissociated four-set. This is an existing small-case lemma, not a novel numerical result.",
+      "limitations": "Only Lean formal statement and independent alignment verified; external priority and novelty not established. The full conjecture remains open. No claim to have originated the mathematical bound; preflight literature and internal proof precede formalization.",
+      "literature": [
+        {
+          "checked_scope": "Exact universal real finite-set dissociated-subset inequality, greedy log_3 bound, current OPEN listing.",
+          "citation": "P. Erdős, Extremal problems in number theory (1965), p.188; T. F. Bloom, Erdős Problem #963",
+          "reference_section": "Statement and remarks",
+          "relation_to_problem": "Original problem; finite n=32 only; not novelty claim.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Reports n≤63 proof via valuations and odd dimension-four bound, and explicitly leaves arbitrary n open; no claim that it proves exact positive threshold 14. Earlier internal C++ proof gives 14/28 candidate.",
+          "citation": "Erdosproblems.ai, Dissociated subsets: current argument (research notes, not peer reviewed)",
+          "reference_section": "Small cases (valuation-layer argument), current gap",
+          "relation_to_problem": "External overlapping finite n32 scope; formalization is verification, not claimed new solution. Alternative elementary route may be more tractable than 144-domain.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős (1965, p. 188) posed Problem #963 on the largest dissociated subset guaranteed in any n-element subset of R, and Formal Conjectures (963.lean) tracks the problem and small-n bounds. The threshold that every 7 distinct positive integers contain a dissociated 4-subset (i.e. g+(4) = 6, sharpening the trivial parity bound 8 to 7) is a well-known elementary small case, and the claim explicitly states it is a formalization of a known small case supporting the archived exact28 threshold rather than a novel mathematical result.",
+      "classification": "KNOWN",
+      "delta": "No new mathematical theorem: the artifact provides a self-contained Lean 4 formalization (positive7_dissociated4) of the known small-case bound that 7 distinct positive integers contain a dissociated quadruple via parity splitting and a direct 4-odd/3-even pair-label argument.",
+      "limitations": "Scope is restricted to positive integers (List Int) at k=4, n=7 (a small supporting lemma rather than a proof of n=32 or general Erdős #963). Literature check covers Erdős (1965) and Formal Conjectures 963.lean confirming the problem background and small-case status.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős #963 problem statement in [Er65, p. 188] (as cited in Formal Conjectures and Erdos Problem a Day) defining f(n) and the conjecture f(n) >= floor(log_2 n).",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math., Vol. VIII (1965), 181-189 (p. 188)",
+          "reference_section": "p. 188 (dissociated subsets of n real numbers, f(n) >= floor(log_2 n))",
+          "relation_to_problem": "Original source of Erdős Problem #963; clm_f599b2c0ac formalizes the finite case n=32 (f(32) >= 5).",
+          "url": "https://www.renyi.hu/~p_erdos/1965-02.pdf"
+        },
+        {
+          "checked_scope": "Checked Formal Conjectures 963.lean formalization of Erdős Problem #963 (def f, theorem le_f, greedy variant) and open status for general n; note that finite cases up to n=32/64 have been addressed in 2026 preprints and internal hub archives.",
+          "citation": "Google DeepMind Formal Conjectures, FormalConjectures/ErdosProblems/963.lean (2026)",
+          "reference_section": "FormalConjectures/ErdosProblems/963.lean (def f, theorem le_f)",
+          "relation_to_problem": "Formal reference statement for Erdős Problem #963; clm_f599b2c0ac provides a Lean formalization of the finite case n=32 (f(32) >= 5) using the parity-layer route without claiming new mathematical discovery.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/963.lean"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős Problem #963 (Erdős 1965, p. 188) asks whether f(n) >= floor(log_2 n) for all n. The small case k=4 (every 7 positive integers—and hence every 14 real numbers—contain a dissociated 4-subset, sharp at {1,2,3,4,5,6}) is a known small supporting case predating the first open case n=32 (k=5).",
+      "classification": "UNCERTAIN",
+      "delta": "Provides a clean, self-contained Lean 4 proof (positive7_dissociated4) of the small k=4 positive-integer threshold (7 positive integers contain a dissociated quadruple) via parity splitting and mixed 4-odd/3-even pair-label constraints. This is a formalization of a supporting small-case lemma rather than a new mathematical discovery.",
+      "limitations": "Applies only to positive integers (List Int) for k=4 (length >= 7) as an elementary supporting lemma for the archived k=5 / n=32 threshold; external peer-reviewed attribution for the exact k=4 integer threshold was not independently pinpointed across two distinct sources, so classification is recorded as UNCERTAIN consistent with the author's report.",
+      "literature": [
+        {
+          "checked_scope": "Checked statement of Erdős Problem #963 (asymptotic estimate of f(n) and whether f(n) >= floor(log_2 n) for every finite set A of n real numbers), noted open status in Formal Conjectures, greedy log_3 lower bound, and classical example a_i = i in Erdős [Er65, p. 188]. Verified no Lean formalization of the 27-element real sharpness witness W27 is recorded there.",
+          "citation": "P. Erdős, Extremal problems in number theory (1965), p. 188; Erdős Problem #963 summary and Formal Conjectures record (erdosproblemaday.com/problem/963)",
+          "reference_section": "Problem #963 statement, remarks, and Formal Conjectures status",
+          "relation_to_problem": "Authoritative statement and open status of Erdős Problem #963; confirms that the general problem remains open and that the finite sharpness witness W27 (card 27, no dissociated 5-subset) is a lower-bound sharpness formalization for the n=32 threshold rather than a general resolution.",
+          "url": "https://erdosproblemaday.com/problem/963"
+        }
+      ]
+    },
+    {
+      "baseline": "Fabian Arevalo September 8 2026 and EulerSolve October 15 2026 explicitly report every seven positive reals contains a dissociated quadruple. Integer version immediate.",
+      "classification": "KNOWN",
+      "delta": "Lean proof via parity split and mixed 4 odd / 3 even constraints is possible formal realization of same known result. No new mathematical threshold.",
+      "limitations": "Prior reports unrefereed; proof-level novelty not exhaustively compared. A formalization candidate isn't automatically kernel verified.",
+      "literature": [
+        {
+          "checked_scope": "Exact result every seven positive reals contain dissociated 4, by two exact computer-assisted methods; directly implies integer variant.",
+          "citation": "Every Seven Positive Reals Contain a Dissociated Four-Element Subset (EulerSolve, October 15 2026, DOI 10.5281/zenodo.23396928)",
+          "reference_section": "Abstract and scope",
+          "relation_to_problem": "Same stronger statement, prior art.",
+          "url": "https://eulersolve.org/papers/ep-963/"
+        },
+        {
+          "checked_scope": "Public claimed m4=7 with four independent engines and three machine-checked case trees; implies positive integer variant.",
+          "citation": "Fabian Arevalo, Dissociated subsets of small sets (September 8 2026)",
+          "reference_section": "Every seven positive reals contain a dissociated quadruple",
+          "relation_to_problem": "Earlier stronger result; formal parity proof may differ.",
+          "url": "https://fabianarevalo.com/dissociated-subsets"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

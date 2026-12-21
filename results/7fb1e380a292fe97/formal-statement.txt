@@ -1,0 +1,5 @@
+theorem oddBadMaskCover (localBad full i : ℕ) (steps : List (ℕ × List ℕ))
+    (hl : localBad.testBit i = false)
+    (hs : ∀ s ∈ steps, s.1.testBit i = true → ∃ x ∈ s.2, x.testBit i = false)
+    (hfull : full.testBit i = true)
+    (hcheck : steps.foldl (fun a s => a ||| s.2.foldl (fun b c => b &&& c) s.1) localBad = full) : False

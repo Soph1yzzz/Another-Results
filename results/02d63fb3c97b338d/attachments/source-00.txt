@@ -1,0 +1,55 @@
+from random import Random
+from math import gcd
+from itertools import combinations
+
+def pivot_witness(xs, t):
+    cur = sorted(set(xs))
+    assert len(cur) > 2**(t-2)
+    others=[]
+    bit=0
+    while len(cur)>1:
+        lo=[x for x in cur if (x>>bit)&1==0]
+        hi=[x for x in cur if (x>>bit)&1]
+        if lo and hi:
+            if len(lo)<len(hi):
+                lo,hi=hi,lo
+            others.append((hi[0],bit))
+            cur=lo
+        bit+=1
+    a=cur[0]
+    assert len(others)>=t-1
+    B=[a]+[b for b,_ in others[:t-1]]
+    for b,j in others:
+        assert ((b-a)%(1<<j)==0) and ((b-a)%(1<<(j+1))!=0)
+    return B
+
+def dissociated(B):
+    S={0}
+    for b in B:
+        T={x+b for x in S}
+        if S & T: return False
+        S |= T
+    return True
+
+rng=Random(963)
+cases=0
+for t in range(2,10):
+    for q in range(1,6):
+        L=(t-q)//2
+        n=2**(t-2)+1
+        for _ in range(100):
+            a=rng.randrange(1,20000)*q+1
+            M=a+a*q//L if L>0 else a+q*(n+30)
+            pool=list(range(a,M+1,q))
+            if len(pool)<n: continue
+            X=sorted(rng.sample(pool,n))
+            assert all(gcd(x,q)==1 for x in X)
+            assert L<=0 or L*X[-1]<=(L+q)*X[0]
+            B=pivot_witness(X,t)
+            assert dissociated(B), (t,q,X,B)
+            cases+=1
+print("random exact cases",cases)
+X=list(range(65,130,2))
+B=pivot_witness(X,7)
+assert len(X)==33 and dissociated(B)
+print("33 odd sample",X[0],X[-1],"witness",B)

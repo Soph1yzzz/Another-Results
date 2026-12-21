@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "The statement is an elementary coordinate argument in the standard ternary span framework. At the common omitted coordinate one nonzero coefficient forces the other. If both are nonzero, choose equal-sign or opposite-sign overlap to force magnitude two, impossible to cancel with a ternary residual.",
+      "classification": "KNOWN",
+      "delta": "Lean formalization of this local argument supplies a semantic building block for the mixed two-pivot branch and does not establish a graph bound. No new mathematical priority claimed.",
+      "limitations": "No literal matching external theorem identified; KNOWN here refers to an elementary immediate consequence of the ternary coefficient restrictions. Search limited to the sources listed; not a claim of an exact prior printed lemma or full n128 solution.",
+      "literature": [
+        {
+          "checked_scope": "Indexed journal abstract and source-note excerpt; no exact mixed pair omission lemma identified.",
+          "citation": "V. F. Lev and R. Yuster, On the Size of Dissociated Bases, Electron. J. Combin. 18 (2011), P117",
+          "reference_section": "Abstract and standard ternary-coefficient formulation",
+          "relation_to_problem": "Classical maximal dissociated basis framework and ternary combinations.",
+          "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v18i1p117"
+        },
+        {
+          "checked_scope": "Search-indexed definition and maximal-span statement, not a comprehensive bibliography.",
+          "citation": "Eric W. Weisstein, Dissociated Set, MathWorld",
+          "reference_section": "Definitions and maximal span property",
+          "relation_to_problem": "The basic no-nonzero-ternary-relation condition and its maximal-span consequence.",
+          "url": "https://mathworld.wolfram.com/DissociatedSet.html"
+        }
+      ]
+    },
+    {
+      "baseline": "Coordinatewise ternary arithmetic: nonzero ternary scalars are ±1; if f,g share both an equal and opposite nonzero entry, then every signed combination ±f±g has an entry of absolute value 2. Such a coordinate cannot be canceled by a ternary residual.",
+      "classification": "KNOWN",
+      "delta": "Common omission with residual zero there forces simultaneous vanishing or simultaneous nonvanishing of the two scalars. The lemma is a direct consequence of these elementary statements; valuable semantic interface but not a standalone new mathematical result.",
+      "limitations": "No exact published theorem matching this phrasing was located. Classification KNOWN reflects immediate consequence of elementary arithmetic, not claimed bibliographic priority; relevance to rank-three routes remains conditional.",
+      "literature": [
+        {
+          "checked_scope": "Indexed text on signed ternary linear relations; no exact mixed-omission lemma identified.",
+          "citation": "Erdős Problems AI, Pairwise circuit data and the ternary projective model",
+          "reference_section": "Ternary relation vectors and signed model",
+          "relation_to_problem": "Prior context for ternary circuit vectors and expanded relations.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/pairwise_circuit_models"
+        },
+        {
+          "checked_scope": "Relevant indexed circuit cancellation discussion only; does not establish priority of exact statement.",
+          "citation": "Erdős Problems AI, Collision codes, signed circuits, and global linear trades",
+          "reference_section": "Circuit orientation and subtraction",
+          "relation_to_problem": "Classical coordinatewise cancellation and sign orientation used in related signed circuit analysis.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/collision_trade_method"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

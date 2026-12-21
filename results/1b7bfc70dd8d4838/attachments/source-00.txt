@@ -1,0 +1,80 @@
+import json,gzip,sys
+from fractions import Fraction as Q
+from functools import lru_cache
+q=json.load(gzip.open('odd19_certificate.json.gz','rt'))
+T=lambda x:tuple(map(tuple,x))
+N={T(r):n for r,n in q['nodes']}
+C={tuple(s):list(map(tuple,rs)) for s,rs in q['clauses']}
+def residual(w,R):
+    v=list(map(Q,w))
+    for r in R:
+        j=next(i for i,v in enumerate(r) if v)
+        f=v[j]/r[j]
+        v=[x-f*y for x,y in zip(v,r)]
+    return v
+def member(w,R):return not any(residual(w,R))
+vs='abcde'
+def dot(w):
+    return '('+' + '.join(f'({v})*{x}' for v,x in zip(w,vs) if v) + ')' if any(w) else '0'
+def eq(w):return dot(w)+' = 0'
+def conj(xs):return ' ∧ '.join('('+x+')' for x in xs)
+def disj(xs):return ' ∨ '.join('('+eq(w)+')' for w in xs)
+idx=int(sys.argv[1]); rootrow,r=N[()]['children'][idx];R0=T(r)
+post=[]; seen=set(); needed=set()
+def collect(r):
+    if r in seen:return
+    seen.add(r);n=N[r]
+    if 'leaf' in n:
+        reason=n['leaf']
+        if reason[0]=='zero': needed.add(('nz',tuple(reason[1])))
+        else:
+            for w in reason[1:]:needed.add(('pos',tuple(w)))
+    else:
+        needed.add(('cl',tuple(n['clause'])))
+        for _,rr in n['children']:collect(T(rr))
+    post.append(r)
+collect(R0)
+facts=sorted(needed);fi={x:i for i,x in enumerate(facts)}
+def form(f):
+    typ,w=f
+    if typ=='nz':return dot(w)+' ≠ 0'
+    if typ=='pos':return '0 < '+dot(w)
+    return disj(C[w])
+def get(f):
+    i=fi[f];return f'hC.hc{i}'
+names={r:'node'+str(i) for i,r in enumerate(post)}
+def args(r):return ' '.join(f'(h{i} : {eq(w)})' for i,w in enumerate(r))
+src=['import Std','', 'namespace Odd19Branch'+str(idx),'','structure Constraints (a b c d e : Int) : Prop where', *[f'  hc{i} : {form(f)}' for i,f in enumerate(facts)],'']
+for r in post:
+    n=N[r];src.append(f'private theorem {names[r]} (a b c d e : Int) (hC : Constraints a b c d e) {args(r)} : False := by')
+    if 'leaf' in n:
+        reason=n['leaf']
+        if reason[0]=='zero':
+            src.append('  have hz : '+form(('nz',tuple(reason[1])))+' := '+get(('nz',tuple(reason[1]))))
+        else:
+            for i,w in enumerate(reason[1:]):
+                src.append(f'  have hp{i} : '+form(('pos',tuple(w)))+' := '+get(('pos',tuple(w))))
+        src.extend(['  clear hC','  omega',''])
+    else:
+        S=tuple(n['clause']);rs=C[S]
+        src.append('  have hw : '+disj(rs)+' := '+get(('cl',S)))
+        src.append('  rcases hw with '+' | '.join(['hw']*len(rs)))
+        for w in rs:
+            rr=next(T(rr) for _,rr in n['children'] if member(w,T(rr)))
+            # w nonzero modulo R; child rowspace equals span R+w.
+            # verify child basis via exact arithmetic independent of Lean.
+            assert all(member(z,rr) for z in r) and member(w,rr)
+            assert not member(w,r)
+            src.append('  · exact '+names[rr]+' a b c d e hC')
+            for v in rr:src.append('      (by clear hC; omega)')
+        src.append('')
+statement='theorem odd19_branch_'+str(idx)+' (a b c d e : Int)\n'+ '\n'.join(f'    (hc{i} : {form(f)})' for i,f in enumerate(facts))+f'\n    (hr : {eq(tuple(rootrow))}) : False'
+# The expected declaration is qualified as verifier target.
+src.append(statement+' := by')
+src.append('  have hC : Constraints a b c d e := '+('⟨'+', '.join('hc'+str(i) for i in range(len(facts)))+'⟩' if facts else 'False.elim (by contradiction)'))
+src.append('  exact '+names[R0]+' a b c d e hC hr')
+src.append('end Odd19Branch'+str(idx))
+code='\n'.join(src)+'\n'
+open('structbranch'+str(idx)+'.lean','w').write(code)
+open('structbranch'+str(idx)+'.stmt','w').write(statement.replace('theorem odd19_branch_',f'theorem Odd19Branch{idx}.odd19_branch_'))
+print('root',rootrow,'nodes',len(post),'facts',len(facts),'source bytes',len(code.encode()),'statement bytes',len(statement.encode()))

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"O consists of distinct positive odd integers\",\"No even-free seven-subset\",\"Descending greedy basis and canonical rejection forms; sign of form values may be absorbed into relation coefficient\",\"Witness subspace dimension refers to expanded selected pair-omission rows, not rational rank of B itself\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For a finite set O of distinct positive odd integers with no even-free seven-subset, let B be its descending greedy even-free basis of size six, and fix one canonical rejection form for each extra element. For each pair of extras and omission of a basis element choose an even-support ternary dependence on the corresponding seven-set, then expand in B. If all expanded row vectors lie in a rational subspace of dimension at most one, then |O|≤28. Thus for |O|≥29 every such system has rank at least two. For arbitrary rational rowspace W, an all-odd integer vector in W-perp exists iff all primitive saturated lattice rows in W∩Z^6 have even coordinate sum; an exact odd-pivot elimination tests this. The finite graph bound is a computation-assisted partial result only, not the n=128 theorem.",
+  "title": "Odd-basis pair-witness rank at least two for any 29-element even-free-7 obstruction; exact saturated parity test"
+}

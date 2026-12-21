@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "A universal guarantee of a ternary-free k-subset for sets of at least n positive reals entails the same guarantee for arbitrary real sets of at least 2n elements. The proof uses absolute-value fibers of size at most two and independent sign flips.",
+  "title": "General sign-magnitude reduction for real dissociation bounds"
+}

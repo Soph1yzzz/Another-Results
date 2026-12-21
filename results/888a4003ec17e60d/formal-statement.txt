@@ -1,0 +1,1 @@
+theorem real27_sharpness : ∃ A : Finset ℝ, A.card = 27 ∧ ∀ B : Finset ℝ, B ⊆ A → B.card = 5 → ¬ (∀ U V : Finset ℝ, U ⊆ B → V ⊆ B → U.sum id = V.sum id → U=V)

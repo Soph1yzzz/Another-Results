@@ -1,0 +1,112 @@
+from itertools import combinations,product
+from math import gcd
+from functools import reduce
+N=5
+def prim(v):
+ g=reduce(gcd,v,0)
+ if not g:return tuple(v)
+ if next(x for x in v if x)<0:g=-g
+ return tuple(x//g for x in v)
+units=[tuple(int(i==j) for i in range(N)) for j in range(N)]
+F=units+ [tuple((1 if i in (a,b) else -1 if i==c else 0) for i in range(N)) for a,b,c in combinations(range(N),3)]+[tuple(1 if i in (a,4) else -1 for i in range(N)) for a in range(4)]
+def plus(a,b,sgn=1):return tuple(x+sgn*y for x,y in zip(a,b))
+def add(a,b):return plus(a,b)
+def suff(v):return tuple(sum(v[i:]) for i in range(N))
+forbid=set(prim(v) for v in F)
+for a,b in combinations(F,2):
+ for s in [-1,1]:forbid.add(prim(plus(a,b,s)))
+for v in product([-1,0,1],repeat=N):
+ if sum(x!=0 for x in v)%2==0 and any(v):forbid.add(prim(v))
+def ok(v):
+ if not any(v):return True
+ if sum(v)%2:return False
+ s=suff(v)
+ return min(s)<0<max(s) and v not in forbid
+pats=[]
+for k in (4,6):
+ for support in combinations(range(6),k):
+  for rest in product([-1,1],repeat=k-1):
+   pats.append((support,(1,)+rest))
+clauses=[]
+for i in range(5):
+ for j,k in combinations(range(5,len(F)),2):
+  S=[a for a in range(5) if a!=i]+[j,k]
+  rows=set()
+  for ids,sgns in pats:
+   w=prim(tuple(sum(s*F[S[a]][v] for a,s in zip(ids,sgns)) for v in range(N)))
+   if not any(w):break
+   if ok(w):rows.add(w)
+  else:clauses.append((S,sorted(rows)))
+clauses.sort(key=lambda x:len(x[1]))
+print("clauses",len(clauses),"min sizes",[(c,len(v)) for c,v in clauses[:20]],flush=True)
+for c,v in clauses[:5]:print(c,v,flush=True)
+from functools import lru_cache
+def piv(v):return next((i for i,x in enumerate(v) if x),5)
+def rem(v,R):
+ v=prim(v)
+ for r in R:
+  p=piv(r)
+  if v[p]:v=prim(tuple(r[p]*x-v[p]*y for x,y in zip(v,r)))
+ return v
+def ext(R,r):
+ g=rem(r,R)
+ assert any(g)
+ rr=tuple(rem(v,[g]) for v in R)+ (g,)
+ return tuple(sorted(rr,key=piv))
+strict=[units[0]]+[plus(units[i+1],units[i],-1) for i in range(4)]
+for v in F[5:]:
+ p=next(i for i,x in enumerate(v) if x)
+ for sign in [-1,1]:strict.append(plus(units[p],v,sign))
+forbid=list((forbid|{prim(v) for v in strict})-{(0,)*5})
+def remsigned(v,R):
+ for r in R:
+  p=piv(r)
+  if v[p]:
+   v=tuple(r[p]*x-v[p]*y for x,y in zip(v,r))
+   g=reduce(gcd,v,0)
+   if g:v=tuple(x//g for x in v)
+ g=reduce(gcd,v,0)
+ return tuple(x//g for x in v) if g else v
+
+visited=0; nodes={}
+@lru_cache(None)
+def bad(R):
+ r=next((v for v in forbid if not any(rem(v,R))),None)
+ if r:return ("zero",r)
+ seen={}
+ for v in strict:
+  t=remsigned(v,R)
+  if tuple(-x for x in t) in seen:return ("opposite",v,seen[tuple(-x for x in t)])
+  seen[t]=v
+ return None
+def dfs(R):
+ global visited
+ visited+=1
+ if visited%100==0:print("visited",visited,"depth",len(R),flush=True)
+ if bad(R):
+  nodes[R]={"leaf":bad(R)};return False
+ # at rank4, every other nonzero relation implies B=0.
+ best=None
+ for S,rows in clauses:
+  res=[]
+  for w in rows:
+   z=rem(w,R)
+   if not any(z):break
+   res.append((z,w))
+  else:
+   d={z:w for z,w in res}
+   if best is None or len(d)<len(best[1]):best=(S,d)
+ if best is None:
+  print("SURVIVOR",R,flush=True);return True
+ if not best[1]:
+  nodes[R]={"clause":best[0],"children":[]};return False
+ S,d=best
+ for z,w in d.items():
+  if dfs(ext(R,w)):return True
+ nodes[R]={"clause":S,"children":[[w,ext(R,w)] for w in d.values()]}
+ return False
+print("search result",dfs(()),"visited",visited,"cache",bad.cache_info(),flush=True)
+
+import json
+json.dump({"columns":F,"clauses":clauses,"strict":strict,"forbidden":forbid,"nodes":[[R,x] for R,x in nodes.items()]},open("odd19_certificate.json","w"),separators=(",",":"))
+print("certificate nodes",len(nodes))

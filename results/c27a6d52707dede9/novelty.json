@@ -1,0 +1,52 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Integer-preserving/fraction-free Gaussian elimination is classical, e.g. Bareiss 1968. All-odd kernel feasibility is a special congruence condition on a saturated integer kernel. No claim of novelty for ordinary elimination or elementary parity.",
+      "classification": "UNCERTAIN",
+      "delta": "Machine-checked exact arbitrary finite dimensions equivalence for one odd pivot with an even-sum row, including explicit constructive all-odd reverse lift x_i=(w_j)y_i for i≠j and x_j=−sum_{i≠j}w_i y_i (or equivalent formula). Provides reusable kernel-elimination step for this lane; no finite obstruction rank exclusion proved by it alone.",
+      "limitations": "Limited literature search did not locate the exact all-odd statement, but this is routine elementary algebra and parity; formal verification is not evidence of new mathematics. Scope only one pivot, not the saturated recursive criterion or full n128 case.",
+      "literature": [
+        {
+          "checked_scope": "Read search-retrieved abstract and opening section; standard fraction-free row update baseline, not an explicit all-odd kernel equivalence theorem.",
+          "citation": "Erwin H. Bareiss, Sylvester's Identity and Multistep Integer-Preserving Gaussian Elimination, Math. Comput. 22 (1968), 565–578.",
+          "reference_section": "Abstract and §I, p.565; integer-preserving elimination baseline.",
+          "relation_to_problem": "The update w_j R_ki - R_kj w_i is standard fraction-free elimination. Current artifact adds constructive parity-preserving reverse lift; this is elementary and not asserted novel.",
+          "url": "https://www.ams.org/mcom/1968-22-103/S0025-5718-1968-0226829-0/S0025-5718-1968-0226829-0.pdf"
+        }
+      ]
+    },
+    {
+      "baseline": "Standard integer linear algebra: substitute x=1+2z and solve A z=-A1/2 by Smith normal form.",
+      "classification": "UNCERTAIN",
+      "delta": "Explicit elementary parity-preserving fraction-free pivot map; useful formal auxiliary, not evidence of publishable novelty.",
+      "limitations": "Exact one-step statement not located; limited search. No n128 solution or certified novelty.",
+      "literature": [
+        {
+          "checked_scope": "Necessary and sufficient conditions and constructive solutions of integer matrix AX=B via modified Smith normal form.",
+          "citation": "Greenwell and Kertzner, Solving Linear Diophantine Matrix Equations Using the Smith Normal Form (More or Less), IJPAM 55 (2009), 49–60",
+          "reference_section": "Abstract, introduction",
+          "relation_to_problem": "Odd kernel equation reduces to ordinary Diophantine AX=B by x=1+2z; general theory predates this special constructive elimination step.",
+          "url": "https://sites.hofstra.edu/raymond-greenwell/wp-content/uploads/sites/9/2019/07/Smith_Normal_Form.pdf"
+        }
+      ]
+    },
+    {
+      "baseline": "Standard fraction-free Gaussian elimination uses precisely w_j R_k−R_kj w (Monagan lecture p2; classical Bareiss framework). Integer kernel and parity-preserving rescaling are elementary.",
+      "classification": "UNCERTAIN",
+      "delta": "Explicit Lean theorem is a parity-lifting helper: witness y maps to x=w_j y−(w·y)e_j, preserving odd coordinates because w_j odd and w·y even. It is reusable and exact, but essentially elementary application of standard algebra; no exact same published parity-lifting statement located.",
+      "limitations": "No claim of mathematical priority or a new elimination method; neither full saturated-parity criterion nor rank-one clique bound nor n128 solved. This novelty review does not replay Lean or assert final certification.",
+      "literature": [
+        {
+          "checked_scope": "Exact row transformation used in claim; standard fraction-free Gaussian elimination; subsequent Bareiss division by previous pivot.",
+          "citation": "Michael Monagan, Fraction Free Gaussian Elimination, Topics in Computer Algebra lecture 5 (2021)",
+          "reference_section": "Clear fractions section, p.2, R_i ← A_kk R_i − A_ik R_k",
+          "relation_to_problem": "Prior art for identical transformed rows. The all-odd reverse lifting additionally uses oddness of pivot and even row sum; source does not state this particular parity-preserving equivalence.",
+          "url": "https://www.cecm.sfu.ca/personal/monaganm/teaching/TopicsinCA21/lec5/FractionFree.pdf"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

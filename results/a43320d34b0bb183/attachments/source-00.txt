@@ -1,0 +1,16 @@
+#include<bits/stdc++.h>
+using namespace std;
+int a[9],n=9,maxv=20;
+int best[10][2];long long ways[10][2];
+vector<array<int,5>> rows;
+void process(){
+ vector<pair<int,array<int,5>>> R;
+ for(auto s:rows){int mask=0,total=0;bool ok=1;uint64_t seen=0;for(int i=0;i<5;i++){total+=a[s[i]];for(int j=0;j<i;j++){int p=a[s[i]]+a[s[j]];if(seen>>p&1){ok=0;break;}seen|=1ULL<<p;}if(!ok)break;}if(ok)R.push_back({total,s});}
+ int even=0;for(int x:a)even+=x%2==0;if(even==9)return;
+ // For fixed total W, t invalidates ALL rows iff W-t is in every row.
+ map<int,int>C;for(auto [w,s]:R){int m=0;for(int i:s)m|=1<<i;if(!C.count(w))C[w]=m;else C[w]&=m;}
+ int loss[121]={};for(auto [w,m]:C)for(int i=0;i<9;i++)if(m>>i&1)loss[w-a[i]]++;
+ for(int t=0;t<=4*maxv+1;t++){int g=C.size()-loss[t];if(g<best[even][t%2]){best[even][t%2]=g;ways[even][t%2]=0;cout<<"min "<<even<<" "<<t%2<<" "<<g<<" t "<<t<<" S ";for(int x:a)cout<<x<<",";cout<<endl;}if(g==best[even][t%2])ways[even][t%2]++;}
+}
+void gen(int k,int p){if(k==9){process();return;}for(int i=p;i<=maxv-(8-k);i++){a[k]=i;gen(k+1,i+1);}}
+int main(int argc,char**argv){if(argc>1)maxv=atoi(argv[1]);assert(maxv<=31);a[0]=0;for(int m=0;m<(1<<9);m++)if(__builtin_popcount((unsigned)m)==5){array<int,5>v;int k=0;for(int i=0;i<9;i++)if(m>>i&1)v[k++]=i;rows.push_back(v);}for(auto&x:best)fill(begin(x),end(x),999);gen(1,1);for(int e=1;e<9;e++)for(int t=0;t<2;t++)cout<<"final "<<e<<" "<<t<<" "<<best[e][t]<<" "<<ways[e][t]<<endl;}

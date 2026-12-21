@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For two planar displacement vectors (a,b),(c,d) with nonzero determinant, the norm of their sum is strictly below the sum of norms. A scalar square-root proof via the Lagrange identity gives a geometric component of the C1 bridge without importing the affine geometry library.",
+  "title": "Strict Euclidean triangle inequality from a nonzero planar determinant"
+}

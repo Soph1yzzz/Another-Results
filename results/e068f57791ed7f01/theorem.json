@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For any finite Boolean CNF and proposed target clause, if a recursive executable RUP checker accepts a sequence of unit propagation antecedents followed by a conflicting clause under negation of the target, every valuation satisfying the input CNF satisfies the target clause. Independent of solver, explicit generic soundness; not the exact decagon obstruction.",
+  "title": "Boolean RUP replay soundness with explicit unit antecedents"
+}

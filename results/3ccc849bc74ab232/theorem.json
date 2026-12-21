@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For four positive radial lengths and three successive angles nonnegative with total <π, and opposite chord lengths satisfying the three law-of-cosines identities, it is impossible that all three chords are at least both adjacent radial lengths. Each longest opposite side gives angle≥π/3 by explicit algebra and cosine monotonicity. This is C4's scalar trigonometric bridge, conditional on the angle-sum and cosine-law geometry, not the full convex-decagon theorem.",
+  "title": "Convex polygon C4 scalar angle obstruction from cosine law"
+}

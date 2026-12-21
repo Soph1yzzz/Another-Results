@@ -1,0 +1,73 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "UC Davis text Theorem 9.3.4/Remark 9.3.5 and TU Darmstadt Lemma 2.1.12/Exercises 2.1.4–5 give the norm triangle inequality and equality characterization; nonzero planar determinant excludes equality.",
+      "classification": "KNOWN",
+      "delta": "Self-contained coordinate Lean proof via planar Lagrange identity and square-root monotonicity. Known geometric helper, not new theorem.",
+      "limitations": "Does not establish crossing inequality C1 without additional geometric assembly, or resolve n=10.",
+      "literature": [
+        {
+          "checked_scope": "Retrieved the triangle inequality and equality characterization passages; nonzero determinant excludes scalar dependence for planar vectors.",
+          "citation": "Linear Algebra as an Introduction to Abstract Mathematics",
+          "reference_section": "Theorem 9.3.4 and Remark 9.3.5, p.123",
+          "relation_to_problem": "Known strict Euclidean triangle inequality; exact candidate is coordinate specialization, not new mathematical result.",
+          "url": "https://www.math.ucdavis.edu/~tracy/courses/math22B/LNS_book.pdf"
+        },
+        {
+          "checked_scope": "Retrieved the triangle inequality and equality characterization passages; nonzero determinant excludes scalar dependence for planar vectors.",
+          "citation": "Martin Otto, Linear Algebra II (2018)",
+          "reference_section": "Lemma 2.1.12 and Exercises 2.1.4–5, p.60",
+          "relation_to_problem": "Known strict Euclidean triangle inequality; exact candidate is coordinate specialization, not new mathematical result.",
+          "url": "https://www2.mathematik.tu-darmstadt.de/~otto/LEHRE/notesLA218.pdf"
+        }
+      ]
+    },
+    {
+      "baseline": "Linear Algebra As an Introduction to Abstract Mathematics, Theorem 9.3.4 and Remark 9.3.5 gives norm triangle inequality and equality iff one vector is a nonnegative scalar multiple of the other. IIT Madras EE5120 §1.3 independently gives equality iff parallel for Cauchy–Schwarz and the norm inequality. Nonzero 2D determinant excludes both equality conditions.",
+      "classification": "KNOWN",
+      "delta": "Exact target uses Lagrange identity (x²+y²)(u²+v²)=(xu+yv)²+(xv−yu)², strict determinant square positivity and nonnegative square roots to prove the familiar strict triangle inequality. Lean coordinate formalization is useful for C1 without importing high-level geometry, but neither the result nor algebraic route is mathematically novel.",
+      "limitations": "Known geometric helper only. This review does not establish the full decagon bound, certify the archive, or assert absence of prior identical Lean code.",
+      "literature": [
+        {
+          "checked_scope": "Read theorem proof via Cauchy–Schwarz and equality characterization by nonnegative scalar multiples.",
+          "citation": "Linear Algebra As an Introduction to Abstract Mathematics",
+          "reference_section": "Theorem 9.3.4 and Remark 9.3.5, p.123",
+          "relation_to_problem": "Nonzero determinant implies vectors not parallel; strict Cauchy–Schwarz implies strictly shorter norm of sum than sum of norms. Exact target is a special case.",
+          "url": "https://www.math.ucdavis.edu/~tracy/courses/math22B/LNS_book.pdf#page=129"
+        },
+        {
+          "checked_scope": "Read Cauchy–Schwarz equality iff parallel and derivation of Euclidean triangle inequality.",
+          "citation": "IIT Madras EE5120 Linear Algebra, Orthogonality",
+          "reference_section": "§1.3, Theorem 3.1 and Corollary 3.2",
+          "relation_to_problem": "Nonzero determinant implies vectors not parallel; strict Cauchy–Schwarz implies strictly shorter norm of sum than sum of norms. Exact target is a special case.",
+          "url": "https://ee.iitm.ac.in/~uday/notes/linalg/orth.html"
+        }
+      ]
+    },
+    {
+      "baseline": "Sheldon Axler (Linear Algebra Done Right, Chapter 6, 6.15 and 6.18-6.21) and Jim Hefferon (Linear Algebra, Chapter One, Triangle Inequality and Corollary 2.6) both establish the Euclidean triangle inequality together with its exact equality characterization: ||u + v|| = ||u|| + ||v|| holds if and only if one vector is a nonnegative real scalar multiple of the other. In R^2, a nonzero 2x2 determinant immediately rules out linear dependence and hence yields the strict Euclidean triangle inequality.",
+      "classification": "KNOWN",
+      "delta": "The candidate formalizes this classical planar strict Euclidean triangle inequality in Lean 4 via the 2D Lagrange identity and square-root monotonicity as a foundational helper lemma for convex polygon distance inequalities. It is a clean, self-contained formalization of a well-known elementary result rather than a new mathematical theorem.",
+      "limitations": "Only standard textbook references were checked (no exhaustive search of existing Mathlib lemmas for this exact 2D coordinate form); the helper lemma alone does not establish the crossing inequality C1 or resolve the open Erdős #982 n=10 problem.",
+      "literature": [
+        {
+          "checked_scope": "Checked Chapter 6 (6.15 Cauchy-Schwarz Inequality and 6.18-6.21 Triangle Inequality with equality characterization: equality holds iff one vector is a nonnegative real scalar multiple of the other, so nonzero 2D determinant implies strict inequality).",
+          "citation": "Sheldon Axler, Linear Algebra Done Right, Chapter 6 (Inner Product Spaces), 6.15 and 6.18-6.21",
+          "reference_section": "Chapter 6, 6.15-6.21 (Cauchy-Schwarz and Triangle Inequality equality condition)",
+          "relation_to_problem": "Standard textbook theorem establishing the strict Euclidean triangle inequality for linearly independent / non-collinear planar vectors.",
+          "url": "https://linear.axler.net/InnerProduct.pdf"
+        },
+        {
+          "checked_scope": "Checked Euclidean Triangle Inequality and Corollary 2.6 (Cauchy-Schwarz Inequality) equality condition: equality holds iff one vector is a nonnegative real scalar multiple of the other, directly excluding equality when 2D determinant is nonzero.",
+          "citation": "Jim Hefferon, Linear Algebra, Chapter One (Triangle Inequality and Corollary 2.6 Cauchy-Schwarz Inequality)",
+          "reference_section": "Chapter One, Triangle Inequality and Corollary 2.6 (Cauchy-Schwarz Inequality)",
+          "relation_to_problem": "Independent standard textbook reference confirming the strict planar Euclidean triangle inequality is classical known mathematics.",
+          "url": "https://www.cs.ox.ac.uk/files/12921/book.pdf"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

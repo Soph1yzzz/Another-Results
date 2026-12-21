@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Original #963 remains open in general. Public research notes report n≤63 by valuation-layer methods; internal independently audited 14 positive / 28 arbitrary threshold candidate relies on real-to-integer reduction and finite enumeration.",
+      "classification": "UNCERTAIN",
+      "delta": "Trusted Lean proof of the independently established 8-positive-odd-integer lemma (existing parity alternative and direct SMT checks); mathematical statement is prior internal and overlapping public proof scope. Contribution is self-contained compact kernel-checked formal derivation, not a new numerical bound.",
+      "limitations": "Only the exact odd8 lemma is kernel certified; novelty not established and entire conjecture open. No priority claim; earlier work preserved as artifact provenance, no formal logical dependencies.",
+      "literature": [
+        {
+          "checked_scope": "Exact universal real finite-set dissociated-subset inequality, greedy log_3 bound, current OPEN listing.",
+          "citation": "P. Erdős, Extremal problems in number theory (1965), p.188; T. F. Bloom, Erdős Problem #963",
+          "reference_section": "Statement and remarks",
+          "relation_to_problem": "Original problem; finite n=32 only; not novelty claim.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Reports n≤63 proof via valuations and odd dimension-four bound, and explicitly leaves arbitrary n open; no claim that it proves exact positive threshold 14. Earlier internal C++ proof gives 14/28 candidate.",
+          "citation": "Erdosproblems.ai, Dissociated subsets: current argument (research notes, not peer reviewed)",
+          "reference_section": "Small cases (valuation-layer argument), current gap",
+          "relation_to_problem": "External overlapping finite n32 scope; formalization is verification, not claimed new solution. Alternative elementary route may be more tractable than 144-domain.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Public research sketch explicitly proves nine odd positives contain a dissociated five-set (F(4)≤8) and via valuation layers original n≤63. EulerSolve reports sharp positive-seven four-set, a separate companion lemma, not the eight-odd theorem.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Exact formal-verified revision establishes F(4)≤7, improving the explicit public upper bound by one. Independent 7-point SAT control shows threshold sharp for positive odd sets. No full general #963 solution and original n≤63 was already publicly covered.",
+      "limitations": "Focused web search cannot prove absence of all prior work; wiki and EulerSolve claims are not automatically peer-reviewed, internal prior results also exist. Partial advance against retrieved public baseline only.",
+      "literature": [
+        {
+          "checked_scope": "Public proof gives nine odd positives guarantee five-set, F(4)≤8 and n≤63 for original conjecture. It explicitly sums U4=8+6=14. Does not establish the sharp eight-odd theorem in the inspected section.",
+          "citation": "Erdős Problems AI research wiki, Dissociated subsets: current argument, accessed 2026-12-10",
+          "reference_section": "The odd-slice reduction and low dimensions; Nine positive odd integers contain a dissociated five-set; lines 241–264 and 95–112",
+          "relation_to_problem": "Exact latest Lean lemma lowers public sufficient threshold nine to eight, an incremental strengthening; earlier public n≤63 already known. Public wiki research status is not peer-reviewed.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Reports sharp positive-seven four-subset result and real n≤31; seven positive real bound is independent baseline for parity descent. Does not establish eight odd points with dissociated five-set.",
+          "citation": "Every Seven Positive Reals Contain a Dissociated Four-Element Subset: Small Cases of an Erdős Problem on Dissociated Sets, EulerSolve, 2026",
+          "reference_section": "Abstract and small-case results",
+          "relation_to_problem": "Adjacent low-dimensional result used in exact28 parity argument; not the eight-odd lemma.",
+          "url": "https://eulersolve.org/papers/ep-963/"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For any finite integer system with a distinguished row w having an odd pivot w_j and even coordinate sum, existence of an all-odd integer kernel vector annihilating w and all remaining rows R is equivalent to existence of an all-odd kernel vector for transformed rows w_j R_k - R_(k,j) w. Constructive reverse map x_i=w_j y_i - 1_(i=j)(w·y). This is a reusable formal auxiliary for saturated parity and rank-one witness archive, not the full rank-one graph bound or n128 theorem.",
+  "title": "Exact odd-pivot kernel elimination equivalence (arbitrary finite integer system)"
+}

@@ -1,0 +1,87 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Prior external literature (Erdős 1965; Zixuan He, Zenodo 2026) established the greedy O(log n) bound and the n=64, k=6 threshold via odd/even parity splitting, while leaving n=128, k=7 open and unformalized. Within this hub, the 56-form greedy envelope bound e+(7) <= 50 (and e+(6) <= 19) was previously used informally or in non-Lean scripts, whereas prior trusted Lean 4 proofs on prob_bbff1f8205 covered the constructive odd-integer kernel and general odd-pivot elimination rather than the real-number greedy envelope bound.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Provides an unconditional, end-to-end trusted Lean 4 FORMAL_VERIFIED proof (ev_942145f45db6, standard axioms only, zero sorry/native_decide) over Finset ℝ that every 51 distinct positive real numbers contain an even-free 7-subset (e+(7) <= 50), together with the corollary that every 20 distinct positive real numbers contain an even-free 6-subset (e+(6) <= 19), via formalizing the descending greedy basis and exact 3-form (<= 1) and 5-form (<= 4) linear-inequality bounds.",
+      "limitations": "This theorem proves e+(7) <= 50 rather than the target odd-layer bound e+_odd(7) <= 36 needed to close f(128) >= 7; closing the remaining gap from 50 down to 36 (and combining with E_6 <= 15) remains open.",
+      "literature": [
+        {
+          "checked_scope": "Problem statement, Erdős (1965) p. 188 citation, greedy bound, and open status of f(n) >= floor(log_2 n) and the n=128, k=7 case.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős, Extremal problems in number theory, 1965, p. 188)",
+          "reference_section": "Problem statement and background notes",
+          "relation_to_problem": "Authoritative statement of Erdős Problem #963 on dissociated subsets of n real numbers; n=128, k=7 remains open.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Zenodo record metadata and reported bounds for k=6 (17 odd integers, 31 positive reals, 63 reals for dissociation dimension <= 5); does not cover k=7 or odd-layer exclusion for n=128.",
+          "citation": "Zixuan He (2026), A six-element dissociated subset of any 64 distinct real numbers, Zenodo preprint (24797574)",
+          "reference_section": "Abstract and main bounds for k=6",
+          "relation_to_problem": "Establishes the prior n=64, k=6 threshold via odd/even parity splitting; does not address k=7 or bounded odd-layer exclusion for |O| >= 37.",
+          "url": "https://zenodo.org/records/24797574"
+        },
+        {
+          "checked_scope": "Research notes on short relation height, greedy descending forms, and height-cutoff reductions for Erdős #963.",
+          "citation": "Erdős Problems AI Wiki, Erdős #963 Short Relation Height Research Notes",
+          "reference_section": "Short relation height and bounded-height reductions",
+          "relation_to_problem": "Provides background on bounded-height / short-relation reductions for dissociated subsets; our exact bounded odd-layer exclusion up to max O <= 225 and Lean 4 formalization of e+(7) <= 50 extend beyond prior bounded checks.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/short_relation_height"
+        }
+      ]
+    },
+    {
+      "baseline": "Classical greedy maximal dissociation and ternary-span counting. Public EP963 AI research wiki Proposition 7 gives analogous descending circuit-count bound; existing internal natural-language 56-form envelope results already stated threshold 51.",
+      "classification": "UNCERTAIN",
+      "delta": "Explicit unconditional Lean theorem even-free 51→7 with sharper per-support caps 1 and4; theorem is useful but formal proof is not itself mathematical novelty. No exact external matching statement found in checked material.",
+      "limitations": "Search limited to public sources; no definite priority claim; even-free differs from ordinary dissociation and not full n128.",
+      "literature": [
+        {
+          "checked_scope": "Public statement and open status, notes Erdős greedy floor(log_3 n) baseline; finite n=128 independent of general question.",
+          "citation": "T. F. Bloom, Erdős Problem #963, accessed 2026-12-11",
+          "reference_section": "Current statement and remarks",
+          "relation_to_problem": "Exact problem; does not contain specific rank4/5 primitive odd height bounds.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "General relation between maximal dissociated bases and ternary spans; logarithmic ratio, Boolean cube construction. Not an exhaustive review of all additive combinatorics literature.",
+          "citation": "V. F. Lev and R. Yuster, On the size of dissociated bases (2011)",
+          "reference_section": "Abstract and introduction; maximal dissociated subset spanning argument",
+          "relation_to_problem": "Relevant general maximal basis technique; no directly matching witness rank-specific primitive bounds in checked scope.",
+          "url": "https://math.haifa.ac.il/seva/Papers/DisBases.pdf"
+        },
+        {
+          "checked_scope": "Greedy top-down circuit-count template and sign tail-profile counting for general dissociation; search-retrieved proposition. No exact even-free 51→7 statement in checked section.",
+          "citation": "Erdős Problems AI research wiki, Pairwise circuit data and the ternary projective model, Proposition 7",
+          "reference_section": "Proposition 7 (greedy set from the top)",
+          "relation_to_problem": "Closely related greedy envelope method; explicit odd-support-only 3/5 caps and formal theorem are specific to target.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/pairwise_circuit_models"
+        }
+      ]
+    },
+    {
+      "baseline": "Published literature on Erdős Problem #963 (Erdős Problems #963 page; Lev & Yuster, arXiv:1005.0155v1) studies asymptotic and general dissociated-basis bounds rather than Lean 4 formalizations of even-free greedy envelopes for k=7. Within the problem preflight and prior notes on prob_bbff1f8205, the informal greedy envelope bound e+(7) <= 50 (from 6 + C(6,3) + 4*C(6,5) = 50) was already noted as a baseline upper bound, without an unconditional end-to-end Lean 4 formal proof over Finset ℝ.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "clm_112b214269 / art_681b511576 provides a self-contained, trusted-verifier Lean 4.36 formalization (ev_942145f45db6, standard axioms only, zero native_decide) proving unconditionally over Finset ℝ that every 51 distinct positive reals contain an even-free 7-subset (e+(7) <= 50) and every 20 distinct positive reals contain an even-free 6-subset (e+(6) <= 19). No prior Lean 4 formalization of this exact even-free 56-form greedy envelope bound appeared in our searches.",
+      "limitations": "The numerical envelope e+(7) <= 50 itself was already known informally in the hub preflight and is far from the full n=128, k=7 target f(128) >= 7 (which requires narrowing the odd-layer bound below 37 and combining with parity splitting). Searches covered arXiv catalog queries, web searches, and the Erdős #963 problem page; unindexed preprints or repositories were not exhaustively audited, so novelty is not certified.",
+      "literature": [
+        {
+          "checked_scope": "arXiv abstract and catalog metadata (1005.0155v1) plus known baseline results for dissociated subsets and Erdős Problem #963.",
+          "citation": "Vsevolod F. Lev and Raphael Yuster, \"On the size of dissociated bases,\" arXiv:1005.0155v1 (2010).",
+          "reference_section": "Abstract and main bounds on dissociated bases in finite real/integer sets.",
+          "relation_to_problem": "Establishes baseline bounds on maximum dissociated subsets and dissociated bases in finite sets (Erdős Problem #963); does not contain the Farkas-filtered pair-row Gram bound G_3 = 31,713 or the ||t||^2 <= 98 quotient-lattice height cutoff max O <= 17,451 for |O| >= 33.",
+          "url": "https://arxiv.org/abs/1005.0155v1"
+        },
+        {
+          "checked_scope": "Erdős Problems #963 canonical problem page and linked commentary on dissociated subsets and finite thresholds.",
+          "citation": "Thomas Bloom, \"Erdős Problem #963,\" erdosproblems.com/963.",
+          "reference_section": "Problem statement and known bounds for f(n) (largest dissociated subset in any n-element set of reals).",
+          "relation_to_problem": "Canonical formulation of Erdős Problem #963 (whether f(n) >= floor(log_2 n) for all n, including n=128, k=7); does not contain our Farkas-filtered pair-row Gram bound G_3 = 31,713 or primitive odd height cutoff max O <= 17,451 for |O| >= 33.",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Any sum of at most six pairwise distinct integral vectors in Z^6 each of squared norm at most 5 has squared norm at most 150, and division by any positive integral common factor preserves the bound. Apply to the signed columns of a four- or six-support witness: distinct absolute labels imply distinct signed columns and each ternary odd-support column has squared norm at most five. Thus the original fullnorm.cpp upper bound 150 needs no finite search. This is a separate algebraic component, not a formalization of the complete 66510 archive.",
+  "title": "Enumeration-free full witness norm 150 by pairwise integral inner products"
+}

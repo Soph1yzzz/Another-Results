@@ -1,0 +1,1 @@
+theorem strict_larger_signed_basis (xs : List ℤ) (hs : xs.Pairwise (fun x y => y < x)) : ∃ B : Finset ℤ, B ⊆ xs.toFinset ∧ (∀ w : ℤ → ℤ, (∀ z ∈ B, w z = -1 ∨ w z = 0 ∨ w z = 1) → (∑ z ∈ B, w z * z) = 0 → ∀ z ∈ B, w z = 0) ∧ ∀ x ∈ xs, x ∉ B → ∃ f : ℤ → ℤ, (∀ z ∈ B, f z = -1 ∨ f z = 0 ∨ f z = 1) ∧ (∀ z ∈ B, f z ≠ 0 → x < z) ∧ x = ∑ z ∈ B, f z * z

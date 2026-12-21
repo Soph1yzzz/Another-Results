@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "The exact absolutely-valued nonzero magnitude inequality |A|≤2|P|+1 and sign-normalization are explicitly recorded in the public EP963 proof sketch; sign preservation is also in the small-case paper.",
+      "classification": "KNOWN",
+      "delta": "Lean finite-set implementation plus immediate 128→64 corollary; no new mathematical claim.",
+      "limitations": "Does not prove existence of 7 dissociated elements in 64 positive reals. Formal precheck completed; trusted signed evidence still pending.",
+      "literature": [
+        {
+          "checked_scope": "Explicit P={|a|:a∈A,a≠0}, |A|≤2|P|+1; equivalent positive reduction.",
+          "citation": "Erdős Problems AI, Dissociated subsets: current argument",
+          "reference_section": "Proved reductions",
+          "relation_to_problem": "Exact magnitude cardinality inequality and sign reduction.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Sign changes preserve dissociation; finite nonzero distinct absolute labels define a positive real set.",
+          "citation": "Every Seven Positive Reals Contain a Dissociated Four-Element Subset: Small Cases of an Erdős Problem on Dissociated Sets",
+          "reference_section": "Lemma 2.1(c), Section 4, p.10",
+          "relation_to_problem": "Same absolute-value normalization; cardinality factor follows from at most two signed representatives plus zero.",
+          "url": "https://eulersolve.org/papers/ep-963/paper.pdf?v=299a667f3994"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős Problems research notes Target explicitly state |A|≤2|P|+1 for the nonzero absolute magnitudes and sign-invariant dissociation; Ferudun's October 2026 preprint abstract states the 1+2g+(K) extremal-size identity using signed-to-positive reduction. This count is exactly the elementary fiber argument behind both.",
+      "classification": "KNOWN",
+      "delta": "The Lean version explicitly proves positiveMagnitudeCount and derives 128→64 from integer cardinal arithmetic. It is a precise formal component of the known reduction, not new mathematics.",
+      "limitations": "No claim concerning first exact Lean declaration. No signed verification for this target observed in my earlier read; independent reasoning establishes mathematical alignment but not a kernel verdict.",
+      "literature": [
+        {
+          "checked_scope": "Positive magnitude reduction, integer model, graded 2-adic pivot and bounded-ratio results; searched for rank four, no match.",
+          "citation": "Erdős Problems, Toward the floor(log_2 n) dissociated-subset bound, research notes",
+          "reference_section": "Target, What is established, The route",
+          "relation_to_problem": "Related lower bounds and reduction methods, no listed exact 27-label rank-four classification, 96–318 spectrum or 58/54 signed supersaturation.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Explicit identity between extremal real and positive-real avoidance sizes 1+2g+(K); positive magnitude reduction underlies the identity.",
+          "citation": "Alper Ferudun, Every Seven Positive Reals Contain a Dissociated Four-Element Subset: Small Cases of an Erdős Problem on Dissociated Sets (15 October 2026; unrefereed preprint)",
+          "reference_section": "Abstract, positive-to-real reduction",
+          "relation_to_problem": "Classical elementary signed-to-positive counting context, same exact numerical implication for 128 reals. Not a claim of first Lean formalization.",
+          "url": "https://eulersolve.org/papers/ep-963/"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

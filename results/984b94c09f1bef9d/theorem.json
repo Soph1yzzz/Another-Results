@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For four planar points A,B,C,D whose four increasing-index oriented triangle determinants are all strictly positive, the diagonals AC and BD meet at a common affine point with both interpolation parameters strictly between zero and one. Explicit Cramer's-rule witness, geometric bridge to C1; does not by itself prove the full decagon theorem.",
+  "title": "Strictly cyclic oriented quadrilateral has strict interior diagonal intersection"
+}

@@ -1,0 +1,79 @@
+"""Exact row-space all-odd feasibility; independent determinantal check."""
+from itertools import combinations
+from math import gcd
+from functools import reduce
+from random import Random
+
+def primitive(row):
+    d=reduce(gcd,map(abs,row),0)
+    return [x//d for x in row] if d else row
+
+def odd_kernel(rows,n=6):
+    """Returns (feasible, primitive echelon pivot rows), exact."""
+    remaining=[primitive(list(r)) for r in rows if any(r)]
+    pivots=[]
+    while remaining:
+        p=remaining.pop(0)
+        j=next(i for i,x in enumerate(p) if x%2)
+        pivots.append(p)
+        if sum(p)%2: return False,pivots
+        remaining=[primitive([p[j]*x-r[j]*y for x,y in zip(r,p)]) for r in remaining]
+        remaining=[r for r in remaining if any(r)]
+    return True,pivots
+
+def determinant(a):
+    n=len(a)
+    if n==0:return 1
+    m=[list(r) for r in a];prev=1;sgn=1
+    for k in range(n-1):
+        i=next((i for i in range(k,n) if m[i][k]),None)
+        if i is None:return 0
+        if i!=k:m[i],m[k]=m[k],m[i];sgn=-sgn
+        v=m[k][k]
+        for i in range(k+1,n):
+            for j in range(k+1,n):
+                z=v*m[i][j]-m[i][k]*m[k][j];assert z%prev==0
+                m[i][j]=z//prev
+            m[i][k]=0
+        prev=v
+    return sgn*m[-1][-1]
+
+def determinants_gcd(a):
+    # full row rank is not assumed; gcd of all largest nonzero minors
+    m=len(a);n=len(a[0])
+    for k in range(min(m,n),0,-1):
+        d=0
+        for rr in combinations(range(m),k):
+            for cc in combinations(range(n),k):
+                d=gcd(d,abs(determinant([[a[i][j] for j in cc] for i in rr])))
+                if d==1:break
+            if d==1:break
+        if d:return k,d
+    return 0,1
+
+def independent_odd_kernel(a):
+    # A x = 0 for x = 1 + 2y iff A1 in column lattice of 2A.
+    # Adding A1 to 2A does not change rational column span; lattice
+    # equality follows from equality of determinantal divisors.
+    if not a:return True
+    b=[[2*x for x in r] for r in a]
+    c=[r+[sum(s)] for r,s in zip(b,a)]
+    return determinants_gcd(b)==determinants_gcd(c)
+
+if __name__=='__main__':
+    witness=[[2,1,1,0,0,-2],[0,-1,3,0,0,-2]]
+    # Both rows have even sums and admit strictly increasing positive
+    # real solutions, but their half-difference has odd support (1,1,-1).
+    assert all(sum(r)%2==0 for r in witness)
+    assert not odd_kernel(witness)[0] and not independent_odd_kernel(witness)
+    rng=Random(963128)
+    counts=[0,0]
+    for trial in range(1000):
+        n=rng.randint(2,6);m=rng.randint(1,n)
+        a=[[rng.randint(-3,3) for _ in range(n)] for _ in range(m)]
+        if trial%2==0:
+            for row in a:row[-1]+=sum(row)%2
+        p=odd_kernel(a,n)[0];q=independent_odd_kernel(a)
+        assert p==q,(a,p,q)
+        counts[p]+=1
+    print('1000 exact randomized matrix checks; infeasible, feasible:',counts)

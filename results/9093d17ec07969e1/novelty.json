@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Erdos Problem 963 asks dissociation bound; Lev–Yuster discusses dissociated bases; distinct subset sums literature pertains to main problem, not this isolated linear inequality.",
+      "classification": "UNCERTAIN",
+      "delta": "Terminal inequality is a direct linear substitution: hR implies 2*b5=b1+b2+b3+b4, and hS gives b6−b1−b2=2*b3+b4>b1. This elementary implication merits no independent novelty claim. Its value is trusted formal coverage of the archived rank-two terminal, not a new theorem of arithmetic.",
+      "limitations": "No priority assertion; exact terminal is elementary and not full classification. Searches of literature did not establish occurrence of this specific pair of linear equations.",
+      "literature": [
+        {
+          "checked_scope": "Integer reduction and bounded-ratio/odd bounds; binary residue trees and notes on tiers.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound, Erdős Problems research index",
+          "reference_section": "Target; What is established; The route",
+          "relation_to_problem": "No exact bounded normalized-height61 Mixed8+22 theorem or residue-3 affine repair enumeration in this page; bounded ratio hypothesis differs from max primitive height.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Asymptotic, uniform floor(log2 n)-6, energy bounds and stated lack of practical cutoff.",
+          "citation": "Erdős’s dissociated-subset problem, Cinna Davis research summary",
+          "reference_section": "Result; supporting notes; scope of independent verification",
+          "relation_to_problem": "Does not establish the exact bounded 30-element mixed residue claim; all-size question remains open according to page.",
+          "url": "https://itsdavis.com/solved-conjectures/results/erdos-963-dissociated-subsets/"
+        }
+      ]
+    },
+    {
+      "baseline": "Greedy maximal dissociated sets and descending circuit relations are standard and documented; the exact ordered two-row terminal equality was not retrieved.",
+      "classification": "UNCERTAIN",
+      "delta": "The exact six-anchor plane contradiction is an elementary specialization: b6−b1−b2 = 2 b3+b4 > b1 by substitution and strict order. Its useful delta is exact formalization as a terminal certificate for a particular finite enumeration, not a new substantive mathematical inequality.",
+      "limitations": "No independent novelty or priority claim; lack of exactly matching published statement in limited queries is not evidence of novelty. No claim of full rank-two enumeration or Erdős problem resolution. Author UNCERTAIN retained.",
+      "literature": [
+        {
+          "checked_scope": "Original conjecture and greedy ternary lower bound; no specific ordered six-anchor terminal two-row equations.",
+          "citation": "T. F. Bloom, Erdős Problem #963",
+          "reference_section": "Problem statement and greedy bound",
+          "relation_to_problem": "Broad baseline for greedy rejection, no matching exact terminal certificate.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Descending greedy via signed relations/circuits, not exact rank-two terminal contradiction with b1..b6.",
+          "citation": "Pairwise circuit data and the ternary projective model, Erdős Problems research",
+          "reference_section": "Proposition 7, greedy set from the top",
+          "relation_to_problem": "Related greedy-order structural method; not this exact substitution lemma.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/pairwise_circuit_models"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

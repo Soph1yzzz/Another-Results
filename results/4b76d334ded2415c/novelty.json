@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Erdős sharp dissociated-subset research note explicitly states d(P)=d(A) for nonzero absolute magnitudes and |A|≤2|P|+1; standard ternary relation definition implies independent sign changes preserve dissociation.",
+      "classification": "KNOWN",
+      "delta": "Formal signed Lean implementation of the threshold implication 2n real elements to n positive magnitudes, including fiber cardinality and representative lifting. Independently lane aligned.",
+      "limitations": "Conditional on positive-real extraction theorem at n,k, not unconditional n64 or n128. Known reduction; no mathematical novelty asserted.",
+      "literature": [
+        {
+          "checked_scope": "Search excerpt explicitly states reduction preserving ternary relations, positivity, order and rational linear relations.",
+          "citation": "Erdős Problems research note, Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "Target, integer model reduction",
+          "relation_to_problem": "Direct prior account of positive real to integer reduction; no novelty claimed for formalized implication.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Indexed text explicitly states a maximal dissociated set spans A and adding an element outside signed sumset preserves dissociation.",
+          "citation": "Wolfram MathWorld, Dissociated Set (citing Tao and Vu 2006)",
+          "reference_section": "Maximal dissociated sets and signed span",
+          "relation_to_problem": "Contrapositive is the standard signed representation step.",
+          "url": "https://mathworld.wolfram.com/DissociatedSet.html"
+        }
+      ]
+    },
+    {
+      "baseline": "L212 and sharp-dissociated-subset proof sketch explicitly state d(P)=d(A) and |A|≤2|P|+1. Their argument is exactly the absolute-value fiber counting and sign-flip equivalence.",
+      "classification": "KNOWN",
+      "delta": "Lean theorem of general n,k implication; formal infrastructure, not new mathematical result.",
+      "limitations": "Sources same external AI research project, no priority assertion. Conditional on positive-real guarantee.",
+      "literature": [
+        {
+          "checked_scope": "Explicitly gives |A|≤2|P|+1 and d(P)=d(A) for positive magnitudes of nonzero A.",
+          "citation": "Dissociation bounds from aspect ratio and coefficient imbalance L212",
+          "reference_section": "Symmetric magnitude reduction",
+          "relation_to_problem": "Exact factor-two threshold in formal claim follows directly.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        },
+        {
+          "checked_scope": "Indexed text states integer model preserving ternary relations, positivity, order, and rational relations reduces real case to integer case.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound (Plasma AI)",
+          "reference_section": "Integer model reduction",
+          "relation_to_problem": "The exact lifting lemma is one direction of this established model transfer.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

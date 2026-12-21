@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Form list subset sums with multiplicity by doubling from [0]. Every seven-subselection of the displayed eight odd multiples of three and twenty-one odd nonmultiples using at least four multiples has repeated subset sums. For two displayed eight-label rows, no six is dissociated, some five is, and the list of positive even differences of subset sums common to every dissociated five is exactly as displayed. The first table includes every positive even difference through 60, supporting 31 offsets. For the second row the stated affine deformation indexed by every natural n preserves these six/five properties, with exactly the stated 36 distinct common differences. Its first two labels are consecutive odd integers, so these are primitive examples. Only lower witnesses; no universal upper bound, mixed sufficiency or general solution is claimed.",
+  "title": "Lean: sharpness-side 8+21 obstruction, 31-point offset witness and an infinite primitive 36-spectrum family"
+}

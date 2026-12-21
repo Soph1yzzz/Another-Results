@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "A positive odd integer represented by a ternary combination of at most five odd integers, with all nonzero coefficient labels strictly larger than it, has support cardinality three or five.",
+  "title": "Odd greedy rejection has exactly three or five larger support labels"
+}

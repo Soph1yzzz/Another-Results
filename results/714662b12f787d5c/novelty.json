@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "RREF pivots form an identity submatrix; pivot entries of a linear combination are its coefficients (Leiden Prop.6.23).",
+      "classification": "KNOWN",
+      "delta": "Direct rank-two iff as exact Lean bridge for 4 nonpivot equations in F5^6, no mathematical novelty claimed.",
+      "limitations": "No proof of concrete finite coloring certificate or overall Erdős threshold. Standard elementary linear algebra interface.",
+      "literature": [
+        {
+          "checked_scope": "Search excerpt explicitly identifies combination coefficients with corresponding pivot coordinates in RREF.",
+          "citation": "Linear Algebra I, Leiden University, Proposition 6.23",
+          "reference_section": "Prop. 6.23 proof, pivot entries of row combinations",
+          "relation_to_problem": "Exact general principle behind rank-two coordinate-membership test.",
+          "url": "https://websites.math.leidenuniv.nl/algebra/Linear_Algebra_2024.pdf"
+        },
+        {
+          "checked_scope": "Search excerpt states pivot columns form identity submatrix and nonzero rows span row space.",
+          "citation": "Gilbert Strang, Row reduction and A=CR",
+          "reference_section": "Row reduction, p.3",
+          "relation_to_problem": "Classical RREF basis criterion. Two normalized pivots imply coefficients read directly.",
+          "url": "https://math.mit.edu/~gs/papers/car.pdf"
+        }
+      ]
+    },
+    {
+      "baseline": "Leiden Linear Algebra I Prop. 6.23 explicitly identifies RREF pivot coordinates with linear combination coefficients for arbitrary rank. Immediate membership iff follows. Prop. 7.22 in 2018 course verifies row-space basis.",
+      "classification": "KNOWN",
+      "delta": "Rank-two specialization and Lean interface for efficient certificate replay; no new mathematical theorem.",
+      "limitations": "Exact Lean declaration novelty unassessed; mathematical assertion is classical.",
+      "literature": [
+        {
+          "checked_scope": "Pivot entries equal coefficients.",
+          "citation": "Leiden University, Linear Algebra I (2024), Proposition 6.23",
+          "reference_section": "§6, Proposition 6.23, printed p.118",
+          "relation_to_problem": "Known generic rank result.",
+          "url": "https://websites.math.leidenuniv.nl/algebra/Linear_Algebra_2024.pdf"
+        },
+        {
+          "checked_scope": "Row echelon nonzero rows form row-space basis; pivot argument for independence.",
+          "citation": "Leiden University, Linear Algebra I (2018), Proposition 7.22",
+          "reference_section": "§7, Proposition 7.22",
+          "relation_to_problem": "Standard row-space basis theorem underlying rank-two specialization.",
+          "url": "https://pub.math.leidenuniv.nl/~luijkrmvan/linalg2/2018/Linear_Algebra_2018_pluspolys.pdf"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

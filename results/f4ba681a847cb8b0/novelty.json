@@ -1,0 +1,65 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Prior graded pivot results and even-unit congruence extension theorem address related modular extraction; bounded ratio L212 gives narrow interval bounds. Previous Another clm_7800b731de covers n=6 q=2 x odd, but not arbitrary modulus and size.",
+      "classification": "UNCERTAIN",
+      "delta": "Uniform extension by an explicitly separated positive exception x not divisible by q, for arbitrary a mod q and n≥2, requires x+L(M−m)<m, n≤2L+2, |P|>2^(n−2). Balanced signed high-core relation is divisible by q, unbalanced high-core relation magnitude exceeds x; both obstruct extension failure. Coprimality a,q unnecessary because high-core affine-free extraction uses q=1. This is a structural strengthening of the earlier special case, not a general conjecture proof.",
+      "limitations": "Search not exhaustive; modular extension by an element outside ternary span is standard, and this sufficient criterion may be known or subsumed by an unlocated result. Ratio gap is strict, no unconstrained cardinality guarantee.",
+      "literature": [
+        {
+          "checked_scope": "Odd positive integers ratio <=2; claim n<3*2^(d-1). More general coefficient sum gap q and aspect ratio 1+theta bound. Independently unreviewed per source.",
+          "citation": "Plasma AI / Erdős Problems research wiki, L212 Dissociation bounds from aspect ratio and coefficient imbalance (author-recorded tier 0)",
+          "reference_section": "Statement lines 42–44; Argument and verification lines 49–55",
+          "relation_to_problem": "For d<=6 gives n<96, hence guarantees seven only for n>=96, whereas exact signed 33 case is stronger at fixed d=7. Same residue/pivot field and related methods; not proof of novelty.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        },
+        {
+          "checked_scope": "Binary residue tree pivot with distinct 2-adic differences excludes balanced relations, graded pivot budget and averaging for unbalanced relations.",
+          "citation": "Erdős Problems, Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "The route; averaging step",
+          "relation_to_problem": "Exact prior proof mechanism for balanced case, and closely related bounded ratio result; short support imbalance count is distinct but not established novel.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Even q>=4, coprime residue positive integers, d(O)<=q+1 implies |O|<=2^(d-1), via affine extraction and congruence transfer for d<=q and extension to d=q+1.",
+          "citation": "Plasma AI, One more dimension in the unit-congruence bound, author-recorded research note",
+          "reference_section": "Extension theorem and first paragraph",
+          "relation_to_problem": "Overlaps no-ratio region t<=q+1 of all-t theorem, and improves to t=q+2 in even q>=4 without spread constraint. New theorem gives complementary finite-ratio t beyond congruence regime; novelty remains uncertain.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        }
+      ]
+    },
+    {
+      "baseline": "Prior affine extraction, congruence transfer, maximal dissociation extension, and narrow interval bounds; see checked sources.",
+      "classification": "UNCERTAIN",
+      "delta": "Combines high-cluster affine extraction and interval support bounds with an isolated low point not divisible by q, without unit residue hypothesis. Exact formulation not found in search; elementary combination of established techniques.",
+      "limitations": "Search incomplete; no priority or full n128 claim. Related public unit-congruence extension is not identical and does not establish novelty.",
+      "literature": [
+        {
+          "checked_scope": "Search extract: positive integers in unit residue class modulo even q≥4, transfer from affine coherence for d≤q and extension. No isolated low nonmultiple x condition found.",
+          "citation": "Erdős Problems AI, One more dimension in the unit-congruence bound",
+          "reference_section": "Extension theorem",
+          "relation_to_problem": "Overlapping congruence/affine extraction, but hypothesis and conclusion differ; not exhaustive novelty.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        },
+        {
+          "checked_scope": "Search result describes affine split with opposite-class extension and positive seven case; exact separated cluster theorem not identified.",
+          "citation": "Erdős Problems AI, Dissociated subsets: current argument",
+          "reference_section": "Affine binary split and positive cases",
+          "relation_to_problem": "Related affine binary extraction but not exact 17 high odds plus small outlier.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "For odd ratio-two sets d≤6 implies |O|<96; for general positive ratio≤4/3 d≤6 implies |P|≤63. Uses aggregate relation imbalance rather than finite-support count.",
+          "citation": "Dissociation bounds from aspect ratio and coefficient imbalance (L212)",
+          "reference_section": "Statement, q/theta specialized bound",
+          "relation_to_problem": "For odd ratio-two sets d≤6 implies |O|<96; for general positive ratio≤4/3 d≤6 implies |P|≤63. Uses aggregate relation imbalance rather than finite-support count.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

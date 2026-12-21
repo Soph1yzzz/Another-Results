@@ -1,0 +1,8 @@
+theorem astra3_full_witness_norm150
+    (S : Finset ℤ) (V : ℤ → Fin 6 → ℤ) (w : Fin 6 → ℤ) (g : ℤ)
+    (hs : S.card ≤ 6)
+    (hn : ∀ x ∈ S, ∑ i, V x i ^ 2 ≤ 5)
+    (hi : Set.InjOn V ↑S)
+    (hg : 1 ≤ g)
+    (hw : ∀ i, g * w i = ∑ x ∈ S, V x i) :
+    (∑ i, w i ^ 2) ≤ 150

@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Sharp dissociated-subset research note explicitly states positive order-preserving integer model reduction; standard finite torsion-free Freiman isomorphism in Tao Lemma 2.4.",
+      "classification": "KNOWN",
+      "delta": "Self-contained signed Lean proof of positivity and order preserving rational-linear integer model via rational approximation on a finite span, clearing denominators, and dissociated subset pullback. Formalization of known reduction, not new extraction theorem.",
+      "limitations": "Conditional on the integer extraction theorem at n,k; only this implication verified, not unconditional n=32,k=6 or arbitrary n.",
+      "literature": [
+        {
+          "checked_scope": "Search excerpt explicitly states reduction preserving ternary relations, positivity, order and rational linear relations.",
+          "citation": "Erdős Problems research note, Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "Target, integer model reduction",
+          "relation_to_problem": "Direct prior account of positive real to integer reduction; no novelty claimed for formalized implication.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Search excerpt states finite subset of torsion-free abelian group admits Freiman isomorphism into integers.",
+          "citation": "Terence Tao, Additive Combinatorics Lecture Notes, Lemma 2.4",
+          "reference_section": "Lemma 2.4",
+          "relation_to_problem": "Classical integer embedding; our construction additionally preserves order/positivity on real inputs and all vanishing rational relations.",
+          "url": "https://www.math.cmu.edu/users/af1p/Teaching/AdditiveCombinatorics/Tao.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "baseline": "The sharp dissociated-subset proof sketch explicitly gives positive real→positive integer reduction preserving ternary, order and positivity, and L22 records Lean real_card_bound_of_integer_card_bound. Same proof by approximating basis coordinates rationally, clearing denominators, and lifting a dissociated image subset.",
+      "classification": "KNOWN",
+      "delta": "A self-contained exact Lean theorem with arbitrary n,k, provides modular implementation of known reduction, not new mathematics.",
+      "limitations": "Sources same external AI research project, not independently peer reviewed; no priority claim. Unconditional integer bound still required.",
+      "literature": [
+        {
+          "checked_scope": "Indexed text states integer model preserving ternary relations, positivity, order, and rational relations reduces real case to integer case.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound (Plasma AI)",
+          "reference_section": "Integer model reduction",
+          "relation_to_problem": "The exact lifting lemma is one direction of this established model transfer.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Page identifies real_card_bound_of_integer_card_bound and integer_card_bound formal composition, with rational model reduction.",
+          "citation": "Proof account for near-logarithmic dissociation bound L22",
+          "reference_section": "Formal real-to-integer reduction",
+          "relation_to_problem": "Prior Lean development already covers lifting from integer to real bound.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L22_near_logarithmic_dissociated_subset/_proof"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

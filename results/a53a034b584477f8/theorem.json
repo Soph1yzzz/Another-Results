@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For six odd signed integers of pairwise distinct absolute magnitudes, any nonempty zero ternary relation has support exactly 4 or 6. Per-term oddness implies even support; two terms contradict distinct magnitude. This is a reusable bridge from arbitrary relation witnesses to exact root raw normalization, not full Odd19.",
+  "title": "Six signed distinct-magnitude odd integers: nontrivial ternary relation has support four or six"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For t≥2, let L=floor((t−1)/2). Every finite set P of positive real numbers in [m,M] with m>0, L>0 ⇒ LM≤(L+1)m, and |P|>2^(t−2) contains a t-element dissociated subset. In particular, 33 distinct positive reals of ratio≤4/3 contain a dissociated seven-subset. A rational linear model preserves order, positivity, all signed relations and weak rational aspect-ratio inequality, including equality.",
+  "title": "All-real narrow interval dissociated subset bound via exact rational linear model"
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "The explicit 50-element positive odd set A, with first six descending values B=(289,213,175,159,157,145), has the following properties: B has all 64 subset sums distinct; every remaining x in A is a difference of two B-subset sums, so descending greedy dissociation stops after exactly six choices. Nevertheless T=(3,11,13,15,33,65,133,289) has all 256 subset sums distinct. Thus the 51 guarantee for the descending greedy algorithm is sharp, but the example is not a counterexample to existence of a dissociated seven. The same witness yields 44 distinct feasible extra values from the 56 greedy forms; any rank-free improvement must exploit more than simultaneous strict greedy inequalities.",
+  "title": "Sharp obstruction to the descending greedy odd51 envelope: 50 odd positives, greedy six, dissociated eight"
+}

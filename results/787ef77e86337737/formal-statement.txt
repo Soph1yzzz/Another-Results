@@ -1,0 +1,7 @@
+theorem greedy_saturation_exact_cone (a b c d e f : Int)
+    (ha : 0 < a) (hb : a < b) (hc : b < c) (hd : c < d) (he : d < e) (hf : e < f) :
+    (∀ i : Fin 56, i.val ∉ ([41,53,47,34,25,22,10,31,38,50,44,13] : List Nat) →
+      (fun v l => -l < v ∧ v < l)
+        (([-a-b+c,-a-b+d,-a-c+d,-b-c+d,-a-b+e,-a-c+e,-b-c+e,-a-d+e,-b-d+e,-c-d+e,-a-b-c-d+e,a-b-c-d+e,-a+b-c-d+e,a+b-c-d+e,-a-b+c-d+e,-a-b-c+d+e,-a-b+f,-a-c+f,-b-c+f,-a-d+f,-b-d+f,-c-d+f,-a-b-c-d+f,a-b-c-d+f,-a+b-c-d+f,a+b-c-d+f,-a-b+c-d+f,-a-b-c+d+f,-a-e+f,-b-e+f,-c-e+f,-a-b-c-e+f,a-b-c-e+f,-a+b-c-e+f,a+b-c-e+f,-a-b+c-e+f,-a-b-c+e+f,-d-e+f,-a-b-d-e+f,a-b-d-e+f,-a+b-d-e+f,a+b-d-e+f,-a-b+d-e+f,-a-b-d+e+f,-a-c-d-e+f,a-c-d-e+f,-a+c-d-e+f,a+c-d-e+f,-a-c+d-e+f,-a-c-d+e+f,-b-c-d-e+f,b-c-d-e+f,-b+c-d-e+f,b+c-d-e+f,-b-c+d-e+f,-b-c-d+e+f] : List Int)[i.val]?.getD 0)
+        (([a,a,a,b,a,a,b,a,b,c,a,a,a,a,a,a,a,a,b,a,b,c,a,a,a,a,a,a,a,b,c,a,a,a,a,a,a,d,a,a,a,a,a,a,a,a,a,a,a,a,b,b,b,b,b,b] : List Int)[i.val]?.getD 0)) ↔
+    b + c + d < 2 * a + e ∧ c + d + e < 2 * a + f ∧ e + f < 2 * a + b + c

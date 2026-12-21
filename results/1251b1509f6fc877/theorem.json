@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Dissociation means distinct subset sums, equivalently no nonzero {-1,0,1} coefficient relation.\",\"k>=2; no positivity assumption needed for the lower bound.\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For every dissociated finite subset B of R of cardinality k>=2, |{b-a:a,b in B,b>a}| >= binom(k,2)-(k-2). This bound is sharp for every k>=2, realized by positive integer sets. In particular k=7 implies at least 16 distinct positive differences (rather than 11).",
+  "title": "Sharp positive-difference lower bound for arbitrary dissociated k-sets"
+}

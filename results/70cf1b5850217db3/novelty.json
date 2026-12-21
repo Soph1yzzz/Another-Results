@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Nat.testBit_and in Lean 4 core and nat.test_bit_land in older Lean 3 core give testBit of bitwise AND as Boolean conjunction, a standard bitset identity.",
+      "classification": "KNOWN",
+      "delta": "Immediate particular implication g AND u=g and g.testBit k=true implies u.testBit k=true, packaged as reusable formal lemma for graph certificate containment. No mathematical novelty.",
+      "limitations": "Only bitmask pointwise containment, no graph extraction or clique bound.",
+      "literature": [
+        {
+          "checked_scope": "Exact coordinatewise Boolean conjunction for the bitwise AND of two natural numbers.",
+          "citation": "Lean core documentation, Init.Data.Nat.Bitwise.Lemmas, Nat.testBit_and.",
+          "reference_section": "Nat.testBit_and",
+          "relation_to_problem": "The submitted implication is a direct standard consequence of the already existing theorem.",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Bitwise/Lemmas.html#Nat.testBit_and"
+        },
+        {
+          "checked_scope": "Earlier Lean 3 theorem bitwise AND evaluates as per-bit Boolean AND, equivalent substantive identity.",
+          "citation": "Lean 3 core bitwise documentation, nat.test_bit_land.",
+          "reference_section": "nat.test_bit_land",
+          "relation_to_problem": "Separate older source/version showing the identity predates our proof.",
+          "url": "https://leanprover-community.github.io/mathlib_docs/init/data/nat/bitwise.html"
+        }
+      ]
+    },
+    {
+      "baseline": "Nat.testBit_and is an explicit prior Lean library lemma. Bitmask intersection corresponds to set intersection; equality to first operand implies subset relation.",
+      "classification": "KNOWN",
+      "delta": "Simple reusable wrapper for formal proof composition through packed adjacency masks, not a new mathematical result. Literal conclusion follows by congrArg and boolean simplification.",
+      "limitations": "No graph extraction, no graph-specific color certificate, no original theorem. If author uncertainty reflects implementation priority, no priority asserted.",
+      "literature": [
+        {
+          "checked_scope": "Exact library theorem: bit test of bitwise AND equals conjunction of individual bit tests.",
+          "citation": "Lean 4 core API, Init.Data.Nat.Bitwise.Lemmas.",
+          "reference_section": "Nat.testBit_and",
+          "relation_to_problem": "Immediate application proves exact claim, no mathematical novelty.",
+          "url": "https://lean-lang.org/doc/api/Init/Data/Nat/Bitwise/Lemmas.html"
+        },
+        {
+          "checked_scope": "Submask is equivalent to set inclusion; bitwise AND yields a submask of each input.",
+          "citation": "Codeforces tutorial, Bitmasks and sets are two sides of the same coin.",
+          "reference_section": "Submasks and supermasks and subset search",
+          "relation_to_problem": "Same elementary containment implication, independent educational description of established technique.",
+          "url": "https://codeforces.com/blog/entry/145041"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

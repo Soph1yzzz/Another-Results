@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Given 19+ positive odd integers, an at-most-five-element basis subset such that each outside value is a ternary sum of strictly larger basis elements must have cardinality exactly five. If it had at most four, every rejection is triple-supported and there are at most C(4,3)=4 distinct extras. Bridge from greedy representation to explicit Odd19 saturated labels.",
+  "title": "Any descending-rejection envelope for 19 positive odd values needs five basis elements"
+}

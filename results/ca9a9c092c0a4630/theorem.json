@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Let P,Q be finite integer sets; P⊂[m,M] in one residue class a modulo q, m>0; Q consists of nonnegative integers, and its image is dissociated modulo q in the sense that divisibility by q of a ternary signed sum forces every coefficient zero. For n≥2, L≥0, n≤2L+2, if |P|>2^(n−2), and sum(Q)+L(M−m)<m, then P∪Q contains n+|Q| dissociated elements. Proof selects n affine-free high elements and adjoins all low elements. This is a strict-gap sufficient criterion, not an unconditional threshold.",
+  "title": "Concentrated residue interval plus a modularly dissociated low block"
+}

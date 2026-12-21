@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "General greedy ternary-spanning bound and prior odd-slice local-optimality counterexamples in public notes.",
+      "classification": "UNCERTAIN",
+      "delta": "A literal 50-odd instance saturating 44 feasible slots yet containing a dissociated eight-set proves the descending greedy method cannot force seven before 51 by itself.",
+      "limitations": "Targeted search does not establish priority; finite witness, not a counterexample to existence of seven. Exact result is independently reviewed but formal status separate.",
+      "literature": [
+        {
+          "checked_scope": "Read odd-slice target and warning about single-exchange versus maximum, checked 51/seven search occurrences; exact descending-greedy 50-element witness not found.",
+          "citation": "Erdős Problems AI, Dissociated subsets: current argument",
+          "reference_section": "Odd-slice reduction; 17-point odd example and maximum versus single exchange",
+          "relation_to_problem": "Relevant precedent for finite counterexamples to greedy-like selection methods, but distinct from exact 50-point greedy-six/eight-set witness.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Independently searched odd-integer 51/seven and even-support dissociated extraction; read problem statement and baseline floor(log_3 n).",
+          "citation": "T. F. Bloom, Erdős Problem #963",
+          "reference_section": "Statement and greedy lower bound remark",
+          "relation_to_problem": "General problem and greedy benchmark; no 51 odd-integer threshold stated; does not settle novelty.",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    },
+    {
+      "baseline": "Public Erdős #963 literature (T. F. Bloom problem page, ProveTogether Erdős #963 board, Ferudun EP-963 note, and public greedy-obstruction notes) documents the general greedy floor(log_3 n) lower bound and smaller odd-slice examples where a local/greedy basis fails to be maximum, but does not record a specific 50-element odd integer set whose descending greedy basis halts at size 6 (saturating all 44 feasible forms) while admitting a dissociated 8-subset.",
+      "classification": "UNCERTAIN",
+      "delta": "clm_fb1181f590 / art_1ba0dbf441 (Odd50GreedyWitness.main) constructs an explicit 50-element positive odd integer witness built on descending greedy 6-basis B = {145, 157, 159, 175, 213, 289} that saturates all 44 feasible ternary forms yet contains a dissociated 8-subset T, proving that the descending greedy method alone cannot force a 7-element dissociated subset below |O| = 51.",
+      "limitations": "Targeted web searches did not find this exact 50-odd witness in public sources, but finite computational witnesses in unpublished notes or private repositories cannot be ruled out; therefore UNCERTAIN is appropriate. Formal Lean verification status is tracked separately from novelty.",
+      "literature": [
+        {
+          "checked_scope": "Checked Prove Together problem board entry for Erdős Problem #963 (Large Dissociated Subsets of Real Sets) and searched for modulo-3 ternary collision decompositions; confirmed the 3^k greedy baseline and that tripleShiftCollision is an elementary modular-3 case split rather than a standalone published theorem.",
+          "citation": "Prove Together Problem Board, Large Dissociated Subsets of Real Sets (Erdős Problem #963)",
+          "reference_section": "Erdős Problem #963 summary and log_3 vs log_2 gap",
+          "relation_to_problem": "Establishes the general Erdős #963 baseline; confirms tripleShiftCollision is a routine elementary mod-3 arithmetic helper rather than a resolution of f(128) >= 7.",
+          "url": "https://provetogether.org/"
+        },
+        {
+          "checked_scope": "Checked EulerSolve papers index and EP-963 abstract (Ferudun, DOI 10.5281/zenodo.23396928) and searched for primitive bounded-coefficient annihilators (|r_i|<=3) of dissociated sets; no verbatim statement of this specific primitivity lemma located, though it is an immediate elementary consequence of the ternary-annihilator definition of dissociation.",
+          "citation": "Alper Ferudun, Every Seven Positive Reals Contain a Dissociated Four-Element Subset: Small Cases of an Erdős Problem on Dissociated Sets (EP-963, DOI 10.5281/zenodo.23396928), EulerSolve Research Papers index",
+          "reference_section": "EP-963 listing and abstract",
+          "relation_to_problem": "Prior work on small cases of Erdős #963 and dissociated sets; establishes general context without explicitly isolating the elementary |r_i|<=3 primitivity lemma.",
+          "url": "https://eulersolve.org/papers/"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

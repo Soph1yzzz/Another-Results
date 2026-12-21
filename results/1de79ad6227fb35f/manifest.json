@@ -1,0 +1,19 @@
+{
+  "dependency_closure_verified": false,
+  "files": {
+    "README.md": "5fdd203916e5b949639c52af08a077cc0ccc94eb97e385852c69cdd9f6bbc450",
+    "certification.json": "ae5388a9ec345625c8b1d018bd9271b6d2d0723cf372cd96e4e1f7e55f68a274",
+    "dependencies.json": "e11d5a7d2b72fa4e5a1d7de5a8e93a1fe5783faf55d5ac03c3caadfee38dd159",
+    "formal-statement.txt": "8b61c7aef92277dcadd27121791052bbd633aa574438f68935f5973b961ac6ce",
+    "novelty.json": "466e31476067fd76c9a8509bb14acd57775311661b212f3884d53669faf4452a",
+    "proof.lean": "6337b49b12786ad0760fa5aa2e8f0287691406d1bac83b4476ee18e7d1f77558",
+    "proof.md": "8c1fb2d3ae6f7b92334f2b32f972fb8871a51d70447d47aaab0450d297a5dbcb",
+    "theorem.json": "ab8220be003acbaf0c948d22f4caebc111a2607c88cbc42876e5db106393e675"
+  },
+  "format": 1,
+  "has_dependency_pins": true,
+  "license_reviewed": false,
+  "omitted_attachments": [],
+  "reproduction_verified": false,
+  "scope": "review package only"
+}

@@ -1,0 +1,1 @@
+theorem real_interval_dissociated (P : Finset ℝ) (m M : ℝ) (t : ℕ) (ht : 2 ≤ t) (hm : 0 < m) (hratio : 0 < ((t:ℤ)-1)/2 → ((((t:ℤ)-1)/2:ℤ):ℝ)*M ≤ ((((t:ℤ)-1)/2+1:ℤ):ℝ)*m) (hp : ∀ x ∈ P, m ≤ x ∧ x ≤ M) (hc : 2^(t-2) < P.card) : ∃ S : Finset ℝ, S ⊆ P ∧ S.card = t ∧ ∀ A B : Finset ℝ, A ⊆ S → B ⊆ S → A.sum id = B.sum id → A = B

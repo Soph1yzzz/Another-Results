@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For natural number bitmasks g,u with g AND u = g, every bit set in g is set in u. This is the reusable elementary transfer step, not an arithmetic graph extraction theorem.",
+  "title": "Generic packed bitmask containment preserves edges"
+}

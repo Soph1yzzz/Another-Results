@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "If an array-indexed reverse-unit-propagation certificate checker succeeds on a finite sequence until an empty learned clause, the initial Boolean CNF is unsatisfiable. Each antecedent is looked up by index, checked against known literals, and learned clauses appended, rejecting missing indices. The fold checker terminates at the first empty clause, which is enough for unsatisfiability. General soundness, not the concrete decagon certificate.",
+  "title": "Indexed RUP multi-step trace checker soundness"
+}

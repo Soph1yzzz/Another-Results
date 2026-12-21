@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Classical graph proper coloring is upper bound for clique number (standard maximum clique branch-and-bound). Internal clm_da8e6725c7 already established rank0 graph max16 by computation.",
+      "classification": "KNOWN",
+      "delta": "Provides explicit proper 16-coloring and Lean formal graph bound on the same exact 56 bit masks; mathematical finite graph bound already known internally, no external independent novelty assertion.",
+      "limitations": "Only explicit graph, not arithmetic-to-graph mapping or rank1/2. Standard coloring argument.",
+      "literature": [
+        {
+          "checked_scope": "Classical graph-coloring upper bound in maximum clique search, general branch-and-bound approach.",
+          "citation": "Etsuji Tomita et al., A simple and efficient branch and bound algorithm for finding a maximum clique with experimental evaluations, Systems and Computers in Japan 28(5), 1997",
+          "reference_section": "Abstract; clique upper-bound pruning",
+          "relation_to_problem": "Proper coloring certifies that the specific rank-zero graph has no clique larger than the number of colors; the graph itself is internal to Another.",
+          "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/%28SICI%291520-684X%28199705%2928%3A5%3C60%3A%3AAID-SCJ7%3E3.0.CO%3B2-M"
+        },
+        {
+          "checked_scope": "Integer reduction and bounded-ratio/odd bounds; binary residue trees and notes on tiers.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound, Erdős Problems research index",
+          "reference_section": "Target; What is established; The route",
+          "relation_to_problem": "No exact bounded normalized-height61 Mixed8+22 theorem or residue-3 affine repair enumeration in this page; bounded ratio hypothesis differs from max primitive height.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Prior art covers ternary circuit compatibility and graphic-rank color families on subset-sum cubes, not this fixed strict-positive pair-omission graph. Standard proper coloring certificates do not itself constitute a new general theorem. Internal rank-zero proof uses the same graph.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact 56-vertex rank-zero graph certificate proper 16-coloring independently reconstructed by strict Fourier–Motzkin; 193 incompatible pairs, 620 automatic before greedy, 539 final edges, 1078 oriented mask checks and trusted formal certificate ev_19bb18c90754. This is a formal component for the archived arithmetic obstruction, not a new rank-zero mathematical bound relative to the team's earlier construction.",
+      "limitations": "No exact equivalent found externally in indexed scope; finite exact graph and certificate, not general result or a priority claim. Arithmetic generator and full parent coverage must remain separate from the certificate's Lean verdict.",
+      "literature": [
+        {
+          "checked_scope": "Colors represent ambient values on subset-sum graph; graphic rank of a color family, not proper vertex coloring of pair-omission graph.",
+          "citation": "Restrictions on a deficient color family, erdosproblems.ai",
+          "reference_section": "Definitions and distinct unsigned support inequality",
+          "relation_to_problem": "Related graph approach but different graph, rank and conclusion. Does not contain 56-vertex 16-color certificate.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/forest_restrictions"
+        },
+        {
+          "checked_scope": "Signed ternary circuit compatibility, projective finite-field models, pairwise ceiling (3^d−1)/2.",
+          "citation": "Pairwise circuit data and the ternary projective model",
+          "reference_section": "Ternary projective model, Theorem 3",
+          "relation_to_problem": "Related ternary relation classification; no strict-positive order graph or exact rank-zero 16-color certificate.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/pairwise_circuit_models"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

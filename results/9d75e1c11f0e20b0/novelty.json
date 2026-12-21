@@ -1,0 +1,72 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "General distinct-subset-sum conjecture and subset-sum collection estimates in literature records; previous integer residue/interval result clm_834c13141e.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Explicit real interval bound with L=floor((t-1)/2), |P|>2^(t-2), LM<=(L+1)m, preserving endpoint equality via signed rational linear modeling. At t=7, 33 positive reals within ratio 4/3 suffice; earlier checked counting bound gave 63 maximum for d<=6 under ratio 4/3.",
+      "limitations": "Not unrestricted Erdős #963, not a priority claim. Literature search is incomplete; independent reviewer must assess whether this exact bound follows from known results.",
+      "literature": [
+        {
+          "checked_scope": "Known dyadic pivot mechanism and exclusion of balanced relations; ratio-two odd bound |O|<3*2^(d−1), not independent review.",
+          "citation": "Graded pivot certificates (Plasma AI, author-recorded)",
+          "reference_section": "Graded pivot lemma and special cases",
+          "relation_to_problem": "Known dyadic pivot mechanism and exclusion of balanced relations; ratio-two odd bound |O|<3*2^(d−1), not independent review.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/pivot_certificates"
+        },
+        {
+          "checked_scope": "For odd ratio-two sets d≤6 implies |O|<96; for general positive ratio≤4/3 d≤6 implies |P|≤63. Uses aggregate relation imbalance rather than finite-support count.",
+          "citation": "Dissociation bounds from aspect ratio and coefficient imbalance (L212)",
+          "reference_section": "Statement, q/theta specialized bound",
+          "relation_to_problem": "For odd ratio-two sets d≤6 implies |O|<96; for general positive ratio≤4/3 d≤6 implies |P|≤63. Uses aggregate relation imbalance rather than finite-support count.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        },
+        {
+          "checked_scope": "Known unit-residue affine-coherence bound |O|≤2^(d−1) when q even≥4 and d≤q+1; no interval bound needed, distinct regime and overlaps our L≤0 case.",
+          "citation": "One more dimension in the unit-congruence bound",
+          "reference_section": "Extension theorem",
+          "relation_to_problem": "Known unit-residue affine-coherence bound |O|≤2^(d−1) when q even≥4 and d≤q+1; no interval bound needed, distinct regime and overlaps our L≤0 case.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        }
+      ]
+    },
+    {
+      "baseline": "L212 (author-recorded tier 0) for q=1 and theta=1/3 gives |P|≤2^d−1 at ratio≤4/3; its finite integer model described in same note and sharp-dissociated-subset sketch. Integer affine extraction and residue interval bound previously independently checked in Another.",
+      "classification": "UNCERTAIN",
+      "delta": "Here t=7 requires only 33 rather than 64 points at ratio≤4/3 (L212 would establish d≥6 at 33 and d≥7 at 64). General L=floor((t−1)/2) threshold is |P|>2^(t−2) with ratio≤1+1/L when L>0, exploiting relation support size≤t rather than all relations. Independent proof uses affine-free selection then real interval inequalities, not necessarily exact ratio model.",
+      "limitations": "Novelty cannot be established by this limited search. Integer transfer is known technique and stronger bound might be a consequence of other previously published results. Not unrestricted n128.",
+      "literature": [
+        {
+          "checked_scope": "Odd positive integers ratio <=2; claim n<3*2^(d-1). More general coefficient sum gap q and aspect ratio 1+theta bound. Independently unreviewed per source.",
+          "citation": "Plasma AI / Erdős Problems research wiki, L212 Dissociation bounds from aspect ratio and coefficient imbalance (author-recorded tier 0)",
+          "reference_section": "Statement lines 42–44; Argument and verification lines 49–55",
+          "relation_to_problem": "For d<=6 gives n<96, hence guarantees seven only for n>=96, whereas exact signed 33 case is stronger at fixed d=7. Same residue/pivot field and related methods; not proof of novelty.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset"
+        },
+        {
+          "checked_scope": "Indexed evidence includes odd progression dissociation numbers through five parameters and some finite examples; no exact P* pool or rank-conditioned determinant cutoffs located.",
+          "citation": "Erdős Problems AI research wiki: sharp dissociated-subset bound, Evidence",
+          "reference_section": "Odd progressions and exhaustive dissociation examples",
+          "relation_to_problem": "Related computational dissociation baseline, not evidence of priority or independent verification.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/evidence"
+        },
+        {
+          "checked_scope": "Indexed theorem descriptions and original question on log2 lower bound; no rank-five primitive odd height bound 3399 identified.",
+          "citation": "Google DeepMind Formal Conjectures, FormalConjectures.ErdosProblems.963",
+          "reference_section": "f_le, erdos_963.variants.greedy and conjecture statement",
+          "relation_to_problem": "Baseline general statement; our result is only finite conditional cutoff, not full conjecture.",
+          "url": "https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB963%C2%BB/"
+        },
+        {
+          "checked_scope": "Indexed passage shows dissociated residue classes adjoined to a basis, with coefficients eliminated modulo subgroup.",
+          "citation": "Erdős Problems wiki, Arbitrary-defect cases from the finite residue quotient",
+          "reference_section": "Dissociated residues and quotient extension",
+          "relation_to_problem": "General quotient-extension principle underlying the special two-residue arithmetic lemma.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/quotient_special_cases"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

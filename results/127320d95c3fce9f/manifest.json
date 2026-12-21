@@ -1,0 +1,42 @@
+{
+  "dependency_closure_verified": false,
+  "files": {
+    "README.md": "e4966890602687e68f4696833dd7345b5f7f1466559743adbe4e1a24a323ce4b",
+    "attachments/source-02.json": "264b64b916f54fc3cf06baebe5df20af92ea05e9a7f034d913d0649d6ffa1fd6",
+    "attachments/source-02.txt": "d9df5a660a5ed1b3bb36f764c1749d50276f8ff0b4fc89350eb4475e6da550dc",
+    "attachments/source-04.json": "ac2e1c4a558979a5fc8b55b71c7677a3c61d6e9d7ab4058a5accfb42d8b7bd41",
+    "attachments/source-04.txt": "d98d8eef0916bd03ec89b1e6fe34c4a7f1ea81208e15ecb5bd87e83bbe241c72",
+    "certification.json": "78bf32297c9f3ed46e9385a6e1cf70630753a7cad4b88ef3ce39d7c86cbe5efd",
+    "dependencies.json": "d81671b332e4ced316c792503cca904f65098496cfe5450998bc963b29e4874f",
+    "formal-statement.txt": "1652cf7b197592daf08f972b031d2da9f8b85b24391bf65464ae97f04c44457c",
+    "novelty.json": "8f26fe6ee953a986bed60880ced680d1934b510422165542334317f4244f11d3",
+    "proof.lean": "a7fdd475575d89e5624fddcadcfc5576a4796b48286bb6eee3e5fc8560fa916c",
+    "proof.md": "7974ae38b2ea25b62ca47ad42bb309d259d4622799ffcb21afffa5c89d7307bd",
+    "theorem.json": "5c91f046df039d4293add14515db0bf1f4ee53b1739810697afc18a53f33fffd"
+  },
+  "format": 1,
+  "has_dependency_pins": true,
+  "license_reviewed": false,
+  "omitted_attachments": [
+    {
+      "kind": "EXECUTION_LOG",
+      "reason": "not in export allowlist",
+      "scope": "source",
+      "sha256": "c75f293236a0acc3dab3e2a9b89c8e14c96d6a3be17e6b6db0602ac6b6d04e9b"
+    },
+    {
+      "kind": "EXECUTION_LOG",
+      "reason": "not in export allowlist",
+      "scope": "source",
+      "sha256": "8be19353c8013e8b352ac7203786e81fa6c27e69c7d910f9aa3e1945cb4af954"
+    },
+    {
+      "kind": "CERTIFICATE",
+      "reason": "binary requires review",
+      "scope": "source",
+      "sha256": "0453132b24968c6ceee1432131746be18b30859f1f1e4cd8026eaba4980bc7c1"
+    }
+  ],
+  "reproduction_verified": false,
+  "scope": "review package only"
+}

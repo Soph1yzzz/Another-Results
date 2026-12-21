@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Tao Additive Combinatorics lecture notes Lemma 2.4 finite torsion-free Freiman isomorphism, and standard dissociated set signed relation definition. A rational-linear injective integer model preserves zero relations in the forward direction.",
+      "classification": "KNOWN",
+      "delta": "Machine-checked pullback of dissociated subsets of a finite integer image under a cleared rational linear map; explicit inverse on the finite image. No independent mathematical novelty asserted.",
+      "limitations": "Conditional on the stated integer model and injectivity. It does not establish existence of a positive model or the target extraction bound by itself.",
+      "literature": [
+        {
+          "checked_scope": "Search excerpt states finite subset of torsion-free abelian group admits Freiman isomorphism into integers.",
+          "citation": "Terence Tao, Additive Combinatorics Lecture Notes, Lemma 2.4",
+          "reference_section": "Lemma 2.4",
+          "relation_to_problem": "Classical integer embedding; our construction additionally preserves order/positivity on real inputs and all vanishing rational relations.",
+          "url": "https://www.math.cmu.edu/users/af1p/Teaching/AdditiveCombinatorics/Tao.pdf#page=5"
+        },
+        {
+          "checked_scope": "Indexed text explicitly states a maximal dissociated set spans A and adding an element outside signed sumset preserves dissociation.",
+          "citation": "Wolfram MathWorld, Dissociated Set (citing Tao and Vu 2006)",
+          "reference_section": "Maximal dissociated sets and signed span",
+          "relation_to_problem": "Contrapositive is the standard signed representation step.",
+          "url": "https://mathworld.wolfram.com/DissociatedSet.html"
+        }
+      ]
+    },
+    {
+      "baseline": "Prior real-to-integer realization explicitly preserves signed relations and distinctness; L22 records machine-checked real-bound transfer.",
+      "classification": "KNOWN",
+      "delta": "Exact Finset inverse-image and ternary coefficient pushforward formalization, useful modular infrastructure; no new mathematical implication.",
+      "limitations": "Sources same external AI research project, not independently peer reviewed; no priority claim. The formal target is a conditional lifting rule, not the universal integer-model construction.",
+      "literature": [
+        {
+          "checked_scope": "Indexed text states integer model preserving ternary relations, positivity, order, and rational relations reduces real case to integer case.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound (Plasma AI)",
+          "reference_section": "Integer model reduction",
+          "relation_to_problem": "The exact lifting lemma is one direction of this established model transfer.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Page identifies real_card_bound_of_integer_card_bound and integer_card_bound formal composition, with rational model reduction.",
+          "citation": "Proof account for near-logarithmic dissociation bound L22",
+          "reference_section": "Formal real-to-integer reduction",
+          "relation_to_problem": "Prior Lean development already covers lifting from integer to real bound.",
+          "url": "https://erdosproblems.ai/wiki/theory/number_theory/L22_near_logarithmic_dissociated_subset/_proof"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

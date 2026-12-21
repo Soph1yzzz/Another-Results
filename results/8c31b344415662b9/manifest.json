@@ -1,0 +1,74 @@
+{
+  "dependency_closure_verified": false,
+  "files": {
+    "README.md": "299371452febf31bcfc15a385f01c0bdb5b7eb74aaf5f42d64b7098cbf6cf071",
+    "attachments/formal-00.json": "aaac93002f1adcf47eb9504aa6d587523025d9a8cc1ebc6384a5dd53a98c0072",
+    "attachments/formal-00.txt": "50b3398956ee6803f660502fd4f9ef30524c49be422fe451fe4546a781c5aeb8",
+    "attachments/formal-01.json": "bed346f3e9190f6aacb13ba7199a213d2a813be12d7139f8e0213f42da4871c6",
+    "attachments/formal-01.txt": "4c1ad337d619c3a4d2cef6235302b591498f3da1841dd080114febe9b09db429",
+    "attachments/formal-03.json": "c79f6028204a32eaf4ee97f0ab05016f91779f9db2efea85c6ff8824f40d3008",
+    "attachments/formal-03.txt": "7792746983d844f0d2b7f7c6af765267a3bf29b6ad7e199137f176deb47ca103",
+    "attachments/formal-04.json": "76987ac37a339ae5b9c1ea120571bcf4489f689e2795560f8c612a348285fac8",
+    "attachments/formal-04.txt": "5812454aeb924e4074a3b7326a45702cc4131176f760d536df62ba0eac0ac49a",
+    "attachments/formal-06.json": "1c7301605dcea6dc0a5414194e10b3b868a3f2abd1cdef5e48cbf39c3b1a402f",
+    "attachments/formal-06.txt": "272ca3a8d9e57c55638a69e357f833375cd10b02bada10e7752e23d1950f53a8",
+    "attachments/source-00.json": "4be28ec39dcde4028b45814ae8effdc75b739a0c7273caa13a446e4f86fbeac0",
+    "attachments/source-00.txt": "9574e08c0b1e2f6d1f03d8e6b38634dad42699df9c4235513bb1b9184b8d44e2",
+    "attachments/source-02.json": "9b22ca6618797d13f37ae44439be568052ebf8f8b7fb11387d09facf9ebd7226",
+    "attachments/source-02.txt": "144d77137f661dc0b553d64fe6715842b9ed90bface4627799ad7e4cfc70e6fb",
+    "attachments/source-04.json": "ac10901d08aebda4540159353013e01e8df249345e44b67d5046b4fde9d63664",
+    "attachments/source-04.txt": "de1f167a8733702c8819f504922b9dccaa234bcf75dea3da13d60cc489b99fda",
+    "attachments/source-07.json": "8ac343cea6ef77eeef42acacca9774ff1bee2f11d42ac608572aedef8db47f27",
+    "attachments/source-07.txt": "fcbf1396d52ffef6e7b6d89879147c5b60a5379a996bb77f0d5d8e1fbd994538",
+    "certification.json": "0b05c6d4c595abc4a58326276b6bf0f3ab33abb2681eb0215d113443244becd0",
+    "dependencies.json": "8278df622776c844e8fce3b555e5c819f6be08520b9ce1562c966731d08fe7ec",
+    "formal-statement.txt": "7d70ec02208032e79873130b004138863a4894304511fc912e92a70a4f02c63f",
+    "novelty.json": "b30ee1dd9fa1cdec20131a36cda69d74f3da94c54e5d8b8c529627d3ad8387b8",
+    "proof.lean": "829c4f5d1810a2474fcb30e3ffec31448f439dc817c601098b82c0871bebab7b",
+    "proof.md": "e6ade4737a2e11bcde6871459046f3f26af4edff86a71b1ad18eb968605d2999",
+    "theorem.json": "7e32811c47fe160309b5b1db929c148a3d710939c6e7d5d5eb54e00c108346c7"
+  },
+  "format": 1,
+  "has_dependency_pins": true,
+  "license_reviewed": false,
+  "omitted_attachments": [
+    {
+      "kind": "EXECUTION_LOG",
+      "reason": "not in export allowlist",
+      "scope": "source",
+      "sha256": "46f8525248598962edbaccde20a880de939db6fb2135525e9f7f5e76c10b0302"
+    },
+    {
+      "kind": "EXECUTION_LOG",
+      "reason": "not in export allowlist",
+      "scope": "source",
+      "sha256": "46f8525248598962edbaccde20a880de939db6fb2135525e9f7f5e76c10b0302"
+    },
+    {
+      "kind": "EXECUTION_LOG",
+      "reason": "not in export allowlist",
+      "scope": "source",
+      "sha256": "ddf6bb57f5ee31f62d1d6112da4a8ae9ac7025249de194e4824e73c79aefd81b"
+    },
+    {
+      "kind": "EXECUTION_LOG",
+      "reason": "not in export allowlist",
+      "scope": "source",
+      "sha256": "9f812d23fa5162fb9c47c09b13e8b1bf4d0e03bf746b3a35bd5948cb82a06ed1"
+    },
+    {
+      "kind": "EXECUTION_LOG",
+      "reason": "not in export allowlist",
+      "scope": "formal",
+      "sha256": "2b69212221af4a6a562feaca49af76b420171ccd2b5f1a197474fc3c82ed6e1e"
+    },
+    {
+      "kind": "EXECUTION_LOG",
+      "reason": "not in export allowlist",
+      "scope": "formal",
+      "sha256": "8a00078603add755d108dcbc17c13a2f8f3a385f777552aeee77858d1326e952"
+    }
+  ],
+  "reproduction_verified": false,
+  "scope": "review package only"
+}

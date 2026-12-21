@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Dissociation invariant under nonzero dilation follows directly from its signed relation definition. Positive integer sets can be repeatedly divided by two when all even; their positive integer sum decreases. Standard primitive normalization.",
+      "classification": "KNOWN",
+      "delta": "Signed Lean proof of general implication from positive integers containing an odd member to all positive integers, preserving exact n,k; uses well-founded descent on finite positive sum.",
+      "limitations": "This is a normalization tool, not new extraction result; depends on assumed odd-member theorem. The exact proposition is machine checked and lane aligned, mathematical novelty not asserted.",
+      "literature": [
+        {
+          "checked_scope": "Indexed text explicitly states a maximal dissociated set spans A and adding an element outside signed sumset preserves dissociation.",
+          "citation": "Wolfram MathWorld, Dissociated Set (citing Tao and Vu 2006)",
+          "reference_section": "Maximal dissociated sets and signed span",
+          "relation_to_problem": "Contrapositive is the standard signed representation step.",
+          "url": "https://mathworld.wolfram.com/DissociatedSet.html"
+        },
+        {
+          "checked_scope": "Search excerpt explicitly states reduction preserving ternary relations, positivity, order and rational linear relations.",
+          "citation": "Erdős Problems research note, Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "Target, integer model reduction",
+          "relation_to_problem": "Direct prior account of positive real to integer reduction; no novelty claimed for formalized implication.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "The proof-sketch recurrence explicitly makes positive integer realization primitive at two; unit-congruence extension likewise divides by largest common power of two. This is exactly the existence of a normalized set with an odd member via uniform scaling.",
+      "classification": "KNOWN",
+      "delta": "Strong-induction construction avoiding explicit valuation in Lean, but mathematical implication known and elementary.",
+      "limitations": "Sources are from same external AI research project and not peer-reviewed; no claim of first source. Conditional reduction only.",
+      "literature": [
+        {
+          "checked_scope": "Even part dimension at most d−1 by adjoining one odd point; odd/even size bounds add.",
+          "citation": "Dissociated subsets: current argument (Plasma AI research note)",
+          "reference_section": "Positive-set bound recurrence, lines 93–105",
+          "relation_to_problem": "This is exactly the contrapositive parity/cardinality reduction used by target with arbitrary thresholds a,b.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Primitive positive integer set has nonempty odd part, even part dimension ≤ d−1 by adjoining any odd element.",
+          "citation": "One more dimension in the unit-congruence bound",
+          "reference_section": "Derivation of positive-set recurrence, around line 94",
+          "relation_to_problem": "Same parity transfer and cardinality decomposition, specialized to explicit unit-residue bounds.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

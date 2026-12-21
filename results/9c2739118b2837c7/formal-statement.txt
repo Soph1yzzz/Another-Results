@@ -1,0 +1,4 @@
+theorem planar_strict_triangle_of_nonzero_det (x y u v : ℝ)
+    (hdet : x*v-y*u ≠ 0) :
+    Real.sqrt ((x+u)^2+(y+v)^2) <
+      Real.sqrt (x^2+y^2)+Real.sqrt (u^2+v^2)

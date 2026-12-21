@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For a finite integer set P in [m,M] with m>0 and all elements congruent to a modulo q, let n≥2, L≥0, n≤2L+2, and 0<x with q not dividing x and x+L(M−m)<m. If |P|>2^(n−2), then P∪{x} contains n+1 dissociated elements. No coprimality assumption on a,q; no unconditional threshold claim.",
+  "title": "Separated small exception extends any concentrated residue class"
+}

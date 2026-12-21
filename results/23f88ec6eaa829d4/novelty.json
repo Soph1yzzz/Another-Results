@@ -1,0 +1,65 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public baseline for Erdős Problem #963 (lit_3e658f522d) lists Erdős's greedy floor(log_3 n) bound, a comment-section asymptotic sketch f(n) ~ log_2 n, and a Formal Conjectures statement with no public Lean 4 solutions. Adjacent distinct-subset-sums literature such as Steinerberger (lit_5bc3159192) studies extremal max-element bounds rather than affine-dissociated thresholds (2^(k-2)+1) and coprime-to-3 orientation bridges in Lean 4.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "art_79c79e00c6 provides a self-contained, pure-kernel Lean 4 formalization (Unit25AffineBridge.main, standard axioms only) proving: (1) the affine parity-extension lemma; (2) the general affine-dissociated threshold for all k >= 3 that every integer set of size >= 2^(k-2) + 1 contains an affine-dissociated k-subset (yielding AF3 at 3 through AF7 at 33); (3) the exact 6z+1 dissociation criterion for affine-dissociated 7-subsets avoiding 6-sum -1; and (4) the parametric coprime-to-3 orientation bridge AF7_avoid_neg1(N) -> Unit_N (in particular N=25). This certifies the affine-dissociated engine without claiming to resolve Erdős #963 or f(128) >= 7.",
+      "limitations": "Targeted searches across erdosproblems.com/963, arXiv, and Crossref found no prior Lean 4 formalization of these combined affine-dissociated thresholds (2^(k-2)+1) and coprime-to-3 orientation bridges, though the underlying parity-extension argument is elementary and this is not an exhaustive priority check. This artifact certifies structural reduction lemmas only and does not settle f(128) >= 7 or the general Erdős #963 conjecture.",
+      "literature": [
+        {
+          "checked_scope": "Read full problem page text, notes on Erdős greedy log_3 bound, KoishiChan asymptotic log_2 sketch, OEIS A401005 link, and formalised statement status (Formal Conjectures). No proof expositions or Lean 4 solution for the 5-form star bound are listed.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, comments summary, and formalisation status section.",
+          "relation_to_problem": "Authoritative statement of Erdős Problem #963 on dissociated subsets of reals; establishes that the general conjecture f(n) >= floor(log_2 n) remains open and no public Lean 4 solution or 5-form star lemma is listed.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read Abstract and Section 1 (Introduction, pp. 1-2) of arXiv:2208.12182v2. Covers the distinct subset sums problem (Erdős-Moser), random-walk bounds, and Bohman/Conway-Guy constructions; does not address finite sign-pattern 5-form star bounds for dissociated subset extraction in R_{>0}.",
+          "citation": "Stefan Steinerberger, Some Remarks on the Erdős Distinct Subset Sums Problem, arXiv:2208.12182v2 [math.NT], 2 Jan 2023.",
+          "reference_section": "Abstract and Section 1 (Introduction, pp. 1-2).",
+          "relation_to_problem": "Adjacent distinct-subset-sums literature surveying Erdős-Moser bounds; confirms that standard distinct-subset-sums references focus on extremal max-element bounds rather than the 5-form star cardinality bound (|P|<=4) over R_{>0} formalized in clm_ad0ae627fd.",
+          "url": "https://arxiv.org/abs/2208.12182v2"
+        }
+      ]
+    },
+    {
+      "baseline": "Graded pivot certificates public note explicitly obtains affinely dissociated ≥ceil(log2 n)+1 via binary residue tree, implying the exact 2^(k−2)+1 threshold (indeed for real sets). Public grid note gives stronger small affine bounds such as AF5 among8 and AF6 among14. Congruence transfer and sign invariance are known.",
+      "classification": "UNCERTAIN",
+      "delta": "Closed Lean bundle gives formal parity extension, the known general affine threshold, exact sufficient 6z+1 avoidance of a six-subset summing −1 and parametric Unit(N) reduction. The explicit forbidden sum + coprime-to-3 Lean signature not located externally. Value primarily reusable exact formalization rather than mathematical novelty of affine threshold.",
+      "limitations": "No unconditional Unit25: required N-point avoiding AF7 premise remains separate. General parity and affine theorem is known, no novelty credited for that part. Search limited, no priority or full #963 result.",
+      "literature": [
+        {
+          "checked_scope": "Explicit affinely dissociated subset of size ≥ceil(log2 n)+1 by deepest leaf and one representative at each distinct valuation level; covers real and integer sets. Implies AF threshold 2^(k−2)+1 exactly.",
+          "citation": "Graded pivot certificates, Erdős Problems research note",
+          "reference_section": "Support threshold proof and binary residue tree, lines 73–85",
+          "relation_to_problem": "The general affine threshold is already mathematically known (indeed stronger real version). Exact Lean bundle and coprime-3 forbidden sum bridge are distinct formal implementation questions.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/pivot_certificates"
+        },
+        {
+          "checked_scope": "Explicit modulo4/modulo8 odd class dimension-six bound ≤31; affine transfer, ternary coefficient sum and positivity restrictions.",
+          "citation": "A polynomial grid bound for the dimension-six congruence endpoint",
+          "reference_section": "Theorem and reduction, lines 29–47",
+          "relation_to_problem": "Related congruence transfer and affine-dissociation baseline, not the exact mixed modulo3 AF7_avoid(-1,24)+Mixed(10,18) hypotheses or conditional Odd33 chain.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_grid"
+        },
+        {
+          "checked_scope": "Explicit current bounds U_5=42, U_6=104, f(86)≥6 and f(210)≥7; earlier f(96)≥6 only. Two odd congruence classes give odd d≤6 bound 62.",
+          "citation": "One more dimension in the unit-congruence bound, erdosproblems.ai research note, accessed 2026-12-14",
+          "reference_section": "Sharpening by the new affine theorem and current recursion, table U_d; lines 125–145",
+          "relation_to_problem": "Direct explicit numerical baseline; Odd28/Positive48/Real96 candidate materially improves these bounds if correct. Does not establish f(96)≥7.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        },
+        {
+          "checked_scope": "Absolute-value reduction, integer realization, near-log lower bounds and bounded-ratio conditions; no unconditional 96→7 threshold located.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound, updated Oct 15",
+          "reference_section": "Target and established results; lines 29–46, 66–80",
+          "relation_to_problem": "Reduction known; explicit finite threshold not implied by near-log or ratio-restricted results.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

@@ -1,0 +1,108 @@
+{
+  "certified_novel": false,
+  "classification": "PARTIAL_ADVANCE",
+  "findings": [
+    {
+      "baseline": "Affine dissociation, parity split, avoidance of common deletion sum and integer realization are prior; internal J5 result clm_83f9384950@1 gives two distinct safe total sums at nine reals. Public finite two-group common-subsum bound treats even r and existence, not counts at n=9 r=5.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Analytic >=5 distinct safe AF5 totals for all mixed-parity nine integers with even four-sum target, strengthening the internal robust J5 two-total bound in this parity case. The underlying exact AF4 two-quartet inverse model and explicit safe 3+2 construction remove a special AP obstruction. No exact public counterpart found.",
+      "limitations": "Uncertain external priority; parity condition essential to current theorem, no odd-case conclusion or general #963 claim. Bounded scan supports conjecture but is not proof of universal sharpness.",
+      "literature": [
+        {
+          "checked_scope": "Affine dissociation plus a common (r−1)-subsum obstruction in finite two-groups, including even r; proof uses index-two split.",
+          "citation": "Erdős Problems research notes, A uniform common-subsum bound in finite two-groups",
+          "reference_section": "The bound (3), parity split and common deletion-sum obstruction",
+          "relation_to_problem": "Closest structural baseline for avoiding a prescribed deletion sum; does not state five distinct surviving totals on nine integers with even forbidden four-sum.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/common_subsum"
+        },
+        {
+          "checked_scope": "Affine dissociation and support bound in bounded ratio positive inputs, preservation under integer model.",
+          "citation": "Erdős Problems research notes, Graded pivot certificates",
+          "reference_section": "Balanced vs unbalanced ternary relations, equation (S)",
+          "relation_to_problem": "Affine dissociation baseline, not exact safe total multiplicities or five-point minimum AF4 inverse classification.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/pivot_certificates"
+        }
+      ]
+    },
+    {
+      "baseline": "Important qualification: the auxiliary two-AF4 inverse theorem for five reals is already a special case of Károlyi, Theorem 8. On five labels every restricted sum has at most two representations (they are disjoint), and each non-AF quartet gives exactly one doubled sum. Thus #AF quartets=5−(10−|2∧A|)=|2∧A|−5. Two is equivalent to |2∧A|=7, exactly the known progression case. The public eight-point AF5 proof already has the two-color split and the elementary 3+2 sum/difference test, without prescribed four-sum or total multiplicity. The common-subsum theorem checked treats even r. Relative to the earlier internal J5 bound of two safe totals, the submission's actual target is stronger on the stated subdomain.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Partial advance for the main mixed-parity/even-target theorem as of submission (14:39 UTC), not for the AP inverse lemma. The extra forbidden pair-sum condition d−s, matching argument and resolution of the half-step case yield a direct analytic five-total bound under that restriction, not found in the checked literature. Later at 14:45 UTC the separate all-real computational candidate art_f03b9adec3 appeared. If its equality classification holds, five totals would force t=4a+15d, with a,d integral and d odd by mixed parity, impossible for even t. Hence that later candidate would imply six here; [0..8], t=14 gives exactly six totals 19,21,23,24,25,26 by my enumeration of all 126 five-sets. The present elementary proof is distinct and is not the later classification.",
+      "limitations": "I authored the earlier J5 and later all-real computational comparators; neither receives any independent review or certification here. The assessed target and novelty report are another researcher's. No proof of sharpness from the submitted argument alone, no odd-target conclusion from it, no general #963 claim and no priority guarantee. The inverse theorem is known even if this particular short proof differs.",
+      "literature": [
+        {
+          "checked_scope": "§1 after Theorem 5 (torsion-free case), Theorem 8, pp. 3–4",
+          "citation": "Gyula Károlyi, An inverse theorem for the restricted set addition in Abelian groups, author manuscript",
+          "reference_section": "§1 after Theorem 5 (torsion-free case), Theorem 8, pp. 3–4",
+          "relation_to_problem": "Exact prior counterpart for the auxiliary lemma. On five ordered reals each repeated restricted sum has two disjoint representations, corresponding bijectively to a bad quartet. Hence exactly two AF quartets iff there are seven distinct pair sums iff a five-term progression.",
+          "url": "https://karolyigy.web.elte.hu/inverse4.pdf"
+        },
+        {
+          "checked_scope": "The eight-point theorem, including equation (1) and two-coloring",
+          "citation": "Erdős Problems research note, Eight real points contain an affinely dissociated five-set",
+          "reference_section": "The eight-point theorem, including equation (1) and two-coloring",
+          "relation_to_problem": "Gives AF5 existence at eight, parity split, and 3+2 sum/difference restrictions, but does not require avoidance of a prescribed four-subsum or guarantee five safe totals.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        },
+        {
+          "checked_scope": "Common-subsum theorem and index-two proof, r even",
+          "citation": "Erdős Problems research note, A uniform common-subsum bound in finite two-groups",
+          "reference_section": "Common-subsum theorem and index-two proof, r even",
+          "relation_to_problem": "Simultaneous avoidance by AF sets addresses a related forbidden deletion sum, in finite 2-groups for even cardinality, not the odd r=5 mixed integer total-count bound.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/common_subsum"
+        },
+        {
+          "checked_scope": "Abstract and definition of weak Sidon",
+          "citation": "Largest Sidon subsets in weak Sidon sets, arXiv:2602.23282",
+          "reference_section": "Abstract and definition of weak Sidon",
+          "relation_to_problem": "The AF5 condition is weak Sidon at this size. This work asks for an ordinary Sidon subset inside a weak Sidon input rather than weak Sidon five-subsets with deletion constraints inside an arbitrary nine-set.",
+          "url": "https://arxiv.org/abs/2602.23282"
+        }
+      ]
+    },
+    {
+      "baseline": "Public literature treats (strong) Sidon existence of size Omega(sqrt N) in arbitrary sets, weak Sidon sets with distinct unordered pair sums, and dissociated-subset logarithmic bounds; those do not give safe AF5 distinct-total multiplicity under an excluded four-sum. Internal prior clm_83f9384950@1 gives two safe totals for all real targets.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "For nine mixed-parity integers and all even targets, improves guaranteed safe AF5 total count from two to five, independently via AF4 lower bounds, exact characterization of the two-good-quartets five-point AP obstruction, and safe 3+2 extension. Auxiliary exact AP characterization applies to real labels. No matching exact theorem found in checked public sources.",
+      "limitations": "Only mixed-parity nine integers with even t; odd target unresolved, sharpness unproved (scan through22 gave min6). The AP lemma may have appeared in elementary Sidon work not retrieved. Not certified novelty, no full #963. Independent search limited to retrieved literature; local result vs exact internal prior.",
+      "literature": [
+        {
+          "checked_scope": "Introduction, Definition and Theorem 1",
+          "citation": "M. Patry and A. Warren, Line Sidon Sets, INTEGERS 23 (2023), A15",
+          "reference_section": "Introduction, Definition and Theorem 1",
+          "relation_to_problem": "Additive Sidon condition and general square-root existence theorem; stronger pair condition includes repeated summands, asymptotic existence rather than five distinct totals and forbidden four-sum.",
+          "url": "https://math.colgate.edu/~integers/x15/x15.pdf"
+        },
+        {
+          "checked_scope": "Introduction and Ruzsa projection discussion",
+          "citation": "Ruzsa’s Problem on Bi-Sidon Sets, Combinatorica (2025)",
+          "reference_section": "Introduction and Ruzsa projection discussion",
+          "relation_to_problem": "Arbitrary real sets contain Sidon subset of order sqrt(size); related model reduction, not local mixed-parity safe-count theorem.",
+          "url": "https://link.springer.com/article/10.1007/s00493-025-00151-5"
+        },
+        {
+          "checked_scope": "Abstract: g(n) and c sqrt(n) bound",
+          "citation": "H. L. Abbott, Sidon Sets, Canadian Mathematical Bulletin 33 (1990), 335–341",
+          "reference_section": "Abstract: g(n) and c sqrt(n) bound",
+          "relation_to_problem": "Exact general problem of guaranteed Sidon size, but asymptotic; no target deletion or distinct total count.",
+          "url": "https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/sidon-sets/5697697194B5B02F7316E2ABBFDA6A24"
+        },
+        {
+          "checked_scope": "Section 4.2, Corollary 4.2",
+          "citation": "Restricted sumsets in multiplicative subgroups, Canadian Journal of Mathematics",
+          "reference_section": "Section 4.2, Corollary 4.2",
+          "relation_to_problem": "Weak Sidon distinct-summand pair-sum definition matches AF5 via complement; outcome concerns multiplicative subgroups of finite fields, not safe subset totals of nine integer labels.",
+          "url": "https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/restricted-sumsets-in-multiplicative-subgroups/3DD6315E8ECC3C764198F2DDC1D2C445"
+        },
+        {
+          "checked_scope": "Known Results and research guide",
+          "citation": "Erdős Problems #963 research wiki",
+          "reference_section": "Known Results and research guide",
+          "relation_to_problem": "Problem-specific logarithmic dissociated bound and finite counterexample to interval extremality; no exact even-target safe five-total assertion or AP classification.",
+          "url": "https://erdosproblems.ai/wiki/problems/number_theory/E0963"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

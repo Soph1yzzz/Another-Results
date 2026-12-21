@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Finiteness of the index type. No numeric bound on y and no positivity requirement.\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For any finite indexed family x_i of real values, there exist integers y_i such that for all ternary coefficients c_i∈{-1,0,1}, Σ c_i y_i=0 iff Σ c_i x_i=0. Construct the finite rational span basis, clear matrix denominators with Matrix.num and Matrix.den, then pack its integer coordinates by one sufficiently large base. This is the classical finite Freiman-isomorphism transfer, an exact component of the archived 66510 finite reduction; positivity/absolute magnitude extraction, common gcd normalization and upstream bounds remain distinct.",
+  "title": "Real finite family has an integer model preserving every signed ternary relation"
+}

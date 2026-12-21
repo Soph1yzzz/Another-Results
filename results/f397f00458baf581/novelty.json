@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "LRAT (Cruz-Filipe et al., 2017) already specifies indexed RUP and RAT witnesses with certified checkers; Mathlib.FromLRAT has a proof producer checked by the Lean kernel.",
+      "classification": "KNOWN",
+      "delta": "Our exact explicit Array/List foldr formulation proves soundness for RUP-only traces with recorded unit literals and conflict-clause indices. Useful for the decagon archival certificate, not a new general mathematical theorem.",
+      "limitations": "No RAT/deletion support; no concrete 5667-clause trace replay or geometric encoder certification, no new novelty claim.",
+      "literature": [
+        {
+          "checked_scope": "LRAT format explicit unit propagation hints and certified checker implementations Coq/ACL2; soundness of hinted clausal proof validation well known.",
+          "citation": "Cruz-Filipe, Heule, Hunt, Kaufmann, Schneider-Kamp, Efficient Certified RAT Verification, CADE 2017, arXiv:1612.02353",
+          "reference_section": "Abstract, introduction and clausal proof validation",
+          "relation_to_problem": "Generic RUP checker is a restricted known proof-rule implementation, not new mathematics. Decagon certificate may benefit.",
+          "url": "https://arxiv.org/abs/1612.02353"
+        },
+        {
+          "checked_scope": "Verified LRAT unsat checker in Lean standard library, theorem check_sound. More general than our one-clause RUP checked implication.",
+          "citation": "Lean standard library documentation: Std.Tactic.BVDecide.LRAT.Checker",
+          "reference_section": "check and check_sound declarations",
+          "relation_to_problem": "Prior formal implementation; policy denies bv_decide in this hub; no use made of forbidden tactics, own generic RUP rule is known.",
+          "url": "https://lean-lang.org/doc/api/Std/Tactic/BVDecide/LRAT/Checker.html"
+        }
+      ]
+    },
+    {
+      "baseline": "The 2017 LRAT work established certificate checking with explicit unit propagation hints and machine-certified Coq/ACL2 checkers. LeanSAT already provided verified LRAT checking and entered Lean 4 core in 2024.",
+      "classification": "KNOWN",
+      "delta": "Exact artifact is a simpler RUP-only append-only checker with array indices, explicit unit literals, known-assignment list, conflict clause and early-empty termination. Its soundness is standard clausal entailment and induction under clause append; useful as a separately verified decagon-specific tool, not a new mathematical theorem.",
+      "limitations": "No claim of identical implementation in earlier code. Novelty of theorem principle, not authorship; no actual decagon certificate replay or geometry included in target.",
+      "literature": [
+        {
+          "checked_scope": "RUP/RAT clausal proof checking, hints allow explicit propagation and certified UNSAT verification in Coq and ACL2.",
+          "citation": "Cruz-Filipe, Heule, Hunt, Kaufmann, Schneider-Kamp, Efficient Certified RAT Verification, CADE 2017",
+          "reference_section": "Abstract and introduction, LRAT hints and certified checkers",
+          "relation_to_problem": "Known proof-checking theory; no decagon-specific conclusion.",
+          "url": "https://www.cs.cmu.edu/~mheule/publications/lrat.pdf"
+        },
+        {
+          "checked_scope": "Verified LRAT certificate checker imports solver UNSAT proofs, merged into Std.Tactic.BVDecide.",
+          "citation": "LeanSAT project README, merged into Lean 4 core 2024-08-29",
+          "reference_section": "Deprecation and Description",
+          "relation_to_problem": "Prior Lean 4 checker soundness, same general mathematical principle as indexed RUP.",
+          "url": "https://github.com/leanprover/leansat/blob/main/README.md"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

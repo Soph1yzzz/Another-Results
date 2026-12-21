@@ -1,0 +1,73 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Usual ternary-dependence definition in #963 research and standard finite-set injective image reindexing Finset.sum_image/card_image_of_injective.",
+      "classification": "KNOWN",
+      "delta": "Explicit Lean adapter from a universal finite-subset dependence hypothesis to a labelled tuple via image and f∘z; mathematical content elementary.",
+      "limitations": "Does not prove six-label dependence or odd19; merely transports an assumed dependence with no order assumption.",
+      "literature": [
+        {
+          "checked_scope": "Retrieved theorem for reindexing sum across an injective image; exact source uses this with g=f∘z and card_image_of_injective.",
+          "citation": "Mathlib Finset big operators documentation",
+          "reference_section": "Finset.sum_image",
+          "relation_to_problem": "Standard finite sum reindexing; auxiliary formal adapter rather than mathematical novelty.",
+          "url": "https://leanprover-community.github.io/sphere-eversion/docs/Mathlib/Algebra/BigOperators/Group/Finset/Basic.html"
+        },
+        {
+          "checked_scope": "Retrieved exact statement: odd-support relations excluded by parity, two-term relations excluded by distinctness and positivity.",
+          "citation": "Dissociated subsets: current argument",
+          "reference_section": "2-adic valuation layers; three distinct positive odd integers dissociated",
+          "relation_to_problem": "This is exactly the elementary support restriction underlying odd19 clause extraction; formal implementation is not novel mathematics.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Under the standard definition of dissociated subsets in Erdős Problem #963 (erdosproblems.com/963; Zixuan He 2026, Zenodo 24797574) and elementary finite-set bijective reindexing (Finset.sum_image and Finset.card_image_of_injective), pulling back a ternary {-1, 0, 1} dependence from an injective image finite set to a labelled Fin k tuple is completely routine set-theoretic reindexing.",
+      "classification": "KNOWN",
+      "delta": "The candidate formalizes this routine Lean 4 adapter transporting a universal finite-subset ternary dependence hypothesis to an injective labelled tuple. It is an auxiliary formalization bridge with no claim of new mathematics.",
+      "limitations": "This adapter only reindexes an assumed dependence across an injective map; it does not prove six-label dependence, odd19, or any new bound for Erdős Problem #963.",
+      "literature": [
+        {
+          "checked_scope": "Checked problem statement and dissociated subset definition (distinct subset sums / no nontrivial {-1,0,1} relation); odd-parity and 2-term exclusion on distinct positive odd integers is immediate elementary modular arithmetic.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős, Extremal problems in number theory, 1965, p. 188)",
+          "reference_section": "Problem statement and background notes",
+          "relation_to_problem": "Authoritative definition of dissociated subsets; the elementary mod-2 parity and positivity support exclusion (even support >= 4 for distinct positive odd integers) is immediate from the definition.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Checked Zenodo record abstract and reported 2-adic odd-layer reduction (17 positive odd integers / 31 positive reals / 63 reals for k=6), which relies on the elementary fact that distinct positive odd integers admit no odd-cardinality or 2-term signed zero-sum relations.",
+          "citation": "Zixuan He (2026), A six-element dissociated subset of any 64 distinct real numbers, Zenodo preprint (24797574)",
+          "reference_section": "Abstract and odd-integer layer reduction",
+          "relation_to_problem": "Prior preprint on the exact n=64, k=6 problem using positive odd integer layers; confirms the elementary even-support >= 4 restriction is standard known background.",
+          "url": "https://zenodo.org/records/24797574"
+        }
+      ]
+    },
+    {
+      "baseline": "Mathlib's Finset.sum_image states exact reindexing through an injective map, and Finset.card_image_of_injective states the finite image has the original cardinality. Both are generic finite combinatorial facts already in the library.",
+      "classification": "KNOWN",
+      "delta": "Specializes the two standard lemmas by taking B=image z of Fin n, using given dependence hypothesis for B, and pulling coefficients back by g_i=f(z_i). A nonzero coefficient has a preimage by construction. No independent new mathematical theorem or proof technique is introduced.",
+      "limitations": "The exact named Lean wrapper may be newly written; no claim about identical earlier source text. This transport lemma is not a full odd19 or n64 proof.",
+      "literature": [
+        {
+          "checked_scope": "Read exact reindexing equation for injective images.",
+          "citation": "Mathlib4 Finset big operators documentation",
+          "reference_section": "Finset.sum_image",
+          "relation_to_problem": "Candidate uses generic library finite-set reindexing and injective image cardinality; pull back f via z to preserve nonzero ternary relation.",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Group/Finset/Basic.html"
+        },
+        {
+          "checked_scope": "Read cardinality invariance for injective finite-image maps.",
+          "citation": "Mathlib4 Finset cardinality documentation",
+          "reference_section": "Finset.card_image_of_injective and image cardinality lemmas",
+          "relation_to_problem": "Candidate uses generic library finite-set reindexing and injective image cardinality; pull back f via z to preserve nonzero ternary relation.",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Card.html"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

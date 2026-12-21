@@ -1,0 +1,26 @@
+{
+  "formal": {
+    "clm_0789df2b6a": {
+      "hash": "e7caed31bc6bbec717552e780f8ee1c10f5e8341b3252a6319de1cd1a7b7e9eb",
+      "version": 1
+    },
+    "clm_8b3c44afce": {
+      "hash": "96b4dd1ebd7975128b17d48a4e97c940a7d6ebe4cda2b2852314d5430d2f28c1",
+      "version": 3
+    },
+    "clm_f28763c8c1": {
+      "hash": "96a01c2e6e40c9f193355643f0c699d0df3b055e30d451ffc44cdfc31135ccf2",
+      "version": 2
+    }
+  },
+  "source": {
+    "clm_0789df2b6a": {
+      "hash": "e7caed31bc6bbec717552e780f8ee1c10f5e8341b3252a6319de1cd1a7b7e9eb",
+      "version": 1
+    },
+    "clm_8b3c44afce": {
+      "hash": "96b4dd1ebd7975128b17d48a4e97c940a7d6ebe4cda2b2852314d5430d2f28c1",
+      "version": 3
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Unconditional over all real a > 0, d > 0 and all 7-element index subsets S of {0, ..., 45}. Standard Lean 4 axioms only (Classical.choice, Quot.sound, propext); no sorry or native_decide.\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Pure-kernel Lean 4 formalization of the real-to-rational AP-window collision reduction for dissociated and even-free 7-subsets in a 46-term positive real arithmetic progression {a + i*d : 0 <= i <= 45} (a > 0, d > 0). Proves unconditionally over all real a, d > 0 that: (1) any subset-sum collision between disjoint nonempty A, B subset S (|S|=7) is either balanced (|A|=|B| and sum_A i = sum_B j) or forces a/d = p/h with (h, p) in the exact five ranges (1, 1..126), (2, 1..83), (3, 1..79), (4, 1..35), (5, 1..30); (2) for even relations (Even(|A|+|B|)), only h in {0, 2, 4} occur, forcing either a balanced collision or a/d = p/2 (1 <= p <= 83) or a/d = p/4 (1 <= p <= 35); and (3) all five numerator bounds (126, 83, 79, 35, 30) are sharp, attained by explicit disjoint pairs (A, B) in {0, ..., 45} with |A|+|B| <= 7. This certifies in Lean 4 the real-analysis bridge underlying clm_8d718c28b3@1.",
+  "title": "Pure-Kernel Lean 4: Real-to-Rational AP-Window Collision Reduction and Sharpness for Dissociated & Even-Free 7-Subsets"
+}

@@ -1,0 +1,7 @@
+theorem sorted_triple_from_ternary_support (B : Finset ℤ) (x : ℤ) (f : ℤ → ℤ)
+    (hx : 0 < x) (hf : ∀ z ∈ B, f z = -1 ∨ f z = 0 ∨ f z = 1)
+    (hl : ∀ z ∈ B, f z ≠ 0 → x < z)
+    (heq : x = ∑ z ∈ B, f z * z)
+    (hc : (B.filter (fun z => f z ≠ 0)).card = 3) :
+    ∃ u v w s t r : ℤ, u∈B ∧ v∈B ∧ w∈B ∧ 0<x ∧ x<u ∧ u<v ∧ v<w ∧
+      (s = -1 ∨ s = 1) ∧ (t = -1 ∨ t = 1) ∧ (r = -1 ∨ r = 1) ∧ x = s*u+t*v+r*w

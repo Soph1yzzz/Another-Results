@@ -1,0 +1,1 @@
+theorem thirtythree_odds_ratio_two_dissociated7 (P : Finset ℤ) (m : ℤ) (hm : 0 < m) (hp : ∀ x ∈ P, m ≤ x ∧ x ≤ 2*m ∧ x % 2 = 1) (hc : 33 ≤ P.card) : ∃ S : Finset ℤ, S ⊆ P ∧ S.card = 7 ∧ ∀ A B : Finset ℤ, A ⊆ S → B ⊆ S → A.sum id = B.sum id → A = B

@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For integer c odd and prime to3, h even, q odd, signed coefficient sums s∈[-6,6] and e∈{-1,0,1}, any relation c s+3h t+3q e=0 forces exactly the three possible families (s,e)=(0,0), s=±3 and e=±1, or s=±6 and e=0. This elementary arithmetic lemma is a reusable formal component of Mixed9+20, Mixed8+22 and near-interval repair proofs; not a claim of novel number theory.",
+  "title": "Parity/mod-three coefficient trichotomy for affine six-plus-one repair"
+}

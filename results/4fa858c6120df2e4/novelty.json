@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Standard bounded hitting-set branching and prior internal ray certificate art_56bccb56de.",
+      "classification": "UNCERTAIN",
+      "delta": "Pure-kernel local proof for one fixed numerical ray, with six witnesses covering every ten-label choice. No new global extraction theorem.",
+      "limitations": "Specific numerical instance, assumed eligible universe; method classical, no external novelty asserted.",
+      "literature": [
+        {
+          "checked_scope": "Search-index excerpt explicitly describes branching on each member of an unhit edge.",
+          "citation": "Bi-Criteria Approximations for Vertex Deletion Problems and d-Hitting Set, MFCS 2026",
+          "reference_section": "Indexed discussion of branching on an unhit set",
+          "relation_to_problem": "The generic bounded transversal recursion is standard; its application to the specific numerical ray is a local certificate.",
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.15/LIPIcs.MFCS.2026.15.html"
+        },
+        {
+          "checked_scope": "Retrieved search excerpt, not an exhaustive full-text comparison.",
+          "citation": "Erdős Problems AI, Dissociated subsets: current argument",
+          "reference_section": "Indexed parity and ordered greedy reductions",
+          "relation_to_problem": "Relevant earlier approach to odd dissociation; no exact match found for the numerical ray witness cover.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Classical hitting-set branching; exact numerical ray already present in internal rank-three certificate art_56bccb56de.",
+      "classification": "UNCERTAIN",
+      "delta": "Concrete pure-kernel proof of six-witness coverage, conditional on given universe. Independently checked all1001 ten-label subsets by direct enumeration: coverage multiplicities 1..6 are52,277,376,245,50,1. Each witness has64 distinct sums; hitting number exactly5 with24 minimum transversals.",
+      "limitations": "Generic algorithm known; exact numerical example not identified externally, not a priority claim. No formal replay here, no derivation of the eligible universe or full Odd15.",
+      "literature": [
+        {
+          "checked_scope": "Read current indexed passage explicitly describing recursion.",
+          "citation": "Mandal, Rai, Saurabh, Bi-Criteria Approximations for Vertex Deletion Problems and d-Hitting Set (MFCS 2026)",
+          "reference_section": "Indexed branching on an unhit edge",
+          "relation_to_problem": "Standard bounded hitting-set recursion branches on each element of an outstanding edge; the local noHit checker is this same recurrence.",
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.15/LIPIcs.MFCS.2026.15.html"
+        },
+        {
+          "checked_scope": "Read direct HTML passage this turn.",
+          "citation": "Erdős Problems AI, Dissociated subsets: current argument",
+          "reference_section": "Odd-slice reduction and ordered greedy, lines241–264",
+          "relation_to_problem": "Prior odd-extraction methods but no specific ray99 six-witness cover in inspected sections.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

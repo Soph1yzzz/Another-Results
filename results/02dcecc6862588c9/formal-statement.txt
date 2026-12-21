@@ -1,0 +1,1 @@
+theorem finite_coloring_certificate_clique_bound (S : Finset ℕ) (n k : ℕ) (adj : ℕ → ℕ → Bool) (color : ℕ → ℕ) (hs : ∀ i ∈ S, i < n) (hcheck : (List.range n).all (fun i => decide (color i < k) && (List.range n).all (fun j => !adj i j || decide (color i ≠ color j))) = true) (hclique : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → adj i j = true) : S.card ≤ k

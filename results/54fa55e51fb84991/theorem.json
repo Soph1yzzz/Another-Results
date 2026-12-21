@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Given finite real P, an injective integer model g with common denominator D times rational-linear map on P, every ternary-free subset T of g(P) lifts to a ternary-free subset S of P of equal cardinality.",
+  "title": "Lift integer model dissociated subset to real labels"
+}

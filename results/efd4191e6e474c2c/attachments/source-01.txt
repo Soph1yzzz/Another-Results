@@ -1,0 +1,65 @@
+from itertools import product,combinations
+from functools import lru_cache
+from math import gcd
+from functools import reduce
+def norm(a,eq=False):
+ g=reduce(gcd,(abs(x) for x in a),0)
+ if not g:return a
+ a=tuple(x//g for x in a)
+ if eq and next(x for x in a if x)<0:a=tuple(-x for x in a)
+ return a
+def add(a,b,k=1,l=1):return tuple(k*x+l*y for x,y in zip(a,b))
+def basis(rows):
+ R=[]
+ for r in rows:
+  for q in R:
+   j=next(i for i,x in enumerate(q) if x)
+   r=norm(add(r,q,q[j],-r[j]),True)
+  if any(r):R.append(norm(r,True))
+ R.sort(key=lambda r:next(i for i,x in enumerate(r) if x))
+ # canonical eliminate backwards
+ for i in range(len(R)-1,-1,-1):
+  q=R[i];j=next(i for i,x in enumerate(q) if x)
+  for h in range(i):R[h]=norm(add(R[h],q,q[j],-R[h][j]),True)
+ return tuple(R)
+def rem(r,R,eq=False):
+ for q in R:
+  j=next(i for i,x in enumerate(q) if x)
+  r=norm(add(r,q,q[j],-r[j]),eq)
+ return r
+def feasible(R,ineq,neq):
+ if any(not any(rem(q,R)) for q in neq):return False
+ S=set(rem(q,R) for q in ineq)
+ for j in range(4):
+  if (0,0,0,0) in S:return False
+  P=[r for r in S if r[j]>0];N=[r for r in S if r[j]<0]
+  S={r for r in S if r[j]==0}|{norm(add(p,n,-n[j],p[j])) for p in P for n in N}
+ return (0,0,0,0) not in S
+U=[tuple(int(i==j) for i in range(4)) for j in range(4)]
+trip=list(combinations(range(4),3))
+def relations(V,sub):
+ return {norm(tuple(sum(s*V[i][j] for s,i in zip((1,)+ss,inds)) for j in range(4)),True) for inds in combinations(sub,4) for ss in product((-1,1),repeat=3)}
+nodes=0
+for signs in product((-1,1),repeat=4):
+ V=U+[tuple(s*(U[i][l]+U[j][l]-U[k][l]) for l in range(4)) for (i,j,k),s in zip(trip,signs)]
+ neq=[add(V[i],V[j],1,-1) for i,j in combinations(range(8),2)]+list(relations(V,range(4)))
+ ineq=[U[0]]+[add(U[i+1],U[i],1,-1) for i in range(3)]+V[4:]+[add(U[i],V[t+4],1,-1) for t,(i,j,k) in enumerate(trip)]
+ family=[relations(V,sub) for sub in combinations(range(8),5)]
+ @lru_cache(None)
+ def go(R):
+  global nodes
+  nodes+=1
+  if not feasible(R,ineq,neq):return frozenset()
+  best=None
+  for fam in family:
+   if any(not any(rem(r,R)) for r in fam):continue
+   opts={basis(R+(r,)) for r in fam}
+   opts=[q for q in opts if feasible(q,ineq,neq)]
+   if not opts:return frozenset()
+   if best is None or len(opts)<len(best):best=opts
+  if best is None:return frozenset([R])
+  return frozenset().union(*(go(q) for q in best))
+ ans=go(())
+ print(signs, 'UNSAT' if not ans else ('SAT',sorted(ans)),'nodes',go.cache_info().currsize,flush=True)
+
+print('total nodes',nodes)

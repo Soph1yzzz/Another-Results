@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "If all n-element subsets of a finite integer set have a nontrivial ternary zero relation, then every injective n-tuple of labels from that set has one. This generic Finset-to-Fin bridge connects odd19 saturated labels to necessary six-label relations without imposing their numerical order.",
+  "title": "Transport of a finite-set ternary dependence to labelled distinct tuples"
+}

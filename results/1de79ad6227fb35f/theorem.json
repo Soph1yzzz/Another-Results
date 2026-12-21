@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Given five ordered positive real basis elements 0 < a < b < c < d < e satisfying the star-centered near-zero bounds -a < e+a-b-c-d and e-a-b-c+d < a (from the verified five-support star lemma) and non-vanishing of the six e-triple forms and four star forms, it follows purely by linear arithmetic that d < 2a, all four non-e triple forms (a+b-c, a+b-d, a+c-d, b+c-d) are strictly positive, and the sign vector of the 14 extreme-envelope linear forms must lie in exactly one of the 16 feasible sign chambers. This formalizes the structural sign-chamber coverage bridge from the star lemma to the 16 individual chamber refutations; it is a component lemma and not the complete odd19 or n=64 theorem.",
+  "title": "Odd19 structural sign-chamber coverage bridge: star bounds force d < 2a, positive non-e triples, and exactly the 16 sign chambers"
+}

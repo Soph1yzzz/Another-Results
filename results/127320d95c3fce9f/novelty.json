@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "NEW_PROOF",
+  "findings": [
+    {
+      "baseline": "External #963 remains open; usual greedy bound and odd-slice valuation reduction known. Internal archived n64 proof already established odd19 via SMT.",
+      "classification": "NEW_PROOF",
+      "delta": "Not a new bound: replaces the odd19 extremal-envelope SMT component with exact rational rowspace tree (2127 nodes, 1997 leaves, 21 disjunctive clauses used) and independently checking Python Fraction RREF certificate, independently Lane ALIGNED by Neon.",
+      "limitations": "Not unconditional general #963 or Lean certificate yet. No external claim of precedence; limited search, relies on the archived envelope reduction. Lean core verifier failed at unshare infrastructure, not verified.",
+      "literature": [
+        {
+          "checked_scope": "Open general conjecture; greedy logarithm base 3 bound",
+          "citation": "T. F. Bloom, Erdős Problem #963, problem page",
+          "reference_section": "Problem statement and greedy bound",
+          "relation_to_problem": "Baseline; no odd19 exact certificate reported on page.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Odd-slice stronger conjecture and low dimension argument; retrieved search excerpt only",
+          "citation": "Erdős Problems AI, Dissociated subsets: current argument",
+          "reference_section": "Odd-slice reduction and low dimensions",
+          "relation_to_problem": "2-adic reduction is known in this public work; no claim of novelty for that reduction.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "General Erdős #963 remains open (Erdős 1965 / FormalConjectures 963.lean); the 2-adic odd-slice reduction is known (Erdős Problems AI), and Zenodo record 24797574 (2026-12-04) already reports f(64)>=6 via upper bounds 17 (positive odd integers), 31 (positive reals), and 63 (arbitrary reals) for d<=5, improving the pinned Plasma AI bounds 28/42/85. Internally, an archived n=64 candidate already established odd-19 via SMT.",
+      "classification": "NEW_PROOF",
+      "delta": "Replaces the SMT-based odd-19 extremal-envelope step with an explicit exact rational rowspace/RREF search tree (2,127 nodes / 1,997 leaves in author artifact; independently reproduced UNSAT with 1,885 nodes / 1,772 leaves from scratch). Not a new bound, only an alternative self-contained exact-arithmetic proof certificate for the odd-19 extremal-envelope component.",
+      "limitations": "Does not advance the general Erdős #963 conjecture or improve the known odd-layer bound (17 in Zenodo 24797574); depends on the archived extremal-envelope reduction and is not yet Lean-kernel-verified. External search checked Zenodo snippet and public problem pages, not full unpublished manuscripts.",
+      "literature": [
+        {
+          "checked_scope": "Search snippet of Zenodo record 24797574 (Dec 4, 2026) reporting f(64)>=6 via upper bounds 17 (positive odd integers), 31 (positive reals), and 63 (arbitrary reals) for dissociation dimension at most 5, improving the pinned Plasma AI bounds 28, 42, 85.",
+          "citation": "A six-element dissociated subset of any 64 distinct real numbers, Zenodo record 24797574 (2026-12-04)",
+          "reference_section": "Abstract / main bounds (17 odd, 31 positive reals, 63 reals for d<=5)",
+          "relation_to_problem": "External prior work already proves the stronger bound 17 for positive odd integers (and f(64)>=6); confirms clm_f35297c307 is not a new bound, only an alternative exact rational rowspace/RREF proof tree for the odd-19 extremal-envelope component.",
+          "url": "https://zenodo.org/records/24797574"
+        },
+        {
+          "checked_scope": "Checked FormalConjectures Erdős Problem 963 Lean statement and commentary citing Erdős (1965, p. 188), sign-symmetry reduction f(2m)=f(2m+1), and general open status of f(n) >= floor(log_2 n).",
+          "citation": "Google DeepMind FormalConjectures, FormalConjectures/ErdosProblems/963.lean (citing P. Erdős, 1965, pp. 181-189)",
+          "reference_section": "Erdos963.f definition and sign-reduction commentary",
+          "relation_to_problem": "Establishes the original problem statement, sign-symmetry reduction to positive reals, and open general status; contains no odd-19 exact rational rowspace certificate.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/963.lean"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

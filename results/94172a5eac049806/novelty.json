@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Dijkstra EWD1023 states nonzero planar triangle signed area is equivalent to strict triangle inequalities. Wilson Curved Spaces p.2 derives norm triangle inequality and equality iff nonnegative proportional directions.",
+      "classification": "KNOWN",
+      "delta": "Coordinate-only kernel-verified helper using determinant square identity and nonnegative square roots, no new mathematical theorem.",
+      "limitations": "Only local strict triangle inequality; does not prove crossing existence, geometric constraints for decagon, or complete original problem.",
+      "literature": [
+        {
+          "checked_scope": "Explicit equivalence between nonzero signed area and each edge length strictly below sum of remaining two.",
+          "citation": "E. W. Dijkstra, EWD1023, On triangles being nondegenerate",
+          "reference_section": "EWD1023-0, determinant criterion and strict edge triangle inequalities",
+          "relation_to_problem": "Exact classical baseline of local coordinate strict triangle lemma.",
+          "url": "https://www.cs.utexas.edu/~EWD/ewd10xx/EWD1023.PDF"
+        },
+        {
+          "checked_scope": "Equality only for nonnegative proportional nonzero vectors; determinant nonzero excludes proportionality.",
+          "citation": "P. M. H. Wilson, Curved Spaces, Cambridge University Press",
+          "reference_section": "p.2 Euclidean geometry, triangle inequality equality criterion",
+          "relation_to_problem": "Classical strict triangle inequality is exact baseline.",
+          "url": "https://assets.cambridge.org/97805218/86291/excerpt/9780521886291_excerpt.pdf"
+        }
+      ]
+    },
+    {
+      "baseline": "Strict Euclidean triangle inequality with equality only for positively collinear vectors is standard. The cited university material states this result.",
+      "classification": "KNOWN",
+      "delta": "Exact artifact expresses the planar noncollinearity condition by determinant and proves using Lagrange identity, square roots and nlinarith. Useful standalone Lean scalar lemma for C1, not new theorem.",
+      "limitations": "No claim of identical earlier Lean script or new formalization technique; does not prove geometry bridge from strict convex cyclic order.",
+      "literature": [
+        {
+          "checked_scope": "Strict Euclidean triangle equality characterization by positively collinear vectors, from Cauchy-Schwarz.",
+          "citation": "J. Nachbar, Normed Vector Spaces, Washington University in St Louis",
+          "reference_section": "Page 4, stronger Euclidean triangle inequality",
+          "relation_to_problem": "Nonzero determinant implies noncollinearity, hence strict norm inequality.",
+          "url": "https://cpb-us-w2.wpmucdn.com/sites.wustl.edu/dist/3/2139/files/2019/09/normedvectorspaces.pdf"
+        },
+        {
+          "checked_scope": "Cauchy-Schwarz and norm triangle inequality equality only for zero vector or positive scalar multiple.",
+          "citation": "Dot product and the Euclidean norm, Chapter 7, UCSD course notes",
+          "reference_section": "Section 7.2, equation (7.6)",
+          "relation_to_problem": "Exact target is scalar coordinate version of known lemma.",
+          "url": "https://mathweb.ucsd.edu/~njw/Teaching/Su24_170A/Borgers_Book/Borgers_Chap07.pdf"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

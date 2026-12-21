@@ -1,0 +1,87 @@
+{
+  "certified_novel": false,
+  "classification": "POTENTIALLY_NOVEL",
+  "findings": [
+    {
+      "baseline": "Ferudun EP-963 (2026) and Arévalo's note establish the seven-positive four-set theorem via exact enumeration; the 13-positive obstruction was posted by BAKKAOUI; Arévalo explicitly leaves the 5-set threshold 14≤m5≤41 unresolved. Erdosproblems.ai current sketch gives odd dimension-four bound F(4)≤8 and positive dimension-four bound U4≤14, not F(4)≤7 or U4≤13. Source notes are unrefereed; original general #963 is open.",
+      "classification": "POTENTIALLY_NOVEL",
+      "delta": "The actual external advance is the odd-eight extraction lemma (F(4)≤7), obtained by classifying the exact even-free 8-point obstruction under descending greedy selection and rejecting the surviving ray by 9a=4d parity. Combined with known sharp G(3)=6, gives the threshold 14 positive / 28 arbitrary real, with known sharpness witness. Lemma 2 is an alternative parity proof of known result, not new statement. The 28 bound was already an internal candidate; this artifact is new compact computational approach, not independent priority over our own earlier claim.",
+      "limitations": "No direct external antecedent was located for F(4)≤7, but search cannot establish priority or absence of unpublished work. Exact Python checkers not yet trusted Lean kernel proofs. This is a finite-case partial advance only, not a solution of all n or n=128; independently reviewed alignment does not certify correctness or novelty.",
+      "literature": [
+        {
+          "checked_scope": "Sharp seven positive reals for dissociated four; exact Farkas and linear-form enumeration; reports 13-point obstruction by BAKKAOUI. Leaves n=32 open.",
+          "citation": "Alper Ferudun, Every Seven Positive Reals Contain a Dissociated Four-Element Subset, EP-963, 15 Oct 2026, doi:10.5281/zenodo.23396928 (unrefereed)",
+          "reference_section": "Abstract, scope and priority note",
+          "relation_to_problem": "Lemma 2 and sharp lower example already public. Our new parity-reduced 7-positive proof is an alternate proof, not new statement.",
+          "url": "https://eulersolve.org/papers/ep-963/"
+        },
+        {
+          "checked_scope": "Reduction to positive magnitudes, certified seven-point four-set, 13-point obstruction attributed to BAKKAOUI, exact five-set extraction threshold m_5 explicitly unresolved 14≤m_5≤41.",
+          "citation": "Fabián Arévalo, Dissociated subsets of small sets, Sep 2026 (research note)",
+          "reference_section": "Lemma 1.1, Theorem 3.1, section 6, conclusion",
+          "relation_to_problem": "Direct baseline for sharp five-set threshold: exact 14 would improve the upper bound; lower witness not novel.",
+          "url": "https://fabianarevalo.com/dissociated-subsets"
+        },
+        {
+          "checked_scope": "Public research notes prove/recount F(4)≤8 for odd positive integer dimension-four sets and G(3)≤6; U_4≤14. Author-reported status not peer-reviewed. Does not show F(4)≤7 nor G(4)≤13.",
+          "citation": "Erdosproblems.ai research notes, Dissociated subsets: current argument",
+          "reference_section": "Odd-slice reduction and low dimensions; current strengthened recursion",
+          "relation_to_problem": "Our odd-eight lemma improves F(4)≤8 to ≤7; combining with G(3)≤6 yields G(4)≤13, the new upper-side result if confirmed.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Independently checked the exact claim and recent online sources. Arévalo section 5 explicitly leaves m5 in [14,41], the 13-point obstruction is known; Ferudun proves g+(4)=6, not the sharp five-set threshold. The newer Erdosproblems.ai proof sketch gives U4=14 (odd bound 8 plus known positive bound 6) and ordinary conjecture through n<=63, but this does not give the exact m5=14. Its affine eight-point theorem is a different relation notion.",
+      "classification": "POTENTIALLY_NOVEL",
+      "delta": "Claim's odd-eight ordinary dissociation lemma improves the published-online odd obstruction upper count from 8 to 7. This and known positive seven→four theorem give maximal positive obstruction size ≤13, matching known 13-point witness; via signed magnitude reduction exact arbitrary-real threshold 28. The seven-positive theorem itself is a known statement; the compact rational-cone argument is an alternative internal proof candidate of the already internally archived sharp threshold, not new internal priority.",
+      "limitations": "The literature consulted is mostly unrefereed; no exact matching external proof located by these searches, but absence is not proof of novelty. No priority or publication certification. Exact rational and independent Z3 validation was previously checked by me; still not Lean-certified and not general #963 or n128.",
+      "literature": [
+        {
+          "checked_scope": "Independently opened §§4–5; exact f through 27, BAKKAOUI 13 positive witness, m5 bounded 14≤m5≤41 and not decided.",
+          "citation": "Fabián Arévalo, Dissociated subsets of small sets (8 September 2026, online research note)",
+          "reference_section": "Sections 4–5, exact f through 27 and unresolved m5",
+          "relation_to_problem": "Direct prior threshold baseline; lower witness known. Exact m5=14 would improve the upper side.",
+          "url": "https://fabianarevalo.com/dissociated-subsets"
+        },
+        {
+          "checked_scope": "At lines 86–109 explicit U3=6 and U4=8+6=14, giving 15 positive guarantee rather than 14; ordinary floor lower bound through n≤63 separately reported. No F(4)≤7 found.",
+          "citation": "Erdosproblems.ai, Dissociated subsets: current argument (online research notes)",
+          "reference_section": "Low dimensions and recursive bounds (C),(D), valuation-layer proof",
+          "relation_to_problem": "Strongest compared online upper bound leaves one-point gap; proposed odd-eight lemma would improve positive extremal upper bound 14→13. Distinguish affine eight-point theorem from ordinary dissociation.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Independently opened article; unrefereed exact computer-assisted g+(4)=6, positive-to-real symmetrization, exact f through 27, BAKKAOUI 13-point witness.",
+          "citation": "Alper Ferudun, Every Seven Positive Reals Contain a Dissociated Four-Element Subset, EP-963 (15 Oct 2026), DOI 10.5281/zenodo.23396928",
+          "reference_section": "Abstract, scope and priority note",
+          "relation_to_problem": "Seven-point lemma already known; alternative proof not new statement. No m5=14 asserted.",
+          "url": "https://eulersolve.org/papers/ep-963/"
+        }
+      ]
+    },
+    {
+      "baseline": "General Erdős Problem #963 remains open (erdosproblems.com/963). For small finite cases, unrefereed preprints already cover n<=31 via the sharp 7-positive / 4-subset theorem (Ferudun EP-963, Oct 2026), n<=63 via Plasma AI valuation-layer bounds (F(4)<=8), and n=64 (f(64)>=6 via dim<=5 upper bounds 17 odd / 31 positive / 63 arbitrary reals in Zixuan He, Zenodo 24797574, Dec 3, 2026). None of the located external summaries claims the sharp 5-subset threshold of 14 positive / 28 arbitrary reals (F(4)<=7).",
+      "classification": "POTENTIALLY_NOVEL",
+      "delta": "The n=32 target itself is already superseded by unrefereed external preprints through n=64, and Lemma 2 (7 positive reals -> dissociated 4-subset) is a compact parity-based alternative proof of Ferudun's EP-963. The potentially novel contribution relative to located external literature is Lemma 1 (every 8 positive odd integers contain a dissociated 5-subset, tightening F(4)<=8 to F(4)<=7 by showing the unique real 8-point obstruction {1,2,3,4,5,6,8,9} fails 9a=4d parity) and the resulting sharp 14-positive / 28-real threshold; internally it is a compact 23+37-state alternative proof to the hub's earlier 144-domain candidate, not yet Lean-verified.",
+      "limitations": "Only public abstracts/catalog summaries were checked (not full PDFs of Zenodo 24797574 or EP-963), so unpublished or unindexed derivations of F(4)<=7 cannot be ruled out. Both external preprints and this candidate are unrefereed; the candidate's Python scripts are not yet Lean-verified; and this is strictly a finite-case sharp threshold (dim<=4), not a general solution of Erdős #963.",
+      "literature": [
+        {
+          "checked_scope": "Abstract and Zenodo record metadata: proves f(64)>=6 (every 32 positive reals have dissociated 6-subset) via upper bounds 17 (odd), 31 (positive reals), 63 (arbitrary reals) for dimension<=5, citing pinned Plasma AI argument through n=63. Does not state the sharp 14-positive / 28-real threshold for dimension<=4. Unrefereed preprint.",
+          "citation": "Zixuan He, A six-element dissociated subset of any 64 distinct real numbers, Zenodo preprint, Dec 3, 2026, https://zenodo.org/records/24797574",
+          "reference_section": "Title and Zenodo description/abstract",
+          "relation_to_problem": "Establishes an unrefereed external baseline through n=64 (superseding the original n=32 target), while leaving the sharp 5-subset threshold (14 positive / 28 arbitrary reals via odd-8 lemma) unaddressed in the record summary.",
+          "url": "https://zenodo.org/records/24797574"
+        },
+        {
+          "checked_scope": "EulerSolve papers catalog entry for EP-963: Every Seven Positive Reals Contain a Dissociated Four-Element Subset (partial answer through n=31, unrefereed preprint). Confirms Lemma 2's 7-positive / 4-subset statement is already public, while the 14-positive / 5-subset sharp threshold is beyond EP-963's scope.",
+          "citation": "Alper Ferudun, Every Seven Positive Reals Contain a Dissociated Four-Element Subset: Small Cases of an Erdős Problem on Dissociated Sets, EP-963, EulerSolve Research Papers (Oct 2026, unrefereed)",
+          "reference_section": "Catalog abstract for EP-963",
+          "relation_to_problem": "Confirms Lemma 2 (7 positive reals -> dissociated 4-subset) is an alternative proof of a known unrefereed result, whereas Lemma 1 (8 positive odd integers -> dissociated 5-subset) and the sharp 14-positive / 28-real threshold go beyond EP-963.",
+          "url": "https://eulersolve.org/papers/"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

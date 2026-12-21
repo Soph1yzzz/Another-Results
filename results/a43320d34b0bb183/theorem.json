@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Nine distinct integers with both parities; t even.\",\"AF means distinct sums of distinct subsets of equal cardinality.\",\"The auxiliary AF4 classification on reals uses finite rational-coordinate integer realization preserving all pair-sum identities (and AP structure).\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every set of nine distinct integers containing both parities, for every even integer t, has safe AF five-subsets (all equal-cardinality subset sums distinct and no four-subset sums to t) attaining at least five distinct total sums. No height bound. Auxiliary exact classification: a five-set of distinct reals has exactly two AF4 quartets iff it is an arithmetic progression. Does not assert the odd-target case or the all-real strengthening.",
+  "title": "Five distinct safe AF5 totals on nine mixed-parity integers with even forbidden four-sum"
+}

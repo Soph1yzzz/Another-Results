@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For positive reals P in [m,M], t≥5, L=floor((t−1)/2), LM≤(L+1)m and |P|>7·2^(t−5) imply a dissociated t-subset. In particular for t=7, 29 reals in ratio≤4/3 suffice.",
+  "title": "Sharp affine-eight real interval dissociation bound"
+}

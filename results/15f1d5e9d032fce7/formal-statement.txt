@@ -1,0 +1,8 @@
+theorem seventeen_high_odds_and_small_odd_dissociated7
+    (P : Finset ℤ) (m M x : ℤ)
+    (hm : 0 < m) (hx : 0 < x) (hxo : x % 2 = 1)
+    (hM : m ≤ M) (hg : x + 2*M < 3*m)
+    (hc : 17 ≤ P.card)
+    (hp : ∀ y ∈ P, m ≤ y ∧ y ≤ M ∧ y % 2 = 1) :
+    ∃ T : Finset ℤ, T ⊆ insert x P ∧ T.card = 7 ∧
+      ∀ A B : Finset ℤ, A ⊆ T → B ⊆ T → A.sum id = B.sum id → A = B

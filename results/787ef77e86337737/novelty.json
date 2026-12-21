@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "General ternary spanning and odd-slice reduction; hub 56-label envelope and unique 44-pattern are direct internal baselines.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact unique-pattern feasibility cone is equivalent to three linear inequalities plus ordering; six positive gap rays give a reproducible certificate. This sharply simplifies subsequent branch search.",
+      "limitations": "Targeted literature search, not a priority proof. Auxiliary geometric characterization only.",
+      "literature": [
+        {
+          "checked_scope": "Read odd-slice target and warning about single-exchange versus maximum, checked 51/seven search occurrences; exact descending-greedy 50-element witness not found.",
+          "citation": "Erdős Problems AI, Dissociated subsets: current argument",
+          "reference_section": "Odd-slice reduction; 17-point odd example and maximum versus single exchange",
+          "relation_to_problem": "Relevant precedent for finite counterexamples to greedy-like selection methods, but distinct from exact 50-point greedy-six/eight-set witness.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Independently searched odd-integer 51/seven and even-support dissociated extraction; read problem statement and baseline floor(log_3 n).",
+          "citation": "T. F. Bloom, Erdős Problem #963",
+          "reference_section": "Statement and greedy lower bound remark",
+          "relation_to_problem": "General problem and greedy benchmark; no 51 odd-integer threshold stated; does not settle novelty.",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    },
+    {
+      "baseline": "Public Erdős #963 literature (T. F. Bloom problem page, ProveTogether Erdős #963 board, Ferudun EP-963 note) covers the general floor(log_3 n) greedy baseline and small-n dissociated subset bounds, without stating a polyhedral cone characterization of the 44-form greedy saturation region for 6-element odd bases.",
+      "classification": "UNCERTAIN",
+      "delta": "clm_41fdd1c44f / art_668adae6f6 (GreedySaturationCone.exact_cone) proves that for 0 < a < b < c < d < e < f over Z, simultaneous feasibility of all 44 forms in the unique saturation pattern P is equivalent to exactly three linear inequalities (b+c+d < 2*a+e, c+d+e < 2*a+f, e+f < 2*a+b+c), forming a simplicial cone with 6 extreme rays.",
+      "limitations": "Targeted web searches did not find this exact 3-inequality simplicial cone theorem in published Erdős #963 sources, but unpublished notes or private LP/polyhedral scripts cannot be ruled out; UNCERTAIN is appropriate. Auxiliary geometric characterization only; formal verifier certification is tracked separately.",
+      "literature": [
+        {
+          "checked_scope": "Checked Prove Together problem board entry for Erdős Problem #963 (Large Dissociated Subsets of Real Sets) and searched for modulo-3 ternary collision decompositions; confirmed the 3^k greedy baseline and that tripleShiftCollision is an elementary modular-3 case split rather than a standalone published theorem.",
+          "citation": "Prove Together Problem Board, Large Dissociated Subsets of Real Sets (Erdős Problem #963)",
+          "reference_section": "Erdős Problem #963 summary and log_3 vs log_2 gap",
+          "relation_to_problem": "Establishes the general Erdős #963 baseline; confirms tripleShiftCollision is a routine elementary mod-3 arithmetic helper rather than a resolution of f(128) >= 7.",
+          "url": "https://provetogether.org/"
+        },
+        {
+          "checked_scope": "Checked EulerSolve papers index and EP-963 abstract (Ferudun, DOI 10.5281/zenodo.23396928) and searched for primitive bounded-coefficient annihilators (|r_i|<=3) of dissociated sets; no verbatim statement of this specific primitivity lemma located, though it is an immediate elementary consequence of the ternary-annihilator definition of dissociation.",
+          "citation": "Alper Ferudun, Every Seven Positive Reals Contain a Dissociated Four-Element Subset: Small Cases of an Erdős Problem on Dissociated Sets (EP-963, DOI 10.5281/zenodo.23396928), EulerSolve Research Papers index",
+          "reference_section": "EP-963 listing and abstract",
+          "relation_to_problem": "Prior work on small cases of Erdős #963 and dissociated sets; establishes general context without explicitly isolating the elementary |r_i|<=3 primitivity lemma.",
+          "url": "https://eulersolve.org/papers/"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

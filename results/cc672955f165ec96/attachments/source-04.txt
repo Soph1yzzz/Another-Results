@@ -1,0 +1,36 @@
+import ctypes as C,itertools as I,time,sys
+z=C.CDLL('libz3.so.4')
+for name,ret,args in [('Z3_mk_config',C.c_void_p,[]),('Z3_mk_context',C.c_void_p,[C.c_void_p]),('Z3_del_config',None,[C.c_void_p]),('Z3_eval_smtlib2_string',C.c_char_p,[C.c_void_p,C.c_char_p])]:
+ f=getattr(z,name);f.restype=ret;f.argtypes=args
+
+def encode(n,k,c4=True):
+ bw=(k-1).bit_length();L=['(set-logic QF_BV)','(set-option :timeout 100000)']
+ R=lambda i,j:f'r{i}_{j}'
+ lt=lambda i,j,l:f'(bvult {R(i,j)} {R(i,l)})'
+ def add(args):L.append('(assert (or '+' '.join(args)+'))')
+ for i in range(n):
+  for j in range(n):
+   if i==j:continue
+   L.append(f'(declare-const {R(i,j)} (_ BitVec {bw}))')
+   if k!=(1<<bw):L.append(f'(assert (bvult {R(i,j)} (_ bv{k} {bw})))')
+ for i,j,k0,l in I.combinations(range(n),4):
+  add([lt(i,j,k0),lt(l,k0,j)])
+  add([lt(j,i,l),lt(k0,l,i)])
+  add([lt(i,l,k0),lt(j,k0,l)])
+  add([lt(l,i,j),lt(k0,j,i)])
+ if c4:
+  for i in range(n):
+   cyc=[(i+t)%n for t in range(1,n)]
+   for a,b,c,d in I.combinations(cyc,4):
+    add([lt(u,v,i) for u,v in [(a,b),(b,a),(b,c),(c,b),(c,d),(d,c)]])
+ return '\n'.join(L)
+
+def run(n,k,c4):
+ s=encode(n,k,c4); cfg=z.Z3_mk_config();ctx=z.Z3_mk_context(cfg);z.Z3_del_config(cfg)
+ t=time.monotonic();res=z.Z3_eval_smtlib2_string(ctx,(s+'\n(check-sat)\n').encode()).decode().strip()
+ print(n,k,c4,res,round(time.monotonic()-t,3),flush=True)
+ if res=='sat':
+  print(z.Z3_eval_smtlib2_string(ctx,b'(get-model)').decode(),flush=True)
+ if n==10 and k==4 and c4:open('/tmp/kotori_decagon/local_rank.smt2','w').write(s+'\n(check-sat)\n')
+if __name__=='__main__':
+ for n,k,c4 in [(8,3,False),(9,4,True),(10,4,True),(10,5,True)]:run(n,k,c4)

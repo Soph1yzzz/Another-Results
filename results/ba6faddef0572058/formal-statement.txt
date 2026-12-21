@@ -1,0 +1,1 @@
+theorem integer_model_preserves_zero {ι : Type} [Fintype ι] (xs : List ℝ) (f : ℝ →ₗ[ℚ] ℚ) (D : Nat) (g : ℝ → Int) (hg : ∀ x∈xs, (g x : ℚ) = (D : ℚ) * f x) (a : ι → ℝ) (ha : ∀ i, a i ∈ xs) (k : ι → ℤ) (hzero : (∑ i, k i • a i) = 0) : (∑ i, k i * g (a i)) = 0

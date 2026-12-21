@@ -1,0 +1,6 @@
+theorem finite_positive_real_integer_model (A : Finset ℝ) (hp : ∀ x∈A, 0<x) :
+    ∃ g : ℝ → ℤ,
+      (∀ x∈A, 0<g x) ∧
+      (∀ x∈A, ∀ y∈A, x<y → g x<g y) ∧
+      (∀ B : Finset ℝ, B⊆A → ∀ f : ℝ → ℤ,
+        (∑ x∈B, (f x:ℝ)*x) = 0 → ∑ x∈B, f x*g x = 0)

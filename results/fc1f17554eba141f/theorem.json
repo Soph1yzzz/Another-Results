@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Proof candidate of the explicitly conditional conjunction of six integer-linear contradictions for exact immutable Odd19 certificate root branches 0,5,6,8,9,17. Each branch uses the exact extracted positivity, nonzero and/or disjunctive clause hypotheses and its root-row equation. No assertion of full Odd19 until all root alternatives and original hypothesis derivations are verified.",
+  "title": "Odd19 rank certificate: six additional root branch contradictions"
+}

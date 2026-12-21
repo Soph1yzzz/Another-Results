@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Erdős Problem #963 (lit_3e658f522d, https://www.erdosproblems.com/963) asks whether every n-element subset of R contains a dissociated subset of size floor(log_2 n). Prior published baseline includes Erdős's greedy floor(log_3 n) bound and KoishiChan's asymptotic sketch f(n) ~ log_2 n, without an unconditional Lean 4 formalization of binary-hyperplane extension, codimension-2 counting, or the rank>=4 zero-class bound z <= 3 for 7-free positive-valued integer sets. Steinerberger (lit_5bc3159192, https://arxiv.org/abs/2208.12182v2) investigates lower bounds on the maximum element of distinct-subset-sum sets rather than finite-rank F_2-hyperplane rigidity for 7-free sets.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Provides a completely unconditional pure-kernel Lean 4 formalization (BinaryHyperplaneCore.main, using only standard axioms propext, Classical.choice, Quot.sound) over Fin r -> Z and Z establishing five reusable backbone lemmas: (1) additive binary-hyperplane dissociation extension; (2) multi-step F_2-linearly independent extension from 2Z^r; (3) exact three-hyperplane codimension-2 identity |S| + 2|C| = |H_1| + |H_2| + |H_3|; (4) unconditional positive 4-set dissociated triple theorem; and (5) unconditional zero-class bound z <= 3 for any 7-free positive-valued set in Z^r containing 4 F_2-independent vectors.",
+      "limitations": "Unconditional structural backbone lemmas for finite-rank Z^r reductions, but does not by itself resolve f(128) >= 7 or the general Erdős Problem #963 over R. Scope checked is limited to the Erdős #963 problem page and Steinerberger (2023) Abstract/Sec 1; individual elementary sub-lemmas (such as codimension-2 counting or 4-set dissociated triples) are standard combinatorial tools combined here into an unconditional Lean 4 formalization.",
+      "literature": [
+        {
+          "checked_scope": "Read full problem page text, notes on Erdős greedy log_3 bound, KoishiChan asymptotic log_2 sketch, OEIS A401005 link, and formalised statement status (Formal Conjectures). No proof expositions or Lean 4 solution for the 5-form star bound are listed.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, comments summary, and formalisation status section.",
+          "relation_to_problem": "Authoritative statement of Erdős Problem #963 on dissociated subsets of reals; establishes that the general conjecture f(n) >= floor(log_2 n) remains open and no public Lean 4 solution or 5-form star lemma is listed.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read Abstract and Section 1 (Introduction, pp. 1-2) of arXiv:2208.12182v2. Covers the distinct subset sums problem (Erdős-Moser), random-walk bounds, and Bohman/Conway-Guy constructions; does not address finite sign-pattern 5-form star bounds for dissociated subset extraction in R_{>0}.",
+          "citation": "Stefan Steinerberger, Some Remarks on the Erdős Distinct Subset Sums Problem, arXiv:2208.12182v2 [math.NT], 2 Jan 2023.",
+          "reference_section": "Abstract and Section 1 (Introduction, pp. 1-2).",
+          "relation_to_problem": "Adjacent distinct-subset-sums literature surveying Erdős-Moser bounds; confirms that standard distinct-subset-sums references focus on extremal max-element bounds rather than the 5-form star cardinality bound (|P|<=4) over R_{>0} formalized in clm_ad0ae627fd.",
+          "url": "https://arxiv.org/abs/2208.12182v2"
+        }
+      ]
+    },
+    {
+      "baseline": "Published baselines for Erdős Problem #963 include T. F. Bloom's problem page (lit_eee2e6aa19, noting Erdős's greedy floor(log_3 n) bound and the open general conjecture f(n) >= floor(log_2 n)), Lev & Yuster on dissociated bases (lit_806fbab96b), and Dutta on greedy dissociated sets (lit_4f7cdbb714). Elementary ingredients in BinaryHyperplaneCore.main—such as extending a dissociated set in an even/kernel hyperplane by a mod-2 outsider, F_2-linearly independent lifting from 2Z^r, the inclusion-exclusion identity |S| + 2|C| = |H_1| + |H_2| + |H_3| for three binary hyperplanes, and the 4-positive-integer dissociated triple lemma—are standard combinatorial tools, though no public Lean 4 bundle of these five results is listed on erdosproblems.com/963.",
+      "classification": "UNCERTAIN",
+      "delta": "clm_8bb8dfb2db@1 / art_54008fadc9 provides a standalone, unconditional pure-kernel Lean 4 formalization (BinaryHyperplaneCore.main) over Fin r -> Z and Z combining five backbone lemmas: binary-hyperplane dissociation extension, multi-step F_2-independent extension from 2Z^r, the exact three-hyperplane codimension-2 counting identity, the positive 4-set dissociated triple theorem, and the zero-class bound z <= 3 for 7-free positive-valued sets containing 4 F_2-independent vectors. Independent web searches found no indexed public Lean 4 formalization of this exact bundle, though its mathematical components are elementary and its primary value is as a reusable formal backbone.",
+      "limitations": "Targeted searches across erdosproblems.com/963, arXiv, and the open web are not an exhaustive priority check, and the underlying parity/F_2-hyperplane arguments are elementary combinatorial folklore/notes. The theorem establishes only structural finite-rank lemmas and does not resolve f(128) >= 7 or Erdős #963. Classification UNCERTAIN is therefore appropriate.",
+      "literature": [
+        {
+          "checked_scope": "Read full text of erdosproblems.com/963 (4,644 chars, last edited 27 Nov 2026): problem statement, Erdős greedy floor(log_3 n) bound, KoishiChan asymptotic f(n) ~ log_2 n sketch note, OEIS A401005 link, and formalised statement status (0 proof expositions, 0 proof claims).",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, remarks, and proof/formalisation status section.",
+          "relation_to_problem": "Establishes the open baseline for Erdős Problem #963 (f(n) >= floor(log_2 n)) and confirms no public proof exposition or finite witness-norm / conditional height cutoff (norm²<=134, height<=59,416) is listed on the problem page.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read pages 1-3 (Abstract, Theorems 1-3, and start of Proof of Theorem 1) of arXiv:1005.0155v1. Compares maximal dissociated subset sizes in abelian groups and proves a maximal dissociated subset of {0,1}^n of size (1+o(1)) n log_2 n / log_2 9; does not treat finite-k even-free-7 five-form bounds |F(P,B)| over R_{>0}.",
+          "citation": "Vsevolod F. Lev and Raphael Yuster, On the size of dissociated bases, arXiv:1005.0155v1 [math.CO], 2 May 2010.",
+          "reference_section": "Abstract and Theorems 1-3 (pp. 1-2).",
+          "relation_to_problem": "Foundational work on maximal dissociated subsets as {-1,0,1}-linear bases in abelian groups; does not contain finite five-form cardinality bounds |F(P,B)| <= 20 for even-free-7 sets over R_{>0}.",
+          "url": "https://arxiv.org/abs/1005.0155v1"
+        },
+        {
+          "checked_scope": "Read pages 1-5 (Abstract, Section 1 Introduction, Theorem 1.4, Section 2 Greedy Algorithm, Theorem 2.1, Lemmas 2.2-2.4) of arXiv:2601.07068v4. Treats Erdős Problem #1 distinct-subset-sum bounds and greedy dissociated sequences in N (proving eventual doubling); does not address Erdős #963 or finite even-free-7 five-form bounds over R_{>0}.",
+          "citation": "Sayan Dutta, The Greedy Algorithm for Dissociated Sets, arXiv:2601.07068v4 [math.CO], 5 Feb 2026.",
+          "reference_section": "Abstract, Section 1 (Theorems 1.2, 1.4), and Section 2 (Theorem 2.1, pp. 1-5).",
+          "relation_to_problem": "Recent 2026 literature on dissociated sets and greedy algorithms in N; confirms no five-form envelope bound |F(P,B)| <= 20 for even-free-7 positive real sets appears in this line of work.",
+          "url": "https://arxiv.org/abs/2601.07068v4"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

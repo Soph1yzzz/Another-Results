@@ -1,0 +1,44 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Maximal dissociated sets spanning the signed cube are standard; ordered greedy extraction is a routine refinement.",
+      "classification": "UNCERTAIN",
+      "delta": "Machine-checked ordered finite greedy existence/maximality component suitable for integration into exact n64/odd19 proof; no claim of mathematically new general lemma.",
+      "limitations": "Search found related standard results, not exhaustive exact-statement comparison. Formal verification is distinct from novelty; no complete original problem proof.",
+      "literature": [
+        {
+          "checked_scope": "Search-indexed theorem context and lemma statement: maximal dissociated set spans ambient set in signed cube.",
+          "citation": "On Unique Sums in Abelian Groups, Combinatorica (2023), Lemma 3",
+          "reference_section": "Additive dimension and maximal dissociated subset span",
+          "relation_to_problem": "Standard underlying maximal dissociation concept; does not identify exact ordered greedy Lean statement as new.",
+          "url": "https://link.springer.com/article/10.1007/s00493-023-00069-w"
+        }
+      ]
+    },
+    {
+      "baseline": "Greedy extraction of a maximal subset satisfying a predicate Good on a descending finite list (recording the strictly larger prefix C that blocks each rejected element) is elementary folklore in combinatorics and is the standard starting step of Erdős (1965, p. 188, lit_1dbc4dcf8e) and the greedy variant in Formal Conjectures #963 (lit_fc76bc0657).",
+      "classification": "KNOWN",
+      "delta": "clm_654b37809e / art_fac8ebef52 provides a clean, standalone Lean 4 formalization (`descending_greedy`) of elementary descending greedy extraction with strict-larger rejection witnesses and no hereditary hypothesis, serving as a reusable formal engineering bridge for ternary/even-support envelope proofs. It is not a new mathematical theorem and makes no claim to solve n=64.",
+      "limitations": "Classification reflects mathematical novelty of the statement (elementary known greedy extraction lemma); formalization utility in Lean 4 is distinct from mathematical novelty. Does not prove any bound on Erdős #963 n=64.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős (1965) p. 188 greedy construction of dissociated subsets for Erdős Problem #963.",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math., Vol. VIII (1965), 181-189 (p. 188)",
+          "reference_section": "p. 188 (greedy dissociated subset extraction)",
+          "relation_to_problem": "Original source for Erdős Problem #963 and the standard greedy extraction argument on finite sets of reals/integers.",
+          "url": "https://www.renyi.hu/~p_erdos/1965-02.pdf"
+        },
+        {
+          "checked_scope": "Checked FormalConjectures/ErdosProblems/963.lean (formal statement and greedy variant for Erdős #963).",
+          "citation": "Google DeepMind Formal Conjectures, FormalConjectures/ErdosProblems/963.lean (2026)",
+          "reference_section": "FormalConjectures/ErdosProblems/963.lean (erdos_963.variants.greedy)",
+          "relation_to_problem": "Formal reference for Erdős Problem #963 noting the classical greedy extraction baseline.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/963.lean"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

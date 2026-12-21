@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Standard dissociated-set definition, maximal signed span and parity extension; research notes on sharp dissociated subset bounds and pivot lemmas. The odd/even quotient argument is elementary.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact Lean theorem parameterizes thresholds a,b,k by a+b≤|P|+1 and assumes an odd element, applying odd-layer size-k extraction or even-layer size-(k−1) extraction followed by one odd extension. Signed verifier accepted; independent lane aligned.",
+      "limitations": "This is a conditional reduction only; no novel unconditional extraction bound is established. Literature search did not identify this exact parameterized formulation in a published source and cannot establish novelty.",
+      "literature": [
+        {
+          "checked_scope": "Search-indexed theorem context and lemma statement: maximal dissociated set spans ambient set in signed cube.",
+          "citation": "On Unique Sums in Abelian Groups, Combinatorica (2023), Lemma 3",
+          "reference_section": "Additive dimension and maximal dissociated subset span",
+          "relation_to_problem": "Standard underlying maximal dissociation concept; does not identify exact ordered greedy Lean statement as new.",
+          "url": "https://link.springer.com/article/10.1007/s00493-023-00069-w"
+        },
+        {
+          "checked_scope": "Indexed text explicitly states a maximal dissociated set spans A and adding an element outside signed sumset preserves dissociation.",
+          "citation": "Wolfram MathWorld, Dissociated Set (citing Tao and Vu 2006)",
+          "reference_section": "Maximal dissociated sets and signed span",
+          "relation_to_problem": "Contrapositive is the standard signed representation step.",
+          "url": "https://mathworld.wolfram.com/DissociatedSet.html"
+        },
+        {
+          "checked_scope": "Indexed statement explicitly invokes the identical parity and two-term exclusion principle in modular dissociation.",
+          "citation": "Erdős Problems wiki, Checked finite-group observations",
+          "reference_section": "Odd-support exclusion by parity and two-term exclusion by distinct signed classes",
+          "relation_to_problem": "Mathematical argument elementary and standard; six-label Lean formulation is reusable formal infrastructure, not a new result.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/finite_group_observations"
+        }
+      ]
+    },
+    {
+      "baseline": "Parity extension and additive threshold recursion are written explicitly in both the current proof-sketch recurrence and unit-congruence extension note; direct modulo 2 and counting suffice.",
+      "classification": "KNOWN",
+      "delta": "Exact Lean formalization of general a+b−1 threshold, useful infrastructure, no distinct new mathematical assertion identified.",
+      "limitations": "Both URLs are AI research notes of the same project, not independently reviewed publications; priority of elementary parity fact is not established.",
+      "literature": [
+        {
+          "checked_scope": "Even part dimension at most d−1 by adjoining one odd point; odd/even size bounds add.",
+          "citation": "Dissociated subsets: current argument (Plasma AI research note)",
+          "reference_section": "Positive-set bound recurrence, lines 93–105",
+          "relation_to_problem": "This is exactly the contrapositive parity/cardinality reduction used by target with arbitrary thresholds a,b.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Primitive positive integer set has nonempty odd part, even part dimension ≤ d−1 by adjoining any odd element.",
+          "citation": "One more dimension in the unit-congruence bound",
+          "reference_section": "Derivation of positive-set recurrence, around line 94",
+          "relation_to_problem": "Same parity transfer and cardinality decomposition, specialized to explicit unit-residue bounds.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/congruence_extension"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

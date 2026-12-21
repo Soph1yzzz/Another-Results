@@ -1,0 +1,80 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public baseline for Erdős Problem #963 (lit_3e658f522d) lists Erdős's greedy floor(log_3 n) bound, a comment-section asymptotic sketch f(n) ~ log_2 n, and a Formal Conjectures statement without public Lean 4 solutions. Adjacent distinct-subset-sums literature such as Steinerberger (lit_5bc3159192) studies extremal max-element bounds for integer sets rather than real-to-rational AP-window collision reductions for 46-term arithmetic progressions. Within this hub, clm_8d718c28b3@1 used this finite rational reduction informally.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "art_1b4fe5ed34 provides a self-contained, pure-kernel Lean 4 formalization (APWindowReduction.ap46_collision_reduction_and_sharpness, standard axioms only) proving unconditionally over all real a, d > 0 that any subset-sum collision in a 7-subset of a 46-term positive AP {a + i*d : 0 <= i <= 45} is either balanced or forces a/d = p/h in the exact five ranges (1, 1..126), (2, 1..83), (3, 1..79), (4, 1..35), (5, 1..30), restricts even relations to h in {0,2,4}, and exhibits explicit sharp witnesses attaining all five upper bounds (126, 83, 79, 35, 30). This formally certifies the real-analysis bridge for the AP-window component of the n=128 lane without claiming to resolve Erdős #963.",
+      "limitations": "Targeted searches across erdosproblems.com/963, arXiv, and Crossref found no prior Lean 4 formalization of this exact 46-term AP-window collision reduction and sharpness certificate, though this is not an exhaustive priority check of all unpublished work. The theorem certifies the real-to-rational reduction step for 46-term APs and does not settle f(128) >= 7 or the general Erdős #963 conjecture.",
+      "literature": [
+        {
+          "checked_scope": "Read full problem page text, notes on Erdős greedy log_3 bound, KoishiChan asymptotic log_2 sketch, OEIS A401005 link, and formalised statement status (Formal Conjectures). No proof expositions or Lean 4 solution for the 5-form star bound are listed.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, comments summary, and formalisation status section.",
+          "relation_to_problem": "Authoritative statement of Erdős Problem #963 on dissociated subsets of reals; establishes that the general conjecture f(n) >= floor(log_2 n) remains open and no public Lean 4 solution or 5-form star lemma is listed.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read Abstract and Section 1 (Introduction, pp. 1-2) of arXiv:2208.12182v2. Covers the distinct subset sums problem (Erdős-Moser), random-walk bounds, and Bohman/Conway-Guy constructions; does not address finite sign-pattern 5-form star bounds for dissociated subset extraction in R_{>0}.",
+          "citation": "Stefan Steinerberger, Some Remarks on the Erdős Distinct Subset Sums Problem, arXiv:2208.12182v2 [math.NT], 2 Jan 2023.",
+          "reference_section": "Abstract and Section 1 (Introduction, pp. 1-2).",
+          "relation_to_problem": "Adjacent distinct-subset-sums literature surveying Erdős-Moser bounds; confirms that standard distinct-subset-sums references focus on extremal max-element bounds rather than the 5-form star cardinality bound (|P|<=4) over R_{>0} formalized in clm_ad0ae627fd.",
+          "url": "https://arxiv.org/abs/2208.12182v2"
+        }
+      ]
+    },
+    {
+      "baseline": "Fixed-cardinality arithmetic progression sums are elementary: |A|a+d sum(A), and extrema for m distinct indices in 0..N are the m smallest/largest. Ordinary and affine balanced dissociation are established distinctions. Public AP/subset-sum literature does not directly state this 46-window table in retrieved material.",
+      "classification": "UNCERTAIN",
+      "delta": "A faithful Lean formalization of the finite imbalanced collision ratio table, including even-support restriction, plus exact maximizers. Independently compute M_h=max_{m≥1,2m+h≤7} (45m−m(m−1)/2−(m+h)(m+h−1)/2), giving 126,83,79,35,30. Choosing larger set of lowest m+h indices and smaller set of highest m gives disjoint sharp witnesses; elementary general arithmetic, not new general theorem, but useful precise formal bridge.",
+      "limitations": "Targeted prior-art search not exhaustive. No scientific priority asserted for a direct elementary specialization. No conclusion about every 46-term AP containing a seven-point witness without further work.",
+      "literature": [
+        {
+          "checked_scope": "Adjacent AP/subset-sum structure theorem for multisets of natural numbers, not exact collision-ratio ranges for a 46-term positive real AP. The latter follows directly by cardinality and extremal index sums.",
+          "citation": "V. F. Lev, The structure of multisets with a small number of subset sums, Astérisque 258 (1999), 179–186",
+          "reference_section": "Abstract and introduction, subset sums and arithmetic progressions",
+          "relation_to_problem": "Related AP subset-sum literature; does not establish exact AP46 ratio table.",
+          "url": "https://www.numdam.org/item/AST_1999__258__179_0.pdf"
+        },
+        {
+          "checked_scope": "Ordinary dissociation lower examples (g⁺(6)≥24) concern arbitrary positive reals, not necessarily all odd/even-support relations. No exact 14-element odd example with all six-subsets carrying an even relation was located in retrieved abstract.",
+          "citation": "Alper Ferudun, Every Seven Positive Reals Contain a Dissociated Four-Element Subset: Small Cases of an Erdős Problem on Dissociated Sets, EP-963 (2026)",
+          "reference_section": "Abstract, small positive cases and g⁺(6)≥24",
+          "relation_to_problem": "Adjacent ordinary-dissociation extremal examples do not imply exact even-free obstruction.",
+          "url": "https://eulersolve.org/papers/ep-963/"
+        },
+        {
+          "checked_scope": "Integer reduction and bounded-ratio/odd bounds; binary residue trees and notes on tiers.",
+          "citation": "Toward the floor(log_2 n) dissociated-subset bound, Erdős Problems research index",
+          "reference_section": "Target; What is established; The route",
+          "relation_to_problem": "No exact bounded normalized-height61 Mixed8+22 theorem or residue-3 affine repair enumeration in this page; bounded ratio hypothesis differs from max primitive height.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Classical elementary identity sum_{i∈A}(a+i d)=|A|a+d sum i and obvious smallest/largest m-index sum inequalities. Bloom #963 and adjacent subset-sum literature do not give the exact sharp ratio table for 46-term progression. Internally clm_8d718c28b3@1 uses real-to-rational AP reduction.",
+      "classification": "UNCERTAIN",
+      "delta": "The exact pure-kernel theorem certifies five sharp numerator bounds 126,83,79,35,30 for nonzero imbalances 1..5 and restricts even collisions to denominators 2,4. Balanced collisions remain possible at all ratios. Useful rigorous bridge to finite AP checks; identity itself is elementary and not claimed new.",
+      "limitations": "Scoped search, no exact published table found; elementary specialization could be independently known. Formal checking of this statement is not proof of the full AP seven-subset threshold or full #963. No priority claim.",
+      "literature": [
+        {
+          "checked_scope": "Public problem statement, baseline greedy log3 bound, open general floor-log2 question; no witness-norm or conditional primitive height cutoff stated.",
+          "citation": "T. F. Bloom, Erdős Problem #963",
+          "reference_section": "Statement, remarks and status",
+          "relation_to_problem": "General baseline, not exact selected pair-omission signed-column norm bound.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Subset-sum set structure for multisets with few distinct sums; arithmetic progressions appear in conclusion, not exact AP collision-ratio numerator bounds for a fixed seven-index subset.",
+          "citation": "V. F. Lev, The structure of multisets with a small number of subset sums, Astérisque 258 (1999), 179–186",
+          "reference_section": "Abstract and introduction",
+          "relation_to_problem": "Adjacent additive combinatorics; does not establish exact 46-window reduction or sharp numerator table.",
+          "url": "https://www.numdam.org/item/AST_1999__258__179_0.pdf"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

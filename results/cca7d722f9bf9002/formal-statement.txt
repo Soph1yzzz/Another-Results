@@ -1,0 +1,3 @@
+theorem real32_distinct_subset_sums_formal (A : Finset ℝ) (hA : 32≤A.card) :
+    ∃ B : Finset ℝ, B ⊆ A ∧ B.card=5 ∧
+      ∀ U V : Finset ℝ, U⊆B → V⊆B → U.sum id = V.sum id → U=V

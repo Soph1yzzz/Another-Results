@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For all n,k, any universal ternary-free k-subset guarantee for finite sets of at least n positive integers implies the same guarantee for finite sets of at least n positive reals.",
+  "title": "Positive integer dissociation bound implies positive real bound"
+}

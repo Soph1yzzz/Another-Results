@@ -1,0 +1,1 @@
+theorem E6SharpnessA14.exists_14_pos_no_even_free_six : ∃ A : Finset ℝ, A.card = 14 ∧ (∀ x ∈ A, 0 < x) ∧ ∀ S ⊆ A, S.card = 6 → ∃ c : ℝ → ℤ, (∀ x ∈ S, c x = -1 ∨ c x = 0 ∨ c x = 1) ∧ (∑ x ∈ S, (c x : ℝ) * x) = 0 ∧ (∃ T ⊆ S, Even T.card ∧ T.Nonempty ∧ ∀ x ∈ S, x ∈ T ↔ c x ≠ 0)

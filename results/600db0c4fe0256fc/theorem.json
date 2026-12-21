@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For finite integer strict rows C, equality rows E, and positive gap vector g, nonnegative strict multipliers y and arbitrary equality multipliers l whose weighted columns are all nonpositive and either a strict multiplier is positive or a weighted column is negative imply contradiction. This is a generic soundness theorem for exact Farkas certificates, reusable for Odd8/Odd19 and n128; not exact28 itself.",
+  "title": "Generic exact integer Farkas certificate soundness for positive gap coordinates"
+}

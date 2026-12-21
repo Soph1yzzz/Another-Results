@@ -1,0 +1,1 @@
+theorem descending_greedy (Good : Finset ℤ → Prop) (xs : List ℤ) (hs : xs.Pairwise (fun x y => y < x)) (B₀ : Finset ℤ) (hg : Good B₀) (hgt : ∀ x ∈ xs, ∀ y ∈ B₀, x < y) : ∃ B : Finset ℤ, Good B ∧ B₀ ⊆ B ∧ B ⊆ B₀ ∪ xs.toFinset ∧ ∀ x ∈ xs, x ∉ B → ∃ C : Finset ℤ, C ⊆ B ∧ (∀ y ∈ C, x < y) ∧ ¬ Good (insert x C)

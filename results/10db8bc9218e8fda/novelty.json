@@ -1,0 +1,73 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Standard sign symmetry of homogeneous ternary zero relations: if f is a witness, so is -f; choosing the least nonzero index fixes one representative of this sign orbit. The previously checked odd-reflection/absolute-value reduction literature and finite sum transport sources give the underlying negation and support-invariance identities.",
+      "classification": "KNOWN",
+      "delta": "Exact Lean helper makes the first-positive convention explicit, preserves support pointwise, and justifies the finite-sum negation via an explicit summand. No new mathematical bound or new proof principle.",
+      "limitations": "Elementary consequence rather than attribution of the exact code to a published theorem; does not establish existence of a dependence, parity support, or the n=64 endpoint. No claim of exhaustive literature coverage.",
+      "literature": [
+        {
+          "checked_scope": "Read cited public research notes and compared hypotheses, conclusion and proof route to exact candidate; not an exhaustive priority search.",
+          "citation": "Odd reflection notes",
+          "reference_section": "Interval obstruction and reflected set scope",
+          "relation_to_problem": "Related elimination of unbalanced even relations in constrained positive odd sets; narrower/different hypotheses.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/odd_reflection"
+        },
+        {
+          "checked_scope": "Retrieved theorem for reindexing sum across an injective image; exact source uses this with g=f∘z and card_image_of_injective.",
+          "citation": "Mathlib Finset big operators documentation",
+          "reference_section": "Finset.sum_image",
+          "relation_to_problem": "Standard finite sum reindexing; auxiliary formal adapter rather than mathematical novelty.",
+          "url": "https://leanprover-community.github.io/sphere-eversion/docs/Mathlib/Algebra/BigOperators/Group/Finset/Basic.html"
+        }
+      ]
+    },
+    {
+      "baseline": "Under the standard definition of dissociated subsets in Erdős Problem #963 (erdosproblemaday.com/problem/963) and standard finite-sum negation (Finset.sum_neg_distrib in Mathlib), a homogeneous linear relation sum_i f(i) * z(i) = 0 is invariant under global sign negation f -> -f, so picking the least index j in the nonempty support of f and flipping f if f(j) = -1 immediately normalizes the first nonzero coefficient to +1.",
+      "classification": "KNOWN",
+      "delta": "The candidate formalizes this elementary sign-symmetry normalization in Lean 4 (normalize_first_nonzero_ternary) as a reusable helper for symmetry-breaking in odd19 clause enumeration. No new mathematical theorem or proof technique is claimed.",
+      "limitations": "Only standard problem definition and Mathlib big-operator documentation were checked; this helper alone does not prove odd19 or f(64) >= 6.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős Problem #963 statement, definition of dissociated subsets, and sign-invariance of ternary linear relations.",
+          "citation": "Erdős Problem a Day / T. F. Bloom, Erdős Problem #963: Dissociated subsets of real numbers",
+          "reference_section": "Problem statement and formalization notes (erdosproblemaday.com/problem/963)",
+          "relation_to_problem": "Canonical definition of dissociated subsets; global sign negation of a ternary relation is elementary symmetry.",
+          "url": "https://erdosproblemaday.com/problem/963"
+        },
+        {
+          "checked_scope": "Checked Finset.sum_neg_distrib specification for negating finite sums.",
+          "citation": "Lean Community Mathlib Docs, algebra.big_operators.basic (Finset.sum_neg_distrib)",
+          "reference_section": "Finset.sum_neg_distrib",
+          "relation_to_problem": "Standard finite-sum negation identity used in normalize_first_nonzero_ternary; elementary Lean 4 helper.",
+          "url": "https://leanprover-community.github.io/mathlib_docs/algebra/big_operators/basic.html"
+        }
+      ]
+    },
+    {
+      "baseline": "In the standard definition of dissociated subsets (Erdős Problem #963, erdosproblems.com/963; Ben Green's ICMS notes on additive combinatorics / dissociated sets), a nontrivial {-1, 0, 1} linear relation ∑ f_i z_i = 0 is invariant under global negation f ↦ -f. Choosing the minimum index j of the nonempty finite support and multiplying by -1 if f_j = -1 to enforce f_j = +1 while preserving support is an elementary linear-algebraic symmetry normalization.",
+      "classification": "KNOWN",
+      "delta": "Provides a self-contained Lean 4 formalization (`normalize_first_nonzero_ternary`) of global sign normalization for finite {-1, 0, 1} zero-sum relations using `Finset.min'` and `Finset.sum_neg_distrib`, serving as an auxiliary symmetry-breaking adapter for odd19 clause enumeration without introducing new mathematical results.",
+      "limitations": "Elementary symmetry-normalization helper lemma only; does not resolve Erdős Problem #963 at n=64 (k=6) or establish any new bound on dissociated subsets.",
+      "literature": [
+        {
+          "checked_scope": "Problem statement, background notes, and references on dissociated subsets and signed-sum spans for Erdős Problem #963 (including n=64, k=6 context).",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős, Extremal problems in number theory, 1965, p. 188)",
+          "reference_section": "Problem statement and dissociated-subset greedy/signed-sum background",
+          "relation_to_problem": "Canonical reference for Erdős Problem #963; clm_ead701c760 is a routine elementary 8-sign-case arithmetic helper (uniqueness of |u+v-w| below u for 0<x,y<u<v<w) used in greedy triple-rejection counting, not a new threshold theorem for n=64.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Lecture notes section on dissociativity (Definition 10) and standard signed-sum span of maximal dissociated subsets in additive combinatorics.",
+          "citation": "Ben Green, Structure Theory of Set Addition (ICMS Lecture Notes, Oxford)",
+          "reference_section": "Lecture on dissociativity (Definition 10 and maximal dissociated span)",
+          "relation_to_problem": "Standard additive-combinatorics reference on dissociated subsets and signed-sum spans; confirms the underlying signed-sum framework is classical while clm_ead701c760 isolates an elementary 8-case linear-inequality helper for ordered positive triples.",
+          "url": "https://people.maths.ox.ac.uk/greenbj/papers/icmsnotes.pdf"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

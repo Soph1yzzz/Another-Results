@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Pure Lean 4 / Mathlib Finset ℤ formalization with standard axioms only (propext, Classical.choice, Quot.sound).\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Pure-kernel Lean 4 formalization of the general mixed mod-3 odd transfer, integer magnitude bridge, and unconditional Unit24+Mixed(10,18) chain for Erdős Problem #963: (1) For any b, AF7_avoid(-1, b) implies Unit(b) on positive odd integers coprime to 3; (2) Odd(a, k) ∧ Unit(b, k+1) ∧ Mixed(m, u, k+1) implies Odd(max(a + u - 1, b + m - 1), k+1); (3) Pos(m, k) implies Int(2m, k) over arbitrary signed integers including 0; (4) Composing (1)-(3) with parity splitting proves unconditionally in pure-kernel Lean 4 that Odd15 ∧ AF7_avoid(-1, 24) ∧ Mixed(10, 18) ∧ Pos14 implies Odd33 ∧ Pos60 ∧ Int120 (beating n = 128 by 8 points while bypassing the h_7(23) = 0 real obstruction). Conditional structural bridge; does not claim an unconditional resolution of Erdős #963.",
+  "title": "Pure-kernel Lean 4 mixed mod-3 transfer and Unit24+Mixed(10,18) -> Odd33 -> Pos60 -> Int120 bridge"
+}

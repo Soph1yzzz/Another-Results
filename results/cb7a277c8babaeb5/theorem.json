@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For integers 0<x,y<u<v<w, if x and y are signed sums of all three u,v,w with signs ±1, then x=y. Both must equal the positive magnitude of u+v−w. This is the exact triple-counting bridge for odd19 and higher envelope arguments, not a new threshold theorem.",
+  "title": "Unique descending greedy rejection value from a fixed positive triple"
+}

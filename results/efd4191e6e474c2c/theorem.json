@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Integer parity and exact rational linear elimination; real transport via existing verified rational-linear map; finite sharpness witness already archived.\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every set of 8 distinct positive odd integers contains a dissociated 5-subset, and every set of 7 distinct positive integers contains a dissociated 4-subset; hence every 14 distinct positive integers, then positive reals, contain a dissociated 5-subset. Together with the archived sharpness witness, the exact 28-real threshold follows. Exact rational homogeneous-cone branching yields a small alternative proof candidate for the archived theorem; not yet Lean-certified.",
+  "title": "Small parity-case alternative to the 144-domain proof of the sharp 28-real threshold"
+}

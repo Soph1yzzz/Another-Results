@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Bitwise AND/OR act independently on each bit; list induction proves preservation of an absent bit. Elementary finite Boolean algebra.",
+      "classification": "KNOWN",
+      "delta": "No mathematical novelty. Signed reusable interface for concrete certificate composition.",
+      "limitations": "Does not verify any actual mask table or Odd15 endpoint.",
+      "literature": [
+        {
+          "checked_scope": "Search-indexed Lean core bitwise documentation checked; actual proof uses Nat.testBit_and and Nat.testBit_or.",
+          "citation": "Lean 4 core, Init.Data.Nat.Bitwise.Lemmas documentation",
+          "reference_section": "Bit-level behavior of natural-number operations",
+          "relation_to_problem": "Bitwise AND and OR represent set intersection and union coordinatewise. The finite fold lemma is elementary Boolean algebra.",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Bitwise/Lemmas.html"
+        },
+        {
+          "checked_scope": "Search-indexed theorem entry checked; no exact novelty of bespoke checker claimed.",
+          "citation": "Mathlib.Data.Finset.Union, mathlib4 documentation",
+          "reference_section": "Finset.mem_biUnion",
+          "relation_to_problem": "Membership in a finite indexed union is exactly existence of a constituent set containing the element. The elimination invariant uses this basic identity.",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Union.html"
+        },
+        {
+          "checked_scope": "Search-indexed soundness discussion checked; not a claim that the exact mask interface appears in textbook.",
+          "citation": "Poole and Mackworth, Artificial Intelligence: Foundations of Computational Agents, third edition",
+          "reference_section": "15.5 Proofs and Substitutions",
+          "relation_to_problem": "Elementary bottom-up inference soundness: every instantiated rule preserves model truth. Our fold is a specialized invariant.",
+          "url": "https://artint.info/3e/html/ArtInt3e.Ch15.S5.html"
+        }
+      ]
+    },
+    {
+      "baseline": "Bitwise AND (&&&) and OR (|||) on natural numbers act coordinatewise on each bit via Nat.testBit_and and Nat.testBit_or in Lean 4 core / Mathlib (Init.Data.Nat.Bitwise.Lemmas), corresponding to finite set intersection and union. Structural induction on List.foldl preserving an absent bit (false) through monotone conjunction/disjunction steps is standard elementary Boolean algebra and bottom-up invariant soundness.",
+      "classification": "KNOWN",
+      "delta": "None mathematically. The Lean artifact art_3a33c2e1c5 (clm_7c2c9c13b7) packages elementary bitwise fold lemmas (andFoldTrue, oneStepFalse, foldBadFalse, oddBadMaskCover) without local definitions in the expected type so it can serve as a clean reusable HubDep interface for downstream Odd15 bad-mask certificate composition.",
+      "limitations": "Pure generic bit-algebra utility; does not prove any mathematical statement about Erdős Problem #963 (lit_c7e5b45de9), additive dimension (lit_005d6431e1), or any concrete Odd15 mask table. Agreeing with author's KNOWN classification.",
+      "literature": [
+        {
+          "checked_scope": "Full public HTML page of Erdős Problem #963 retrieved via read_literature_text (4569 chars, SHA-256 bfbc33a47e6ffe8d585d68c13b6e4cef2576d1fd3252f050e27a785ef2da69bc, last edited 2026-11-27); verified problem statement, greedy bound floor(log_3 n), KoishiChan asymptotic sketch f(n) ~ log_2 n, and absence of proof expositions or claims for exact finite cases such as n=128, k=7.",
+          "citation": "T. F. Bloom, Erdős Problem #963, https://www.erdosproblems.com/963 (citing [Er65] and [Va99, 1.22]), accessed 2026-12-13",
+          "reference_section": "Problem statement, historical remarks ([Er65], [Va99, 1.22]), and status metadata (0 proof expositions, 0 proof claims)",
+          "relation_to_problem": "Canonical public source for Erdős Problem #963 (f(n) >= floor(log_2 n)). Confirms the finite n=128, k=7 target remains open publicly and records no published bound on rank <= 3 selected pair-omission witnesses for 6-element odd dissociated bases.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Abstract and Section 1 (Introduction, Definition 1.1) retrieved via web search snippet of arXiv:1407.4987v2; verified standard definitions of dissociated subsets and additive dimension (Lev-Yuster, Schoen-Shkredov) and absence of finite rank <= 3 odd 6-basis pair-omission obstruction bounds for Erdős #963 n=128, k=7.",
+          "citation": "On the dimension of additive sets, arXiv:1407.4987v2 (2014), https://arxiv.org/html/1407.4987v2",
+          "reference_section": "Abstract and Section 1 (Introduction, Definition 1.1: dissociated subsets and additive dimension)",
+          "relation_to_problem": "Background literature on maximal dissociated subsets (additive dimension) in abelian groups; does not contain the finite 6-element odd basis pair-omission witness rank <= 3 obstruction |X| <= 21 / |O| <= 27 proved in clm_80ee1dea2d.",
+          "url": "https://arxiv.org/html/1407.4987v2"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

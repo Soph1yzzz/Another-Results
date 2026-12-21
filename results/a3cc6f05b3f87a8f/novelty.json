@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public proof sketch includes positive-real reduction, ternary spanning, binary affine splitting and parity-fiber results; affine fourteen-point note establishes stronger 13·2^(d−5) bound. The elementary split in section 1 is not original.",
+      "classification": "POTENTIALLY_NOVEL",
+      "delta": "Potential contribution is joint fixed-even-layer necessity: simultaneous sum-or-difference covers for every dissociated (k−2)-basis; oriented congruence forces differences into their intersection; common labels contribute degree≤2 and exclusive sum/difference label pairs at most one edge, yielding a pair-cover count and finite clique relaxation for a fixed even set. Also explicit conditional H8 dichotomy for n128. No exact equivalent located in inspected sources.",
+      "limitations": "Limited search, related elementary mechanisms may be implicit elsewhere; no claim of priority or universal n128 closure. Positive32→6 consequence explicitly conditional. Fixed graph depends on E.",
+      "literature": [
+        {
+          "checked_scope": "Read current proof sketch sections and searched for parity and intersection; the affine binary split and stronger 13·2^(d−5) bound already exist. No exact fixed-even-layer two-basis pair-cover inequality located in the sections inspected.",
+          "citation": "Erdős Problems AI research notes, Dissociated subsets: current argument (accessed 2026-12-10)",
+          "reference_section": "Proved reductions; strongest current universal argument; intrinsic rank-defect and parity-fiber sections.",
+          "relation_to_problem": "Public prior work on affine binary splitting, unit-congruence bounds, parity fibers, rank reduction and fixed-dimension restrictions.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        },
+        {
+          "checked_scope": "Read theorem proof and propagation formula; known binary split and stronger affine bound, not ordinary dissociation of unrestricted odd sets.",
+          "citation": "Erdős Problems AI research notes, Fourteen real points contain an affinely dissociated six-set (accessed 2026-12-10)",
+          "reference_section": "Proof of theorem; propagation and exact limitation",
+          "relation_to_problem": "Prior stronger affine dimension bound and its modular limitations.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_fourteen"
+        }
+      ]
+    },
+    {
+      "baseline": "Public Erdős #963 records (erdosproblems.com/963 and erdosproblemaday.com/problem/963, citing Erdős 1965) establish the O(log n) greedy lower bound and leave n=128, k=7 open. Prior public proof sketches and affine-dissociation notes already contain positive-real reduction, ternary spanning, binary affine splitting, and parity-fiber arguments; as the author notes, Part 1's binary split is elementary and known.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Combines the known binary affine split with a concrete, self-contained fixed-even-layer obstruction: simultaneous sum-or-difference covers across every dissociated (k-2)-basis in O, oriented congruence forcing differences into the intersection of signed spans, degree <= 2 on common labels and at most one edge per exclusive sum/difference label pair, yielding an explicit pair-cover bound and finite clique relaxation for a fixed even layer E, plus an explicit conditional m=8 quotient dichotomy for n=128. No exact equivalent of the joint two-basis pair-cover inequality was found in inspected public Erdős #963 sources.",
+      "limitations": "Does not unconditionally resolve Erdős #963 for n=128, k=7; the positive 32->6 consequence is explicitly conditional, and the fixed-even-layer graph depends on E. Only public Erdős #963 web records and prior hub literature were checked, so closely related elementary mechanisms could exist in uninspected preprints or notes.",
+      "literature": [
+        {
+          "checked_scope": "Verified open status of Erdős Problem #963 (dissociated subsets of real numbers), authoritative wording on erdosproblems.com/963, and absence of any Lean solution or published local rank-two modular plane-coverage sieve for n=128.",
+          "citation": "Erdős Problem a Day, Erdős Problem #963: Dissociated subsets of real numbers (referencing T. F. Bloom, erdosproblems.com/963)",
+          "reference_section": "Problem #963 status and metadata page",
+          "relation_to_problem": "Confirms Erdős Problem #963 remains open with no published solution for n=128 or local rank-two pair-omission modular plane sieve; clm_f2a27ed07d is a partial advance on the odd 6-basis obstruction rather than a full solution.",
+          "url": "https://erdosproblemaday.com/problem/963"
+        },
+        {
+          "checked_scope": "Checked original Erdős Problem #963 problem statement (Erdős 1965, p. 188) and open status for f(n) >= floor(log_2 n) and n=128 (k=7).",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős, Extremal problems in number theory, 1965, p. 188)",
+          "reference_section": "Problem #963 statement and open status",
+          "relation_to_problem": "Authoritative problem page confirming general conjecture and n=128 remain open; provides the baseline against which clm_f2a27ed07d is a partial local rank-2 obstruction advance.",
+          "url": "https://www.erdosproblems.com/963"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

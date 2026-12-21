@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For sorted positive a<b<c<d<e and any finite X of absolute values of five-term signed sums with representative plus support size at most two and strict signed magnitude <a, |X|≤4. If |X|≥4 then X is exactly the four absolute sums corresponding to pairs {a,e},{b,e},{c,e},{d,e}. Converts signed flag theorem to actual distinct-value cardinality and saturation required for Odd19 extraction.",
+  "title": "Finite-set saturation of the five-support near-zero star envelope"
+}

@@ -1,0 +1,8 @@
+theorem odd37_extreme_interval_prune (E I O : Finset ℤ)
+    (hO : O ⊆ E) (hI : I ⊆ E)
+    (hEc : E.card ≤ I.card + 8) (hOc : 37 ≤ O.card)
+    (hp : ∀ x ∈ E, 0 < x ∧ (2:ℤ) ∣ x-1)
+    (hg : ∀ A B : Finset ℤ, A ⊆ I → B ⊆ I →
+      A.card = 4 → B.card = 2 → B.sum id < A.sum id) :
+    ∃ S : Finset ℤ, S ⊆ O ∧ S.card = 7 ∧
+      ∀ A B : Finset ℤ, A ⊆ S → B ⊆ S → A.sum id = B.sum id → A = B

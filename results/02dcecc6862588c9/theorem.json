@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For an arbitrary finite graph on n indexed vertices, if the explicitly executable Boolean checker accepts a mapping into k colors, every clique has cardinality at most k. This is a generic soundness lemma for the 1259 rank-one graph certificates, not validation of the emitted graphs themselves.",
+  "title": "Boolean proper-coloring certificate bounds arbitrary finite cliques"
+}

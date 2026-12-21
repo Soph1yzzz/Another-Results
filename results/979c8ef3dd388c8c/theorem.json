@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Using previously formally verified positive16 quintuple theorem, 2-adic splitting, rational realization and sign lifting, the original real n≥64 sextuple statement follows from the explicit hypothesis that every 17 distinct positive odd integers admit a dissociated sextuple. This is a conditional reduction, not a formal verification of E6≤16 or the full n=64 candidate. E6≤17 suffices, and independently reproduced E6≤16 is stronger.",
+  "title": "Kernel formalization of n=64 conditional only on the 17-odd-integer sextuple lemma"
+}

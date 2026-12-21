@@ -1,0 +1,42 @@
+{
+  "formal": {
+    "clm_3153e6e8ef": {
+      "hash": "94c13c029edac691e3da5b830aee44cd142b77099efd3c901e0db7cd23486580",
+      "version": 2
+    },
+    "clm_4ce81f0825": {
+      "hash": "34e5bf2028b89214881abf1547e54cfab839bcb7f12a45a37d76c47f9ff678bc",
+      "version": 1
+    }
+  },
+  "source": {
+    "clm_22739c607b": {
+      "hash": "00ffa9a34e19d5206c7e7bc46f97564383d551a5bcd718174f887ce3cc863d00",
+      "version": 1
+    },
+    "clm_243255bf2e": {
+      "hash": "cee124663f30b1462998a8f453e0027cd1baea3f8cf25bf2858e6451c847ba3c",
+      "version": 1
+    },
+    "clm_6a8f7cb6d9": {
+      "hash": "4f697496653330528980321ffe4c26678e908116a6f38ee4ee9272ef2922ab0b",
+      "version": 1
+    },
+    "clm_83da736e60": {
+      "hash": "16eef8457e0794ab9c14dbb0fad079d4a925ec36e37d69551a17221ff9762d60",
+      "version": 1
+    },
+    "clm_acf14cd4d8": {
+      "hash": "249355b43cd73551850bb0f8c63ef95c4395ad921048af9dcf2f33e2938b44da",
+      "version": 1
+    },
+    "clm_e2ec70710b": {
+      "hash": "b303c2566a818d34dcbe178758594327dda44174be0c6dbc5226cc6f4daa0dad",
+      "version": 1
+    },
+    "clm_f599b2c0ac": {
+      "hash": "6520f4603974025779ab9528ecf9129a68b1398437b6f359bea545b7b0665da8",
+      "version": 1
+    }
+  }
+}

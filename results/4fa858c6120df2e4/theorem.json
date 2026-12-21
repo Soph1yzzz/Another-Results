@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For the fixed 21-entry value table [33,45,47,51,99,25,21,19,7,17,15,3,13,1,77,27,29,41,31,11,79], every ten-element subset of the eligible label-index universe {5,6,7,8,9,10,11,12,13,15,16,17,18,19} admits a six-element list of distinct indices containing index4 and otherwise either anchor indices or selected indices, whose ordinary subset sums have no duplicates. Proof uses a verified bounded transversal recurrence on six explicit witnesses. Only this numerical ray, with eligible universe assumed, not full Odd15.",
+  "title": "Actual Odd15 ray with anchors 33,45,47,51,99: six explicit witnesses cover every ten of fourteen eligible labels"
+}

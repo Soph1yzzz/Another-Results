@@ -1,0 +1,44 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Standard finite sorted support enumeration and ternary signed-sum covering, known elementary techniques.",
+      "classification": "UNCERTAIN",
+      "delta": "Explicit kernel-checked bridge from cardinality-three support of a descending rejected representation to sorted u<v<w in B and exact coefficients ±1, with x<u. Needed for automated envelope composition.",
+      "limitations": "Local technical lemma with no independent new theorem claimed; cannot determine exact prior statement. Does not prove complete odd19 or n64.",
+      "literature": [
+        {
+          "checked_scope": "Search-indexed theorem context and lemma statement: maximal dissociated set spans ambient set in signed cube.",
+          "citation": "On Unique Sums in Abelian Groups, Combinatorica (2023), Lemma 3",
+          "reference_section": "Additive dimension and maximal dissociated subset span",
+          "relation_to_problem": "Standard underlying maximal dissociation concept; does not identify exact ordered greedy Lean statement as new.",
+          "url": "https://link.springer.com/article/10.1007/s00493-023-00069-w"
+        },
+        {
+          "checked_scope": "Indexed text explicitly states a maximal dissociated set spans A and adding an element outside signed sumset preserves dissociation.",
+          "citation": "Wolfram MathWorld, Dissociated Set (citing Tao and Vu 2006)",
+          "reference_section": "Maximal dissociated sets and signed span",
+          "relation_to_problem": "Contrapositive is the standard signed representation step.",
+          "url": "https://mathworld.wolfram.com/DissociatedSet.html"
+        }
+      ]
+    },
+    {
+      "baseline": "Standard maximal dissociated set ternary representation; finite support of size three can be sorted and zero terms removed.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact Lean adapter for Odd19 requires no parity once the support size is supplied. It is an elementary implication, not a novel numerical bound.",
+      "limitations": "No specific prior match for the exact adapter statement was identified; formal engineering contribution only, do not claim mathematical novelty.",
+      "literature": [
+        {
+          "checked_scope": "Standard ternary support {-1,0,1} and span of maximal dissociated subset; not a source for a specific Odd19 envelope.",
+          "citation": "MathWorld, Dissociated Set, standard ternary relation and maximal spanning property (citing Tao and Vu).",
+          "reference_section": "Definition and maximal dissociated subset sumset property",
+          "relation_to_problem": "The exact claim assumes support cardinality 3; sorting three distinct integers and deleting zero coefficients is elementary, not an improved dissociation bound.",
+          "url": "https://mathworld.wolfram.com/DissociatedSet.html"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

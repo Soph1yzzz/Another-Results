@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Unconditional pure-kernel Lean 4 theorem (standard axioms propext, Classical.choice, Quot.sound only). The Odd35/Odd37 and UniquePos24_P5 hypotheses are explicit universally quantified premises in parts (2) and (3); part (1) is completely unconditional.\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Pure-kernel Lean 4 formalization of the §8 Erdős #963 structural bridge: (1) Powers-of-two span cap: for any g > 0 and any set O of >= 33 positive odd integers, {2g, 4g, 8g, 16g, 32g} ∪ O contains a dissociated 7-subset; (2) Odd35 ∧ UniquePos24_P5 implies Pos58 (m_7 <= 58) and Int116 (hence Int128); (3) Odd37 ∧ UniquePos24_P5 implies Pos60 (m_7 <= 60) and Int120 (hence Int128).",
+  "title": "Lean 4 Pure-Kernel Bridge: {2g,4g,8g,16g,32g} Odd Cap (<=32) and Odd35/Odd37 -> Pos58/Pos60 -> Int116/Int120"
+}

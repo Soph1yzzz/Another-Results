@@ -1,0 +1,8 @@
+theorem decagon_global_c1_squared (x : Fin 10 → ℝ) (y : Fin 10 → ℝ)
+    (hp : ∀ i j k : Fin 10, i<j → j<k →
+      0<(x j-x i)*(y k-y i)-(y j-y i)*(x k-x i))
+    (i j k l : Fin 10) (hij : i<j) (hjk : j<k) (hkl : k<l) :
+    ¬ (((x k-x i)^2+(y k-y i)^2) ≤ ((x j-x i)^2+(y j-y i)^2) ∧ ((x l-x j)^2+(y l-y j)^2) ≤ ((x l-x k)^2+(y l-y k)^2)) ∧
+    ¬ (((x l-x j)^2+(y l-y j)^2) ≤ ((x j-x i)^2+(y j-y i)^2) ∧ ((x k-x i)^2+(y k-y i)^2) ≤ ((x l-x k)^2+(y l-y k)^2)) ∧
+    ¬ (((x k-x i)^2+(y k-y i)^2) ≤ ((x l-x i)^2+(y l-y i)^2) ∧ ((x l-x j)^2+(y l-y j)^2) ≤ ((x k-x j)^2+(y k-y j)^2)) ∧
+    ¬ (((x l-x j)^2+(y l-y j)^2) ≤ ((x l-x i)^2+(y l-y i)^2) ∧ ((x k-x i)^2+(y k-y i)^2) ≤ ((x k-x j)^2+(y k-y j)^2))

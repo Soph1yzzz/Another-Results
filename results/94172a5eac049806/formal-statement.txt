@@ -1,0 +1,1 @@
+theorem strict_triangle_det_nonzero (a b c d : ℝ) (hdet : a*d ≠ b*c) : Real.sqrt ((a+c)^2+(b+d)^2) < Real.sqrt (a^2+b^2)+Real.sqrt (c^2+d^2)

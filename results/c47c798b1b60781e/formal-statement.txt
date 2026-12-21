@@ -1,0 +1,1 @@
+theorem count_smaller_signed_triples (B X : Finset ℤ) (h : ∀ x ∈ X, ∃ u v w s t r : ℤ, u ∈ B ∧ v ∈ B ∧ w ∈ B ∧ 0 < x ∧ x < u ∧ u < v ∧ v < w ∧ (s = -1 ∨ s = 1) ∧ (t = -1 ∨ t = 1) ∧ (r = -1 ∨ r = 1) ∧ x = s*u+t*v+r*w) : X.card ≤ Nat.choose B.card 3

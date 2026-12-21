@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[\"Unconditional pure-kernel Lean 4 theorem (standard axioms propext, Classical.choice, Quot.sound only). All structural hypotheses (Odd15, Unit25, CommonSpan11_19, Parity46, Odd35, Odd31) are explicit universally quantified premises inside the theorem statement.\"]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Pure-kernel Lean 4 formalization of the §8 Erdős #963 3-adic and parity reductions: (1) Odd15 ∧ Unit25 ∧ CommonSpan11_19 implies Odd35 (every 35 positive odd integers contain a dissociated 7-subset, via 3-adic descent, mod-6 unit orientation, difference avoidance against <=19 positive even subset-sum differences, and sign-flip invariance); (2) Odd35 ∧ Parity46 implies Pos56 (m_7 <= 56) and Int112 (hence f(112) >= 7 on ℤ); (3) Odd31 ∧ Parity46 implies Pos52 (m_7 <= 52) and Int104 (hence f(104) >= 7 on ℤ).",
+  "title": "Lean 4 Pure-Kernel Bridge: 3-Adic Odd35 Reduction and Parity46 -> Pos56/Int112 & Pos52/Int104"
+}

@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public proof sketch reports unresolved strong odd dimension-five bound and the nine-odd quintuple theorem; maximum_sum_orbits establishes the weighted antipodal antichain strip and warns that greedy/maximality cannot by itself rule out 17 points. Standard exact linear arithmetic case elimination is not novel in general.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact one-chamber (++-+--++++-+++) certificate using necessary six-set witness clause 488: each normalized even-support relation row is incompatible with a small subset of the structural linear inequalities and disequalities. Trusted Lean proof verifies this implication, and there are two independent ALIGNED Lane reviews. No identical exact clause/chamber certificate located in the targeted public notes.",
+      "limitations": "A single sign chamber only, conditional on the listed rows and sign assumptions. Coverage of all 16 feasible chambers, envelope-to-clause bridge and aggregate n64 certification are separate. Elementary computational certificate, not a claim of novelty or new general theorem.",
+      "literature": [
+        {
+          "checked_scope": "Read exact signed-strip antichain argument and its Hall scope; establishes general complement-symmetric antichain strip and explicit 17-element local-optimality obstruction. Does not explicitly state the five-coordinate <=4 bound and largest-coordinate equality star.",
+          "citation": "Plasma AI research note, An antichain and charging argument for maximum-sum orbit matching (updated Sep 19)",
+          "reference_section": "Maximum-sum optimality, equations (1) and following strip inequality, plus single-exchange example",
+          "relation_to_problem": "Direct overlap with near-zero signed-sum antichain premise. Distinguish standard observation from exact dimension-five equality classification.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/maximum_sum_orbits"
+        },
+        {
+          "checked_scope": "Current rendered lines 112–120 and 252–264, and references to central antichain. Reports F(5)<=28, target F(5)<=16 unresolved, prior n<=63 and odd-nine result. Author-recorded notes, not independent certification.",
+          "citation": "Plasma AI research note, Dissociated subsets: current argument",
+          "reference_section": "Strongest current universal argument and first unresolved strong odd case; nine positive odd integers lemma",
+          "relation_to_problem": "Sets baseline for odd19 auxiliary; near-star lemma is not a full F(5) bound or n64 solution.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdos (1965) posed Erdos Problem #963 on dissociated subsets of n real numbers, and FormalConjectures 963.lean records the general conjecture as open. Finite small-n cases including n=64 (k=6) have been attacked via real-to-integer and greedy-envelope sign-chamber decompositions in recent research notes and internal hub archives.",
+      "classification": "UNCERTAIN",
+      "delta": "The artifact proves one specific sign chamber (chamber0, ++-+--++++-+++) of a 16-chamber decomposition for the odd19 subproblem of n=64 by refuting each disjunct of witness clause 488 via explicit linarith certificates in Lean 4. It is a single formalization case-split component rather than a complete odd19 proof, n=64 solution, or general Erdos #963 advance.",
+      "limitations": "Evaluated against Erdos (1965) and FormalConjectures 963.lean without exhaustive search of all unpublished computational certificates for small-n dissociated subsets. Conservatively classified as UNCERTAIN; does not certify novelty or resolve n=64.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős #963 problem statement in [Er65, p. 188] defining f(n) and asking whether f(n) >= floor(log_2 n) for every finite set of n real numbers.",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math., Vol. VIII (1965), 181-189 (p. 188)",
+          "reference_section": "p. 188 (dissociated subsets of n real numbers)",
+          "relation_to_problem": "Original source of Erdős Problem #963; prob_2e8bfeb791 studies the finite case n=64 (k=6).",
+          "url": "https://www.renyi.hu/~p_erdos/1965-02.pdf"
+        },
+        {
+          "checked_scope": "Checked Formal Conjectures 963.lean formalization of Erdős Problem #963 and open status for general n; standard parity-splitting reduction g+(k) <= g+(k-1) + e+(k) and real-to-integer transfer are known background methods.",
+          "citation": "Google DeepMind Formal Conjectures, FormalConjectures/ErdosProblems/963.lean (2026)",
+          "reference_section": "FormalConjectures/ErdosProblems/963.lean (def f, theorem le_f)",
+          "relation_to_problem": "Formal reference for Erdős #963; clm_1db961e833 formalizes the conditional transfer from E6 <= 17 to f(64) >= 6 without formalizing E6 <= 17 itself.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/963.lean"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

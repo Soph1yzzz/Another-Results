@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For four real planar displacement vectors a,b,c,d with positive determinants ab,bc,cd,ac,ad, the squared distances of successive pairs cannot each dominate both squared distances to the origin. Algebraic local geometric C4 bridge via normalization and dot/determinant identities. No global decagon claim.",
+  "title": "C4 from oriented determinants and six squared-distance comparisons"
+}

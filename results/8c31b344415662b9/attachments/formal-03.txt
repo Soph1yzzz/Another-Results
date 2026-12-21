@@ -1,0 +1,60 @@
+import itertools as it, json, sys, collections as cc
+spec=json.load(sys.stdin)
+rows=spec["rows"]; w=int(spec["word"],16)
+I=range(6)
+S=cc.Counter(); R={}
+for v in it.product(range(-1,2),repeat=6):
+    code=sum((x+1)*3**i for i,x in enumerate(v))
+    z=(w>>(6*code))&63
+    t=[sum(v[i:]) for i in I]; a=sum(v)
+    if a%2==0:
+        assert z==56
+        S["even"]+=1; continue
+    p=min(i for i in I if v[i]); q=max(i for i in I if v[i])
+    if v[q]<0:
+        assert z==57
+        S["orientation"]+=1; continue
+    assert v[q]==1
+    if z>=58:
+        assert p==z-58
+        assert any(all(sign*t[i]>=int(i<=p) for i in I) for sign in [-1,1])
+        S["blocked"]+=1; continue
+    assert 0<=z<56 and rows[z]==[p,t] and z not in R
+    assert v==tuple(x-y for x,y in zip(t,t[1:]+[0]))
+    assert a%2 and any(a*y<0 for y in t[p+1:])
+    S["admitted"]+=1; R[z]=v
+assert set(R)==set(range(56))
+print('PASS',dict(S),sum(S.values()))
+def valid(B):
+    M=1
+    for b in B:
+        if M & (M<<b): return False
+        M |= M<<b
+    return True
+def labels(B):
+    A=0
+    for i,v in R.items():
+        delta=sum(x*y for x,y in zip(B,v))
+        x=abs(delta)
+        if x>=B[rows[i][0]]: continue
+        assert x>0 and x%2 and x not in B
+        assert all(t==0 or b>x for t,b in zip(v,B))
+        assert sum(t!=0 for t in v) in (3,5)
+        A|=1<<i
+    return A
+
+Bs=[(77,81,85,95,133,179),(45,55,101,135,151,159),
+    (17,27,33,39,53,129),(17,23,43,103,175,197)]
+m=0
+for B in Bs:
+    assert all(b%2==1 and b>0 for b in B) and sorted(set(B))==list(B)
+    assert valid(B)
+    hit=labels(B)
+    print(B,'total',hit.bit_count(),'fresh',(hit&~m).bit_count(),
+          'lower-set',[i for i in (10,22,24,25,50) if hit>>i&1])
+    m|=hit
+assert m==(1<<56)-1
+# With a<b<c<d<e<f, C=c+d: 24 and 25 are disjoint f-windows
+# below C+b; 10,22,50 each require f>C+b. If all three hold then
+# e>C+b and C+e<f<C+b+2a, impossible since C>2a.
+print('PASS union all 56')

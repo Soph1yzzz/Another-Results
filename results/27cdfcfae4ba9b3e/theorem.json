@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For any finite index type ι and set W⊆ℤ^ι closed under integer linear combinations and halving of coordinatewise-even rows, there exists an all-odd integer vector annihilating every row of W iff every row has even coordinate sum. This strengthens the saturated rational-rowspace criterion of clm_56334b0368@1 (take W=V∩ℤ^ι). Proof by strong induction on support-coordinate cardinality: find odd pivot by exact halving, restrict to W rows with pivot zero, lift with x=p_j y-e_j(p·y). This is the exact parity component of archive_c837a0e6e1cf40138904d9dcf9d7e262, independent of finite rank-one graph exclusion, which remains unformalized.",
+  "title": "Saturated even-row lattice iff all-odd kernel, dimension-independent Lean candidate"
+}

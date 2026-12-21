@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Under the exact five-basis signed triple/five coverage assumptions of the verified Odd19 envelope, the 19 displayed basis/triple/star magnitudes form a duplicate-free list exhausting P, and all four star magnitudes are strictly below a. This is an intermediate bridge to sign-chamber conditions, not the full n=64 theorem.",
+  "title": "Odd19 saturation produces nineteen distinct explicit labels and star bounds"
+}

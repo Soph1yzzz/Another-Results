@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "KNOWN",
+  "findings": [
+    {
+      "baseline": "Group homomorphisms preserve finite additive relations, yielding Freiman homomorphisms of all orders; Tao's finite torsion-free embedding lemma is standard.",
+      "classification": "KNOWN",
+      "delta": "Lean checks the exact finite integer coefficient sum transfer through a rational-linear map and common denominator, making the contrapositive available for dissociated-subset transfer.",
+      "limitations": "Elementary homomorphism arithmetic, not new mathematics. Forward zero preservation only, and no existence of a large dissociated subset.",
+      "literature": [
+        {
+          "checked_scope": "Search excerpt states finite subset of torsion-free abelian group admits Freiman isomorphism into integers.",
+          "citation": "Terence Tao, Additive Combinatorics Lecture Notes, Lemma 2.4",
+          "reference_section": "Lemma 2.4",
+          "relation_to_problem": "Classical integer embedding; our construction additionally preserves order/positivity on real inputs and all vanishing rational relations.",
+          "url": "https://www.math.cmu.edu/users/af1p/Teaching/AdditiveCombinatorics/Tao.pdf#page=5"
+        },
+        {
+          "checked_scope": "Search excerpt states restrictions of group homomorphisms are Freiman homomorphisms of arbitrary order.",
+          "citation": "Ben Green, Additive Combinatorics, §5.2 Freiman homomorphisms",
+          "reference_section": "§5.2",
+          "relation_to_problem": "The zero-relation transfer is immediate from additivity and integer scalar multiplication, with common denominator clearing.",
+          "url": "https://people.maths.ox.ac.uk/greenbj/papers/additive-combinatorics.pdf#page=41"
+        }
+      ]
+    },
+    {
+      "baseline": "Additive/linear homomorphisms preserve finite sums, integer scalar multiples and zero; finite Freiman integer modeling is classical.",
+      "classification": "KNOWN",
+      "delta": "Specific Lean transport equality when integer values are a fixed multiple of rational-linear map values on list members. Immediate from linearity and multiplication by D, regardless of D positivity. No novel mathematical theorem.",
+      "limitations": "The converse and nonzero preservation are not claimed, nor global dissociation transfer. Exact Lean formalization may be useful but not mathematically novel.",
+      "literature": [
+        {
+          "checked_scope": "Search excerpt explicitly states finite real sets admit integer Freiman isomorphisms of any fixed order",
+          "citation": "Nguyen and Vu, Optimal inverse Littlewood–Offord theorems, section on Freiman isomorphism",
+          "reference_section": "p. 11",
+          "relation_to_problem": "Standard real-to-integer finite additive modeling, though exact positivity/order differs.",
+          "url": "https://people.math.osu.edu/nguyen.1261/cikk/optimalILO-final.pdf#page=11"
+        },
+        {
+          "checked_scope": "Additive homomorphism preserves addition and zero; signed finite linear combinations follow by integer scalar multiplication and finite sums.",
+          "citation": "Mathlib, Algebra.Group.Hom.Defs (additive homomorphism definitions)",
+          "reference_section": "AddMonoidHom",
+          "relation_to_problem": "Underlying already-known algebraic preservation used in exact map_sum/map_zsmul proof.",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Hom/Defs.html"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

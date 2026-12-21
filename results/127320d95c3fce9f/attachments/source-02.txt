@@ -1,0 +1,92 @@
+import json,itertools,math,gzip
+from fractions import Fraction as Q
+from functools import reduce,lru_cache
+from itertools import combinations,product
+def prim(w):
+ g=reduce(math.gcd,w,0)
+ if g==0:return tuple(w)
+ if next(x for x in w if x)<0:g=-g
+ return tuple(x//g for x in w)
+def add(u,v,k=1):return tuple(a+k*b for a,b in zip(u,v))
+C=[tuple(int(i==j) for i in range(5)) for j in range(5)]
+C += [tuple(1 if i in t[:2] else -1 if i==t[2] else 0 for i in range(5)) for t in combinations(range(5),3)]
+C += [tuple(1 if i in (j,4) else -1 for i in range(5)) for j in range(4)]
+E=C[:5]
+P=[E[0]]+[add(E[i+1],E[i],-1) for i in range(4)]
+for v in C[5:]:
+ p=next(i for i,x in enumerate(v) if x)
+ P.extend([add(E[p],v,s) for s in (-1,1)])
+D=set(map(prim,C))
+for u,v in combinations(C,2):
+ D.update(prim(add(u,v,s)) for s in (-1,1))
+for w in product(range(-1,2),repeat=5):
+ if any(w) and sum(x!=0 for x in w)%2==0:D.add(prim(w))
+D.discard((0,)*5)
+Dfull=D|set(map(prim,P))
+coeff=[w for w in product(range(-1,2),repeat=6) if sum(x!=0 for x in w) in (4,6)]
+@lru_cache(None)
+def clause(S):
+ rows=set()
+ for t in coeff:
+  w=prim(tuple(sum(t[j]*C[S[j]][i] for j in range(6)) for i in range(5)))
+  if not any(w):return None
+  suff=[sum(w[i:]) for i in range(5)]
+  if sum(w)%2==0 and min(suff)<0<max(suff) and w not in D:rows.add(w)
+ return rows
+# Independent Fraction RREF: no use of producer integer elimination.
+@lru_cache(None)
+def rref(R):
+ M=[list(map(Q,r)) for r in R]; p=0
+ for c in range(5):
+  k=next((i for i in range(p,len(M)) if M[i][c]),None)
+  if k is None:continue
+  M[p],M[k]=M[k],M[p];f=M[p][c];M[p]=[x/f for x in M[p]]
+  for i in range(len(M)):
+   if i!=p:
+    f=M[i][c]
+    M[i]=[x-f*y for x,y in zip(M[i],M[p])]
+  p+=1
+ return tuple(tuple(r) for r in M if any(r))
+def residual(v,R):
+ v=list(map(Q,v))
+ for r in rref(R):
+  j=next(i for i,x in enumerate(r) if x)
+  f=v[j]
+  v=[x-f*y for x,y in zip(v,r)]
+ return tuple(v)
+def member(v,R):return not any(residual(v,R))
+def tup(R):return tuple(tuple(v) for v in R)
+with gzip.open('odd19_certificate.json.gz','rt') as f:q=json.load(f)
+assert list(map(tuple,q['columns']))==C
+assert set(map(tuple,q['strict']))==set(P)
+assert set(map(tuple,q['forbidden']))==Dfull
+nodes={tup(R):v for R,v in q['nodes']}
+seen=set()
+def verify(R):
+ if R in seen:return
+ seen.add(R);assert R in nodes
+ node=nodes[R]
+ assert len(rref(R))==len(R)
+ if 'leaf' in node:
+  reason=node['leaf']
+  if reason[0]=='zero':
+   w=tuple(reason[1]);assert w in Dfull and member(w,R)
+  else:
+   assert reason[0]=='opposite'
+   u,v=map(tuple,reason[1:]);assert u in P and v in P
+   a,b=residual(u,R),residual(v,R);j=next(i for i,x in enumerate(a) if x)
+   assert b[j] and a[j]/b[j]<0 and all(x*b[j]==y*a[j] for x,y in zip(a,b))
+  return
+ S=tuple(node['clause'])
+ assert len(S)==6 and len(set(S))==6 and sum(x<5 for x in S)==4 and all(0<=x<19 for x in S)
+ rs=clause(S);assert rs is not None
+ ch=[]
+ for w,R2 in node['children']:
+  w=tuple(w);R2=tup(R2)
+  assert w in rs and len(R2)==len(R)+1 and all(member(v,R2) for v in R+(w,))
+  assert len(rref(R+(w,)))==len(R2)
+  ch.append(R2);verify(R2)
+ for w in rs:assert any(member(w,R2) for R2 in ch)
+verify(())
+assert len(seen)==len(nodes)
+print('Independent rational certificate verified:',len(seen),'nodes;',sum('leaf' in nodes[r] for r in seen),'leaves')

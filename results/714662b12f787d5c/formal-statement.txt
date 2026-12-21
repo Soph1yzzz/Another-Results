@@ -1,0 +1,5 @@
+theorem rref_plane_nonpivot_test {K : Type*} [Field K] {n : ℕ}
+    (u v w : Fin n → K) (i j : Fin n) (hij : i ≠ j)
+    (hui : u i = 1) (huj : u j = 0) (hvi : v i = 0) (hvj : v j = 1) :
+    (∃ a b : K, ∀ k : Fin n, w k = a * u k + b * v k) ↔
+      (∀ k : Fin n, k ≠ i → k ≠ j → w k = w i * u k + w j * v k)

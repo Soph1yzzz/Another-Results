@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Known eight-real affine-five theorem and subsequent fourteen-real affine-six theorem are existential structural extraction. Neither cited public result specifies a minimum universal family of fixed five-rank patterns.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Explicit obstruction: all 27720 triples of distinct rank patterns among the 56 five-subsets fail on at least one of thirteen increasing integer inputs. Signed lower bound ev_becd207cf1ec, complements signed four-pattern upper ev_0fc7237a29ef. Thus optimal four fixed patterns, distinct refinement of known extraction, not a new universal affine existence bound.",
+      "limitations": "Exact list of 56 rank subsets used in formal target; all increasing five-index tuples are enumerated, but arbitrary Finset enumeration bridge is not part of this signature. Reviewed sources do not establish exhaustive prior art or novelty of fixed-family refinement. No general Erdős solution claim.",
+      "literature": [
+        {
+          "checked_scope": "Existential theorem of affine five-set extraction from any eight reals and structural proof; no minimum number of fixed rank patterns.",
+          "citation": "Erdős Problems research wiki, Eight real points contain an affinely dissociated five-set",
+          "reference_section": "Main theorem and proof",
+          "relation_to_problem": "Direct baseline for the stronger fixed-pattern question.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        },
+        {
+          "checked_scope": "Eight- and fourteen-point structural affine extraction; no four-pattern optimal covering assertion.",
+          "citation": "Erdős Problems research wiki, Dissociated subsets: current argument",
+          "reference_section": "Strongest current universal argument",
+          "relation_to_problem": "Confirms known existence baseline, not optimal fixed rank family.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Public affine-eight theorem guarantees existence of a five-subset with distinct restricted pair sums, via additive-quadruple binary characters; Balogh–Füredi–Roy §5 concerns weak Sidon interval extremal size, not fixed rank pattern covers.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact lower bound: three distinct predetermined rank subsets cannot cover thirteen explicit increasing integer inputs. Independently recomputed all 728 pattern/input outcomes and checked all 27,720 triples against the thirteen instances. This complements the four-pattern upper bound but is not itself a new universal extraction theorem.",
+      "limitations": "Search uncovered no exact prior three-pattern obstruction, but negative search cannot establish novelty; the result is finite and the formal target concerns the explicit lists only.",
+      "literature": [
+        {
+          "checked_scope": "Weak Sidon definition (restricted pair sums) and asymptotic upper bound for integer interval; not fixed rank selectors for arbitrary real eight-tuples.",
+          "citation": "Balogh, Füredi, Roy, Sidon sets (arXiv:2103.15850v2), §5",
+          "reference_section": "§5 weak Sidon sets, Theorem 5.1",
+          "relation_to_problem": "Relevant weak Sidon baseline, does not establish or contradict exact thirteen-input obstruction.",
+          "url": "https://real.mtak.hu/164304/1/2103.15850v2.pdf"
+        },
+        {
+          "checked_scope": "Direct theorem section: eight distinct reals contain five with distinct restricted pair sums; proof by mod-2 coloring of equalities, two four-point parallelograms, cross-color differences.",
+          "citation": "Plasma AI, Eight real points contain an affinely dissociated five-set (eight-point theorem)",
+          "reference_section": "The eight-point theorem, lines 29–60",
+          "relation_to_problem": "Exact same existence conclusion already known; does not specify four predetermined sorted-rank masks, nor minimal mask family.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

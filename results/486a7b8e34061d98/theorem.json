@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every 32 distinct positive real numbers contain a dissociated six-element subset, hence every 64 distinct real numbers do also (and n=64..127 satisfies the original conjecture). Key lemma: every 19 distinct positive reals contain a six-element subset with no even-support signed relation, via descending greedy envelope and exact finite QF_LRA UNSAT. Combined with the archived 14-positive quintuple proof candidate and a nonzero mod-2 additive functional, the proof handles all rational ranks uniformly. Computer-assisted proof candidate; full Lean verification and novelty not claimed.",
+  "title": "Erdős #963 n=64: parity splitting plus sharp extremal even-support envelope SMT contradiction"
+}

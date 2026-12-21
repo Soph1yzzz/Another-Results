@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Erdős Problem #963 (lit_3e658f522d, https://www.erdosproblems.com/963) asks for the largest k = f(n) such that every n-element set of reals contains a k-element subset with distinct subset sums. Known results include Erdős's greedy lower bound floor(log_3 n) (giving f(128) >= 4) and KoishiChan's asymptotic sketch f(n) ~ log_2 n without explicit finite constants or Lean 4 formalization. Steinerberger (lit_5bc3159192, https://arxiv.org/abs/2208.12182v2) studies distinct subset sums lower bounds on the maximum element of a set of positive integers rather than finite-n subset extraction or parity/3-adic bridge reductions for n=104, 112, or 128.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "Provides a pure-kernel Lean 4 formalization (Odd35Pos56Real112Bridge.main, using only standard axioms propext, Classical.choice, Quot.sound) proving three conditional structural bridges on Z: (1) Odd15 /\\ Unit25 /\\ CommonSpan11_19 -> Odd35 via 3-adic descent, mod-6 unit orientation, difference avoidance against at most 19 positive even subset-sum differences, and sign-flip invariance; (2) Odd35 /\\ Parity46 -> Pos56 /\\ Int112 (yielding f(112) >= 7 on Z); and (3) Odd31 /\\ Parity46 -> Pos52 /\\ Int104 (yielding f(104) >= 7 on Z). All structural hypotheses are explicitly universally quantified premises in the theorem statement.",
+      "limitations": "Conditional partial advance on integer sets Z: depends on external hypotheses (Odd15, Unit25, CommonSpan11_19, Parity46, Odd31) rather than proving them unconditionally, and does not solve the general Erdős #963 problem or establish f(128) >= 7 over R unconditionally. Scope checked is limited to the Erdős #963 problem page and Steinerberger (2023) Abstract/Sec 1.",
+      "literature": [
+        {
+          "checked_scope": "Read full problem page text, notes on Erdős greedy log_3 bound, KoishiChan asymptotic log_2 sketch, OEIS A401005 link, and formalised statement status (Formal Conjectures). No proof expositions or Lean 4 solution for the 5-form star bound are listed.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, comments summary, and formalisation status section.",
+          "relation_to_problem": "Authoritative statement of Erdős Problem #963 on dissociated subsets of reals; establishes that the general conjecture f(n) >= floor(log_2 n) remains open and no public Lean 4 solution or 5-form star lemma is listed.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read Abstract and Section 1 (Introduction, pp. 1-2) of arXiv:2208.12182v2. Covers the distinct subset sums problem (Erdős-Moser), random-walk bounds, and Bohman/Conway-Guy constructions; does not address finite sign-pattern 5-form star bounds for dissociated subset extraction in R_{>0}.",
+          "citation": "Stefan Steinerberger, Some Remarks on the Erdős Distinct Subset Sums Problem, arXiv:2208.12182v2 [math.NT], 2 Jan 2023.",
+          "reference_section": "Abstract and Section 1 (Introduction, pp. 1-2).",
+          "relation_to_problem": "Adjacent distinct-subset-sums literature surveying Erdős-Moser bounds; confirms that standard distinct-subset-sums references focus on extremal max-element bounds rather than the 5-form star cardinality bound (|P|<=4) over R_{>0} formalized in clm_ad0ae627fd.",
+          "url": "https://arxiv.org/abs/2208.12182v2"
+        }
+      ]
+    },
+    {
+      "baseline": "Published baselines for Erdős Problem #963 include T. F. Bloom's problem page (lit_eee2e6aa19, noting Erdős's greedy floor(log_3 n) bound and the open general conjecture f(n) >= floor(log_2 n)), Lev & Yuster on dissociated bases (lit_806fbab96b), and Dutta on greedy dissociated sets (lit_4f7cdbb714). In addition, public research notes on Erdős #963 cover absolute-value/sign-flip reductions, parity splitting, and congruence-class transfers, though no public Lean 4 formalization of these specific 3-adic/parity conditional bridges is listed on erdosproblems.com/963.",
+      "classification": "UNCERTAIN",
+      "delta": "clm_b3bf8815d4@1 / art_098e7768af provides a standalone, pure-kernel Lean 4 formalization (Odd35Pos56Real112Bridge.main) of three conditional structural implications on Z: (1) Odd15 /\\ Unit25 /\\ CommonSpan11_19 -> Odd35 via 3-adic descent and difference avoidance; (2) Odd35 /\\ Parity46 -> Pos56 /\\ Int112; and (3) Odd31 /\\ Parity46 -> Pos52 /\\ Int104. Independent web searches found no indexed public paper or Lean 4 formalization of these exact conditional implications, though the underlying parity-splitting and 3-adic/congruence decomposition ideas are elementary.",
+      "limitations": "Targeted searches across erdosproblems.com/963, arXiv, and the open web are not an exhaustive priority check, and unindexed research notes may contain overlapping parity/congruence reductions. Every conclusion in Odd35Pos56Real112Bridge.main is strictly conditional on unproven universally quantified hypotheses (Odd15, Unit25, CommonSpan11_19, Parity46, Odd35, Odd31) and does not settle f(128) >= 7 or Erdős #963. Classification UNCERTAIN is therefore appropriate.",
+      "literature": [
+        {
+          "checked_scope": "Read full text of erdosproblems.com/963 (4,644 chars, last edited 27 Nov 2026): problem statement, Erdős greedy floor(log_3 n) bound, KoishiChan asymptotic f(n) ~ log_2 n sketch note, OEIS A401005 link, and formalised statement status (0 proof expositions, 0 proof claims).",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, remarks, and proof/formalisation status section.",
+          "relation_to_problem": "Establishes the open baseline for Erdős Problem #963 (f(n) >= floor(log_2 n)) and confirms no public proof exposition or finite witness-norm / conditional height cutoff (norm²<=134, height<=59,416) is listed on the problem page.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read pages 1-3 (Abstract, Theorems 1-3, and start of Proof of Theorem 1) of arXiv:1005.0155v1. Compares maximal dissociated subset sizes in abelian groups and proves a maximal dissociated subset of {0,1}^n of size (1+o(1)) n log_2 n / log_2 9; does not treat finite-k even-free-7 five-form bounds |F(P,B)| over R_{>0}.",
+          "citation": "Vsevolod F. Lev and Raphael Yuster, On the size of dissociated bases, arXiv:1005.0155v1 [math.CO], 2 May 2010.",
+          "reference_section": "Abstract and Theorems 1-3 (pp. 1-2).",
+          "relation_to_problem": "Foundational work on maximal dissociated subsets as {-1,0,1}-linear bases in abelian groups; does not contain finite five-form cardinality bounds |F(P,B)| <= 20 for even-free-7 sets over R_{>0}.",
+          "url": "https://arxiv.org/abs/1005.0155v1"
+        },
+        {
+          "checked_scope": "Read pages 1-5 (Abstract, Section 1 Introduction, Theorem 1.4, Section 2 Greedy Algorithm, Theorem 2.1, Lemmas 2.2-2.4) of arXiv:2601.07068v4. Treats Erdős Problem #1 distinct-subset-sum bounds and greedy dissociated sequences in N (proving eventual doubling); does not address Erdős #963 or finite even-free-7 five-form bounds over R_{>0}.",
+          "citation": "Sayan Dutta, The Greedy Algorithm for Dissociated Sets, arXiv:2601.07068v4 [math.CO], 5 Feb 2026.",
+          "reference_section": "Abstract, Section 1 (Theorems 1.2, 1.4), and Section 2 (Theorem 2.1, pp. 1-5).",
+          "relation_to_problem": "Recent 2026 literature on dissociated sets and greedy algorithms in N; confirms no five-form envelope bound |F(P,B)| <= 20 for even-free-7 positive real sets appears in this line of work.",
+          "url": "https://arxiv.org/abs/2601.07068v4"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

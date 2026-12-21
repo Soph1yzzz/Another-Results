@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "For any finite injective list of positive odd integer values, any nontrivial vanishing ternary signed relation has even support of cardinality at least four. Thus for six labels only support four or six is possible. This is a reusable bridge toward raw odd19 clause extraction independent of the greedy basis construction.",
+  "title": "General positive-odd ternary zero relation support is even and at least four"
+}

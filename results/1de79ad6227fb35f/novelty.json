@@ -1,0 +1,37 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Erdős Problem #963 (Erdős 1965, p. 188) asks whether every n distinct real numbers contain a dissociated subset of size at least floor(log_2 n); the general conjecture remains open in Formal Conjectures and public databases. For the finite n=64 (k=6) subproblem, public research notes and prior internal hub work attack the odd-slice obstruction via descending greedy forms and linear-inequality sign-chamber decompositions. Elementary linear-inequality case exhaustion is a standard method rather than a new general theorem.",
+      "classification": "UNCERTAIN",
+      "delta": "Formalizes and kernel-verifies (Lean 4.36.0, ev_e7445cfb566e, no unauthorized axioms) the exact sign-chamber coverage bridge Odd19Coverage.exact_sixteen_chambers: from 0 < a < b < c < d < e, star bounds -a < e+a-b-c-d and e-a-b-c+d < a, and non-vanishing of the 6 e-triples and 4 star forms, it proves d < 2a, positivity of the 4 non-e triples, and exhaustive reduction to the exact 16 feasible sign chambers (8 monotone e-triple ideals x 2 star sign patterns). This supplies the previously missing coverage bridge for the 16-chamber Odd19 Lean formalization program without claiming a new unconditional mathematical discovery.",
+      "limitations": "Covers only the structural linear-inequality reduction to 16 sign chambers under the explicit ordering, star-bound, and non-vanishing hypotheses. Does not itself prove Odd19Hyp (14 chambers remain unformalized in Lean and the combinatorial-to-clause bridge is separate), does not resolve n=64 end-to-end, and does not certify novelty. Only targeted web and arXiv searches were performed.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős Problem #963 problem statement (f(n) >= floor(log_2 n) for n distinct real numbers), Formal Conjectures formalization status (research open), and note that general n remains open with no Lean solution.",
+          "citation": "P. Erdős, Extremal problems in number theory (1965), p. 188; Erdős Problem a Day #963 summary (Formal Conjectures / erdosproblems.com/963)",
+          "reference_section": "Erdős Problem #963 statement, Formal Conjectures label, and open status",
+          "relation_to_problem": "Original source and formal status of Erdős #963; Odd19Coverage.exact_sixteen_chambers is a finite-case linear-inequality coverage lemma for the n=64 (k=6) subproblem, not a resolution of general #963.",
+          "url": "https://erdosproblemaday.com/problem/963"
+        }
+      ]
+    },
+    {
+      "baseline": "Public proof notes give F(5)≤28 (desired 16), F(6)≤62, n≤63; exact 16-chamber star coverage not found in searched page. Public notes are provisional.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact Lean component from two star bounds and ten nonzero linear forms gives d<2a, four positive non-e triples, and disjunction of 16 sign chambers. This formalizes a linear-arithmetic bridge within prior internal odd19 project; no new universal numerical bound from this lemma alone.",
+      "limitations": "Target establishes coverage given strict hypotheses, not all 16 chambers realizable solely from the formal disjunction; it does not discharge 16 chamber refutations, odd19 or n64, and no exhaustive novelty/priority search. Mathematical correctness reviewed separately.",
+      "literature": [
+        {
+          "checked_scope": "Public notes explicitly report F(5)≤28 versus desired ≤16 and F(6)≤62; no chamber or nineteen text found in full page; n≤63 from earlier valuation proof. Distinguishes unrestricted odd bound from modular class endpoints.",
+          "citation": "Erdős Problems AI research wiki, Dissociated subsets: current argument, retrieved 2026-12-11",
+          "reference_section": "Exact gaps after this improvement; odd-slice reduction and low dimensions",
+          "relation_to_problem": "Public adjacent n64 baseline; does not give exact star-bound 16-chamber coverage lemma in inspected text.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

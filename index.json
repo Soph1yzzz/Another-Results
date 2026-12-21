@@ -1,0 +1,1026 @@
+[
+  {
+    "has_dependency_pins": true,
+    "id": "127320d95c3fce9f",
+    "novelty": "NEW_PROOF",
+    "omitted_attachments": 3,
+    "review": "REVIEWED",
+    "title": "Odd19 extremal envelope: exact rational rowspace certificate replacing SMT"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "a43320d34b0bb183",
+    "novelty": "PARTIAL_ADVANCE",
+    "omitted_attachments": 1,
+    "review": "REVIEWED",
+    "title": "Five distinct safe AF5 totals on nine mixed-parity integers with even forbidden four-sum"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "a4772c65b834e93a",
+    "novelty": "PARTIAL_ADVANCE",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Lean: sharpness-side 8+21 obstruction, 31-point offset witness and an infinite primitive 36-spectrum family"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "8c31b344415662b9",
+    "novelty": "PARTIAL_ADVANCE",
+    "omitted_attachments": 6,
+    "review": "REVIEWED",
+    "title": "Odd-basis pair-witness rank at least two for any 29-element even-free-7 obstruction; exact saturated parity test"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "16ff38f049616e84",
+    "novelty": "PARTIAL_ADVANCE",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Overlapping two-block signed-sum gap: general even-basis mixed-layer height bound, 30/7 coefficient at k=7"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "efd4191e6e474c2c",
+    "novelty": "POTENTIALLY_NOVEL",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Small parity-case alternative to the 144-domain proof of the sharp 28-real threshold"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "4fa858c6120df2e4",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Actual Odd15 ray with anchors 33,45,47,51,99: six explicit witnesses cover every ten of fourteen eligible labels"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "9d75e1c11f0e20b0",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "All-real narrow interval dissociated subset bound via exact rational linear model"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "cee875b680cf8f81",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Any descending-rejection envelope for 19 positive odd values needs five basis elements"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "3d414aacf2d16d40",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Canonical sixteen forms for a full-support five-term signed magnitude"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "ff28dfbd46fad9f1",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Compatible even/odd triples combine to an affine-free six-tuple"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "ca9a9c092c0a4630",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Concentrated residue interval plus a modularly dissociated low block"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "3ccc849bc74ab232",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Convex polygon C4 scalar angle obstruction from cosine law"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "c47c798b1b60781e",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Counting distinct positive smaller signed triple values by basis triples"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "cc672955f165ec96",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 2,
+    "review": "REVIEWED",
+    "title": "Decagon C1+C4 contradiction under independent local four-ranks"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "e2d24debab0dff92",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Direct all-parameter residue interval dissociation theorem in Lean"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "e3df67431a476d71",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Eight positive odd integers contain a dissociated quintuple — kernel realization of parity-cone candidate"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "cca7d722f9bf9002",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Erdős #963 finite case n=32 in original distinct subset sums formulation"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "486a7b8e34061d98",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "UNASSESSED",
+    "title": "Erdős #963 n=64: parity splitting plus sharp extremal even-support envelope SMT contradiction"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "6e85b2cc961c63da",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 2,
+    "review": "UNASSESSED",
+    "title": "Erdős #982 n=10: pure-order crossing-sum + 3-angle >=60° convexity obstruction gives exact CP-SAT UNSAT"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "cc2a960ed9df356d",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "UNASSESSED",
+    "title": "Erdős #982 n=8: strict crossing-sum inequalities give QF_LRA contradiction"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "045079c76a19454a",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Exact 193-pair strict descending-gap Farkas conflict bank"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "7afdf3b69bf71804",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Exact nine-window test for robust extreme-sum core coverage"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "c27a6d52707dede9",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Exact odd-pivot kernel elimination equivalence (arbitrary finite integer system)"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "462d0d84512f87ca",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Exact ratio-two 33 odd integers imply a dissociated seven-set"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "da29f35d3de0a498",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Exact sorted primitive magnitude support-bound arithmetic (140)"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "787ef77e86337737",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Exact three-inequality cone for the unique saturated 44-form pattern"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "af37e69ca293a57d",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Exact Unconditional Sharp Thresholds for k=3 and k=4 (Positive Odd, Positive, and Integer Dissociated Subsets)"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "b16b773011a21ad2",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Exact28 upper-bound transfer conditional solely on eight-odd-integer lemma"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "933f1d1346e650e0",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Finite-set saturation of the five-support near-zero star envelope"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "fa52a5ba777cdf93",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Formal radius dichotomy for parity-separated affine hexagons (known proof component)"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "e3bcc04d79394419",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Four predetermined rank sets suffice for affine-eight extraction"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "7da034b65d958e4d",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "General parity cardinality transfer with one odd label"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "c80de416506faf55",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Generic descending greedy extraction with strict-larger rejection witnesses"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "7985724993d3d0c9",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Generic positive real to positive integer model preserving order and rational-linear relations"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "81402eeb2872bec5",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "UNASSESSED",
+    "title": "Independent 144-domain computer-assisted proof candidate: exact 28-real threshold for dissociated 5-subset"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "b8ccd5928d8519f7",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Independent exact 28-real threshold formal derivation via parity descent and compact odd-eight certificate"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "979c8ef3dd388c8c",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Kernel formalization of n=64 conditional only on the 17-odd-integer sextuple lemma"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "0a86cc3e31ab2995",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Lean 4 Pure-Kernel Bridge: 3-Adic Odd35 Reduction and Parity46 -> Pos56/Int112 & Pos52/Int104"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "9d1c3222f079ed68",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Lean 4 Pure-Kernel Bridge: {2g,4g,8g,16g,32g} Odd Cap (<=32) and Odd35/Odd37 -> Pos58/Pos60 -> Int116/Int120"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "127c90ca0bf457d9",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Lean 4 Pure-Kernel Fano Non-Realizability, Quotient Contraction, F_2^4 Incidence Identities, and 29-Point Full Support"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "2f877760820b7d89",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Lean 4 Pure-Kernel Proof: Euler-Lagrange Divided Differences, 7-Variable Combinatorial Nullstellensatz, and K4 Cycle Polynomial Coefficient -18000"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "4faf001b2a67f79a",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Lean 4 Pure-Kernel Unconditional Binary-Hyperplane Core, Codimension-2 Identity, and Zero-Class Bound (z <= 3)"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "5140bbd4f2c24c12",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Lean: 9+19 composition obstruction and exact common difference spectra on the five disjoint nine-label endpoint examples"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "23f88ec6eaa829d4",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Lean: Pure-Kernel Affine-Dissociated Thresholds and Coprime-to-3 Orientation Bridge (Unit25)"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "a3cc6f05b3f87a8f",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 1,
+    "review": "REVIEWED",
+    "title": "Mixed quotient layer obstruction and all-five-basis signed-span intersection"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "10960dc851235cad",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Mixed residue arithmetic bridge: distinct signed classes force zero external coefficients"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "41e0c04015efcd82",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Modular exact-28 theorem conditional on positive odd-eight lemma"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "a90f9f861eb1723c",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Near-zero five-support envelope: at most four complement representatives, equality star at largest basis element"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "7b7b43ddfdfc9bdc",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Nineteen-point envelope saturation: explicit five basis, ten triple and four star values"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "39b3908184ee1cc3",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "No three fixed rank patterns cover thirteen explicit eight-point inputs"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "7689917bbda33f3c",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Odd greedy rejection has exactly three or five larger support labels"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "1ea9077fcf8c2fd6",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Odd19 certificate root disjunction: parity/order/nonzero filtering"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "d0662a530bb49cdf",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Odd19 certificate root raw ternary witness normalization"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "c204eaacc70a7555",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Odd19 one-clause chamber ++-+--++++-+++ contradicts necessary signed witness 488"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "1b7bfc70dd8d4838",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Odd19 rank certificate root branch 16 with named hypothesis structure"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "fc1f17554eba141f",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Odd19 rank certificate: six additional root branch contradictions"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "e3a0c06917bceee2",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Odd19 saturation forces every canonical triple magnitude inside its strict bound"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "d926cdaa362c13de",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Odd19 saturation produces nineteen distinct explicit labels and star bounds"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "1de79ad6227fb35f",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Odd19 structural sign-chamber coverage bridge: star bounds force d < 2a, positive non-e triples, and exactly the 16 sign chambers"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "79f16cb07ca0050d",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Odd50 Envelope Cone Inversion, Pivot Elimination, and Sequential-Forcing Saturation Core (Lean 4)"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "3b7e455e3f074280",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Primitive short annihilators in a rank-two plane: at most 16 projective directions"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "7630e87cc42497b3",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Pure-kernel Lean 4 formalization of e_+(6) >= 14 (14 positive reals with no even-free 6-subset)"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "d7a3373980f1d17e",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Pure-kernel Lean 4 mixed mod-3 transfer and Unit24+Mixed(10,18) -> Odd33 -> Pos60 -> Int120 bridge"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "8b8540eef7946e9b",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Pure-kernel Lean 4 multi-state topological DAG elimination soundness and exact Nat bitmask <-> Finset bridge for Odd15"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "1140f6781a5726cc",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Pure-Kernel Lean 4: Real-to-Positive Magnitude Reduction, Integer Parity-Split Induction, and Odd15->Pos28->Odd37->Pos64->Int128/Real128 Bridges"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "9c3c2df1577cd259",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Pure-Kernel Lean 4: Real-to-Rational AP-Window Collision Reduction and Sharpness for Dissociated & Even-Free 7-Subsets"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "86fbb21ef8ecdcdd",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Rank-free upper bound 44 canonical greedy extras by twelve disjoint exact conflicts"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "fc62bc749a3107d3",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Residue-class dissociation via extreme subset sums"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "774d3afb2ccb8d60",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Robust odd37 envelope pruning by a 29-point extreme-sum core"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "27cdfcfae4ba9b3e",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Saturated even-row lattice iff all-odd kernel, dimension-independent Lean candidate"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "f4ba681a847cb8b0",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Separated small exception extends any concentrated residue class"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "0bf21decc82832d2",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Seven positive integers contain a dissociated quadruple — formalization of known small case"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "15f1d5e9d032fce7",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Seventeen high odd labels plus a small odd outlier force dissociated seven"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "fdb88168b6528148",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Sharp affine-eight extraction in residue extreme-sum theorem"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "3de4d7a166f5fad1",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Sharp affine-eight real interval dissociation bound"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "c725b6024f6ad67c",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 1,
+    "review": "REVIEWED",
+    "title": "Sharp obstruction to the descending greedy odd51 envelope: 50 odd positives, greedy six, dissociated eight"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "888a4003ec17e60d",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Sharpness endpoint in original real Finset language: 27-element counterexample to dissociated quintuple"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "02d63fb3c97b338d",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 1,
+    "review": "REVIEWED",
+    "title": "Short-relation residue-homogeneous narrow-interval dissociation theorem"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "472a5eb82a1174b5",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Sixteen-color certificate for the exact 56-vertex rank-zero greedy omission graph"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "9b3af3428467c59d",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Sorted signed triple extraction from a three-element ternary support"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "8f33fca78d413ca2",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Strictly larger supported signed representation from a descending dissociated basis"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "9093d17ec07969e1",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Terminal ordered-integer contradiction for unique rank-two modular witness plane"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "341af593ade56a39",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Unconditional Lean 4 proof of the 56-form greedy envelope bound e+(7) <= 50 (every 51 positive reals contain an even-free 7-subset)"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "cb7a277c8babaeb5",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Unique descending greedy rejection value from a fixed positive triple"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "5de485650e346537",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Absolute-value ternary relation transport preserves exact support"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "46abf5c216265698",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Abstract disjoint-incompatible-pair omission bound (formal reusable lemma)"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "dceabe085726d6c2",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Algebraic unit-direction C4 obstruction without trigonometry"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "0eb9a020124f552f",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "All-even scaling reduction for positive integer dissociation bounds"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "02dcecc6862588c9",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Boolean proper-coloring certificate bounds arbitrary finite cliques"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "e068f57791ed7f01",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Boolean RUP replay soundness with explicit unit antecedents"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "7fb1e380a292fe97",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Bottom-up bad-mask union/intersection soundness"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "0a10d76bf8925ceb",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "C4 from oriented determinants and six squared-distance comparisons"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "10db8bc9218e8fda",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Canonical first-positive global sign normalization of ternary relations"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "0d8be233f6c62054",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Cardinality of nonzero positive magnitudes of a finite real set"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "714662b12f787d5c",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Direct RREF nonpivot membership test for rank-two planes"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "a2d7f0027a951db8",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Enumeration-free full witness norm 150 by pairwise integral inner products"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "ff3d3dcb8f1e2bc4",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Exact even-free19 real transfer conditional on integer even-free19"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "3cad1d0fbb83a9a9",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Exact regular decagon sharpness coordinate witness"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "dcdb60c52fc4edfe",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Exact six-label canonical 152-row disjunction"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "f12df270d796ddf0",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Exact two-row Cramer certificate equivalence for rational witness membership"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "7be4470a3f15dd96",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "General positive-odd ternary zero relation support is even and at least four"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "4b76d334ded2415c",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "General sign-magnitude reduction for real dissociation bounds"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "600db0c4fe0256fc",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Generic exact integer Farkas certificate soundness for positive gap coordinates"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "b64369609d484a0d",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Generic finite positive real-to-integer relation-preserving model"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "70cf1b5850217db3",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Generic packed bitmask containment preserves edges"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "a6859407f6b7e6e7",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Global C1 four order constraints from increasing-triple orientations"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "299ff23d026ffff5",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Global cyclic C4 from strict coordinate orientations, no angle API"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "5f9d2915386e8a29",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Greedy rejection gives ternary representation on selected prefix"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "f397f00458baf581",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Indexed RUP multi-step trace checker soundness"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "54fa55e51fb84991",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Lift integer model dissociated subset to real labels"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "72e8155d72c6752e",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Mixed pair common-omission expansions cannot be automatic"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "30e3039f4ec05c4b",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "One odd label extends any ternary-free even integer set"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "37ff049f397cd0e5",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Parity-first support compression of arbitrary-order non-dissociated odd five-tuples"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "5a8021446f72dbf8",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Parity-separated affine hexagons admit compatible triples (known theorem component)"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "88248945bb644ccb",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Parity/mod-three coefficient trichotomy for affine six-plus-one repair"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "96ef58587573a09b",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Positive integer dissociation bound implies positive real bound"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "ba6faddef0572058",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Positive integer linear model preserves every finite signed zero relation"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "f7ec3514b2f47897",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Real finite family has an integer model preserving every signed ternary relation"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "1251b1509f6fc877",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Sharp positive-difference lower bound for arbitrary dissociated k-sets"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "a53a034b584477f8",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Six signed distinct-magnitude odd integers: nontrivial ternary relation has support four or six"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "c4ef85cb0b9049f5",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Soundness of RUP certificate replay omitting unit literals"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "a4afe243401d0f2e",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Strict crossing-sum inequalities for diagonals intersecting in opposite rays"
+  },
+  {
+    "has_dependency_pins": true,
+    "id": "d888d0ff45485ea5",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Strict crossing-sum inequalities from coordinate orientation"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "94172a5eac049806",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Strict Euclidean triangle inequality from a nonzero planar determinant"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "9c2739118b2837c7",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Strict planar triangle inequality from nonzero oriented determinant"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "984b94c09f1bef9d",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Strictly cyclic oriented quadrilateral has strict interior diagonal intersection"
+  },
+  {
+    "has_dependency_pins": false,
+    "id": "9fc12b06cc62aa32",
+    "novelty": "KNOWN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Transport of a finite-set ternary dependence to labelled distinct tuples"
+  }
+]

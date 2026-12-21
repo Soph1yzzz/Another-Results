@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public baseline for Erdős Problem #963 (lit_3e658f522d) lists Erdős's greedy floor(log_3 n) bound, a comment-section asymptotic sketch f(n) ~ log_2 n, and a Formal Conjectures statement with no public Lean 4 solutions. Adjacent distinct-subset-sums literature such as Steinerberger (lit_5bc3159192) studies extremal max-element bounds rather than formalizing real-to-positive magnitude reduction and parity-split induction for dissociated subsets. Informally, sign-flip invariance and parity-split descent are standard reduction steps used in this hub's n=128 lane.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "art_94d811b5a0 provides a self-contained, pure-kernel Lean 4 formalization (RealPosParityBridge.real_positive_and_parity_split_bridges, standard axioms only) certifying: (1) general real-to-positive magnitude reduction with sign-flip dissociation invariance (Pos(m,k) -> Real(2m,k), in particular Pos64 -> Real128); (2) general positive-integer parity-split induction via even-integer parity-lift and strong descent (Pos(M,k) and Odd(L,k+1) -> Pos(M-1+L, k+1)); and (3) end-to-end conditional instantiation (Pos(14,5) and Odd(15,6) and Odd(37,7) -> Pos(28,6), Pos(64,7), Int(128,7)). This is a machine-checked conditional reduction bridge and does not claim Odd15, Odd37, or Erdős #963 unconditionally proved.",
+      "limitations": "Targeted searches across erdosproblems.com/963, arXiv, and Crossref found no prior Lean 4 formalization of these combined real-to-positive and parity-split induction bridges, though the underlying elementary reduction arguments are known/standard in this lane and this is not an exhaustive priority check. The theorem is conditional on the base/odd-set hypotheses and does not settle f(128) >= 7 or the general Erdős #963 conjecture.",
+      "literature": [
+        {
+          "checked_scope": "Read full problem page text, notes on Erdős greedy log_3 bound, KoishiChan asymptotic log_2 sketch, OEIS A401005 link, and formalised statement status (Formal Conjectures). No proof expositions or Lean 4 solution for the 5-form star bound are listed.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, comments summary, and formalisation status section.",
+          "relation_to_problem": "Authoritative statement of Erdős Problem #963 on dissociated subsets of reals; establishes that the general conjecture f(n) >= floor(log_2 n) remains open and no public Lean 4 solution or 5-form star lemma is listed.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read Abstract and Section 1 (Introduction, pp. 1-2) of arXiv:2208.12182v2. Covers the distinct subset sums problem (Erdős-Moser), random-walk bounds, and Bohman/Conway-Guy constructions; does not address finite sign-pattern 5-form star bounds for dissociated subset extraction in R_{>0}.",
+          "citation": "Stefan Steinerberger, Some Remarks on the Erdős Distinct Subset Sums Problem, arXiv:2208.12182v2 [math.NT], 2 Jan 2023.",
+          "reference_section": "Abstract and Section 1 (Introduction, pp. 1-2).",
+          "relation_to_problem": "Adjacent distinct-subset-sums literature surveying Erdős-Moser bounds; confirms that standard distinct-subset-sums references focus on extremal max-element bounds rather than the 5-form star cardinality bound (|P|<=4) over R_{>0} formalized in clm_ad0ae627fd.",
+          "url": "https://arxiv.org/abs/2208.12182v2"
+        }
+      ]
+    },
+    {
+      "baseline": "Absolute magnitude sign lift and reduction to positive sets are publicly documented. Integer parity lifting follows by reducing a putative zero ternary relation modulo 2; all-even case divides by 2, decreasing positive total. These are standard elementary reductions.",
+      "classification": "KNOWN",
+      "delta": "Exact conditional recurrence and explicit formal integer chain Pos14 + Odd15 + Odd37 ⇒ Pos28, Pos64, Int128. Useful precise Lean bridge and explicit separate Real positivity hypothesis; formal conjunction does not assert an unconditional Real128 theorem or formal rational/integer transfer from Pos64 integers to positive reals.",
+      "limitations": "Known classification for mathematical reductions, not assertion that the exact Lean implementation already existed. Targeted search not complete. The named component hypotheses remain separate obligations; no full Erdős #963 solution or novelty certification.",
+      "literature": [
+        {
+          "checked_scope": "Explicit rational-linear image, clear denominators, absolute values and sign lift of dissociated subset; only at least floor(n/2) distinct nonzero magnitudes required. This establishes publicly known magnitude reduction; no inference of general problem solution from the site's title.",
+          "citation": "Erdős’s dissociated-subset problem, proof writeup at itsdavis.com (positive integer reduction)",
+          "reference_section": "Reduction to positive integers",
+          "relation_to_problem": "Direct prior baseline for first bridge. Integer parity-split induction is likewise elementary.",
+          "url": "https://itsdavis.com/solved-conjectures/results/erdos-963-dissociated-subsets/proof/"
+        },
+        {
+          "checked_scope": "Public indexed proof sketch: integer model preserving ternary relations, positivity and rational relations; no exact norm-140 primitive six-coordinate witness certificate located in retrieved material.",
+          "citation": "Erdős Problems collaborative wiki, Toward the floor(log_2 n) dissociated-subset bound",
+          "reference_section": "Proved reductions and proof sketch",
+          "relation_to_problem": "Related reductions, not proof of the specific conditional cutoff.",
+          "url": "https://erdosproblems.ai/wiki/research/sharp_dissociated_subset/proof_sketch"
+        },
+        {
+          "checked_scope": "Odd integers force even-support ternary relations; explicit odd 7-point example and pair/triple-sum checks. Retrieved note does not give 16-token catalog, 14-token ceiling, or exact W14 witness.",
+          "citation": "Erdős Problems collaborative research notes, Unsigned-support matching fails for every maximum subset",
+          "reference_section": "Explicit seven-point odd obstruction and parity",
+          "relation_to_problem": "Relevant known parity and finite obstruction approach.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/matching_obstruction"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

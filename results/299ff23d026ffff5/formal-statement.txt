@@ -1,0 +1,14 @@
+theorem decagon_global_c4_squared (x y : Fin 10 → ℝ)
+    (hp : ∀ i j k : Fin 10, i < j → j < k →
+      0<(x j-x i)*(y k-y i)-(y j-y i)*(x k-x i))
+    (i a b c d : Fin 10)
+    (ha : 0<(a.val+10-i.val)%10)
+    (hab : (a.val+10-i.val)%10 < (b.val+10-i.val)%10)
+    (hbc : (b.val+10-i.val)%10 < (c.val+10-i.val)%10)
+    (hcd : (c.val+10-i.val)%10 < (d.val+10-i.val)%10)
+    (ha1 : (x a-x i)^2+(y a-y i)^2 ≤ (x a-x b)^2+(y a-y b)^2)
+    (hb1 : (x b-x i)^2+(y b-y i)^2 ≤ (x a-x b)^2+(y a-y b)^2)
+    (hb2 : (x b-x i)^2+(y b-y i)^2 ≤ (x b-x c)^2+(y b-y c)^2)
+    (hc1 : (x c-x i)^2+(y c-y i)^2 ≤ (x b-x c)^2+(y b-y c)^2)
+    (hc2 : (x c-x i)^2+(y c-y i)^2 ≤ (x c-x d)^2+(y c-y d)^2)
+    (hd1 : (x d-x i)^2+(y d-y i)^2 ≤ (x c-x d)^2+(y c-y d)^2) : False

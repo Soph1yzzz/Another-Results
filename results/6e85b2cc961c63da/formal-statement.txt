@@ -1,0 +1,28 @@
+theorem a1_erdos982_decagon_exact :
+    (∀ r : Fin 10 → Fin 10 → ℕ,
+      (∀ i j k l : Fin 10, i < j → j < k → k < l →
+        (¬(r i k ≤ r i j ∧ r l j ≤ r l k)) ∧
+        (¬(r j l ≤ r j i ∧ r k i ≤ r k l)) ∧
+        (¬(r i k ≤ r i l ∧ r j l ≤ r j k)) ∧
+        (¬(r l j ≤ r l i ∧ r k i ≤ r k j))) →
+      (∀ i a b c d : Fin 10, 0 < (a.val + 10 - i.val) % 10 →
+        (a.val + 10 - i.val) % 10 < (b.val + 10 - i.val) % 10 →
+        (b.val + 10 - i.val) % 10 < (c.val + 10 - i.val) % 10 →
+        (c.val + 10 - i.val) % 10 < (d.val + 10 - i.val) % 10 →
+        r a i ≤ r a b → r b i ≤ r b a → r b i ≤ r b c →
+        r c i ≤ r c b → r c i ≤ r c d → r d i ≤ r d c → False) →
+      ∃ i : Fin 10, 5 ≤ ((Finset.univ.erase i).image (r i)).card) ∧
+    (∀ x y : Fin 10 → ℝ,
+      (∀ i j k : Fin 10, i < j → j < k →
+        0 < (x j - x i) * (y k - y i) - (y j - y i) * (x k - x i)) →
+      ∃ i : Fin 10, 5 ≤ ((Finset.univ.erase i).image
+        (fun j => Real.sqrt ((x j - x i)^2 + (y j - y i)^2))).card) ∧
+    (∀ i j k : Fin 10, i < j → j < k →
+      0 < (Real.cos ((j.val : ℝ)*Real.pi/5) - Real.cos ((i.val : ℝ)*Real.pi/5)) *
+          (Real.sin ((k.val : ℝ)*Real.pi/5) - Real.sin ((i.val : ℝ)*Real.pi/5)) -
+          (Real.sin ((j.val : ℝ)*Real.pi/5) - Real.sin ((i.val : ℝ)*Real.pi/5)) *
+          (Real.cos ((k.val : ℝ)*Real.pi/5) - Real.cos ((i.val : ℝ)*Real.pi/5))) ∧
+    (∀ i : Fin 10, ((Finset.univ.erase i).image
+      (fun j => Real.sqrt
+        ((Real.cos ((j.val : ℝ)*Real.pi/5) - Real.cos ((i.val : ℝ)*Real.pi/5))^2 +
+         (Real.sin ((j.val : ℝ)*Real.pi/5) - Real.sin ((i.val : ℝ)*Real.pi/5))^2))).card = 5)

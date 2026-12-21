@@ -1,0 +1,52 @@
+// Integer-only controls for the directed C1/C4 interface. No solver.
+// d is a directed score array. Each comparison must involve the SAME pin.
+// Standard n-cycle grade: increasing cyclic gap. Test both cardinality boundaries.
+function stats(d){
+  const n=d.length,pins=d.map((row,i)=>new Set(row.filter((_,j)=>j!==i)).size);
+  let c1=[0,0,0,0],c4=[],checks=[0,0];
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++)for(let l=k+1;l<n;l++){
+    let test=[d[i][j]<d[i][k]||d[l][k]<d[l][j], d[j][i]<d[j][l]||d[k][l]<d[k][i],
+      d[i][l]<d[i][k]||d[j][k]<d[j][l], d[l][i]<d[l][j]||d[k][j]<d[k][i]];
+    test.forEach((ok,t)=>{++checks[0];if(!ok)++c1[t]})
+  }
+  for(let i=0;i<n;i++){
+    const hit=(x,y)=>d[x][i]<=d[x][y]&&d[y][i]<=d[y][x];
+    for(let a=1;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)for(let e=c+1;e<n;e++){
+      const [u,v,w,z]=[a,b,c,e].map(t=>(i+t)%n);++checks[1];
+      if(hit(u,v)&&hit(v,w)&&hit(w,z))c4.push([i,u,v,w,z])
+    }
+  }
+  return {pins,c1,c4,checks}
+}
+const tab=(n,f)=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>{
+  let k=Math.min((i+n-j)%n,(j+n-i)%n);return i===j?-1:f(i,j,k)
+}));
+const cyc=(n,c=99)=>tab(n,(_,__,k)=>Math.min(c,k));
+const orbit=(q)=>tab(10,(i,j,k)=>(k%2?q[4+(k-1)/2]:q[(i%2)*2+k/2-1]));
+const count=(a)=>a.reduce((s,x)=>s+x,0);
+const norm=(d)=>d.map((row,i)=>row.map((x,j)=>i===j?-1:new Set(row.filter((y,k)=>k!==i&&y<x)).size));
+function verify(d){
+  const o=stats(d);
+  if(JSON.stringify(o)!==JSON.stringify(stats(norm(d))))throw Error('local rank compression changed a comparison');
+  return o;
+}
+function inspect(){
+  let nGood=0,nBest=0,best=1e9,bestQ=null, satisfiable=0;
+  for(let p=0;p<5**7;p++){
+    let q=Array.from({length:7},(_,k)=>Math.floor(p/5**k)%5);
+    if(new Set(q).size!==5||new Set(q.slice(0,2).concat(q.slice(4))).size>4||
+       new Set(q.slice(2)).size>4)continue;
+    ++nGood;
+    let z=stats(orbit(q));if(count(z.c1))continue;
+    ++satisfiable;
+    if(z.c4.length<best){best=z.c4.length;nBest=0;bestQ=q}
+    if(z.c4.length===best)nBest++;
+  }
+  return {nGood,satisfiable,best,nBest,bestQ, witness:bestQ?verify(orbit(bestQ)):null}
+}
+const out={reg9:verify(cyc(9)),reg10:verify(cyc(10)),cut10:verify(cyc(10,4)),orbitModel:inspect()};
+const valid=(p,k)=>p.pins.every(v=>v===k)&&!count(p.c1)&&!p.c4.length;
+if(!valid(out.reg9,4)||!valid(out.reg10,5))throw Error("regular controls");
+if(count(out.cut10.c1)!==10||out.cut10.c4.length||!out.cut10.pins.every(v=>v===4))throw Error("omit C1");
+if(out.orbitModel.nGood!==11040||out.orbitModel.satisfiable!==2||out.orbitModel.best!==60)throw Error("omit C4");
+console.log(JSON.stringify(out,null,2));

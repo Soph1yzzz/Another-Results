@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Given 17 distinct positive odd integers in [m,M] and a positive odd x satisfying x+2M<3m, with m<=M, the union with x contains a seven-element subset with pairwise distinct subset sums. Uses 6-element affine extraction and finite-support separation: a relation using low x and six high odd labels has unequal high positive/negative support cardinalities; smaller support <=2, so magnitude of high difference >=3m-2M>x. A structural pruning condition, not unrestricted n128.",
+  "title": "Seventeen high odd labels plus a small odd outlier force dissociated seven"
+}

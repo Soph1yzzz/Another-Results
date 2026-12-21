@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "If every 19 distinct positive integers contain a six-subset with no nonzero even-support ternary relation, every 19 distinct positive reals do as well. Order-preserving integer model and finite-set image preserve support cardinality and sums. Explicit conditional theorem only, addressing the original real even-free19 key lemma.",
+  "title": "Exact even-free19 real transfer conditional on integer even-free19"
+}

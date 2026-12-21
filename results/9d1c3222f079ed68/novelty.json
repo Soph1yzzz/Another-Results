@@ -1,0 +1,58 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public baseline for Erdős Problem #963 (lit_3e658f522d) lists Erdős's greedy floor(log_3 n) bound, a comment-section asymptotic sketch f(n) ~ log_2 n, and a Formal Conjectures statement with no public Lean 4 solutions. Adjacent distinct-subset-sums literature such as Steinerberger (lit_5bc3159192) studies extremal max-element bounds rather than the powers-of-two odd span cap {2g,4g,8g,16g,32g} union O (|O|>=33) and Even24/Odd35->Pos58->Int116 reduction bridge.",
+      "classification": "PARTIAL_ADVANCE",
+      "delta": "art_a0dc3d7bd1 provides a self-contained, pure-kernel Lean 4 formalization (Even24Odd34Bridge.main, standard axioms only) proving: (1) unconditionally for any g > 0 and any >=33 positive odd integers O, {2g,4g,8g,16g,32g} union O contains a dissociated 7-subset; (2) Odd35 and UniquePos24_P5 imply Pos58 and Int116 (hence Int128); and (3) Odd37 and UniquePos24_P5 imply Pos60 and Int120 (hence Int128). This formally certifies the §8 structural bridge without claiming Odd35, Odd37, UniquePos24_P5, or Erdős #963 unconditionally proved.",
+      "limitations": "Targeted searches across erdosproblems.com/963, arXiv, and Crossref found no prior Lean 4 formalization of this powers-of-two odd cap and Even24/Odd35->Pos58->Int116 bridge, though this is not an exhaustive priority check of all unpublished work. Parts (2)-(3) are conditional on explicit Odd35/Odd37 and UniquePos24_P5 premises, and this artifact does not settle f(128) >= 7 or the general Erdős #963 conjecture.",
+      "literature": [
+        {
+          "checked_scope": "Read full problem page text, notes on Erdős greedy log_3 bound, KoishiChan asymptotic log_2 sketch, OEIS A401005 link, and formalised statement status (Formal Conjectures). No proof expositions or Lean 4 solution for the 5-form star bound are listed.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, comments summary, and formalisation status section.",
+          "relation_to_problem": "Authoritative statement of Erdős Problem #963 on dissociated subsets of reals; establishes that the general conjecture f(n) >= floor(log_2 n) remains open and no public Lean 4 solution or 5-form star lemma is listed.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read Abstract and Section 1 (Introduction, pp. 1-2) of arXiv:2208.12182v2. Covers the distinct subset sums problem (Erdős-Moser), random-walk bounds, and Bohman/Conway-Guy constructions; does not address finite sign-pattern 5-form star bounds for dissociated subset extraction in R_{>0}.",
+          "citation": "Stefan Steinerberger, Some Remarks on the Erdős Distinct Subset Sums Problem, arXiv:2208.12182v2 [math.NT], 2 Jan 2023.",
+          "reference_section": "Abstract and Section 1 (Introduction, pp. 1-2).",
+          "relation_to_problem": "Adjacent distinct-subset-sums literature surveying Erdős-Moser bounds; confirms that standard distinct-subset-sums references focus on extremal max-element bounds rather than the 5-form star cardinality bound (|P|<=4) over R_{>0} formalized in clm_ad0ae627fd.",
+          "url": "https://arxiv.org/abs/2208.12182v2"
+        }
+      ]
+    },
+    {
+      "baseline": "Published baselines for Erdős Problem #963 include T. F. Bloom's problem page (lit_eee2e6aa19, noting Erdős's greedy floor(log_3 n) bound and the open general conjecture f(n) >= floor(log_2 n)), Lev & Yuster on dissociated bases (lit_806fbab96b), and Dutta on greedy dissociated sets (lit_4f7cdbb714). In addition, public notes on Erdős #963 already cover the absolute-value/sign-flip reduction from Z to Z_{>0}, scaling/parity splitting, and elementary insertion of an odd element into an even dissociated set, though no public Lean 4 solution for f(128) >= 7 or the specific Even24Odd34Bridge theorem is listed on erdosproblems.com/963.",
+      "classification": "UNCERTAIN",
+      "delta": "clm_fe0ff37e16@2 / art_a0dc3d7bd1 provides a standalone, pure-kernel Lean 4 formalization (Even24Odd34Bridge.main) proving: (1) unconditionally, for any g > 0 and any set O of >=33 positive odd integers, {2g,4g,8g,16g,32g} union O contains a dissociated 7-subset; (2) Odd35 and UniquePos24_P5 imply Pos58 and Int116; and (3) Odd37 and UniquePos24_P5 imply Pos60 and Int120. Independent web searches found no indexed public paper or Lean 4 formalization of this exact powers-of-two odd-span cap or conditional Pos58/Pos60 -> Int116/Int120 bridge, though the underlying parity-splitting and absolute-value reduction mechanisms are elementary.",
+      "limitations": "Targeted searches across erdosproblems.com/963, arXiv, and the open web are not an exhaustive priority check, and unindexed research notes or repository threads may contain overlapping elementary parity-split reductions. Parts (2) and (3) are strictly conditional on unproven Odd35/Odd37 and UniquePos24_P5 premises, and the artifact does not settle f(128) >= 7 or Erdős #963. Classification UNCERTAIN is therefore appropriate.",
+      "literature": [
+        {
+          "checked_scope": "Read full text of erdosproblems.com/963 (4,644 chars, last edited 27 Nov 2026): problem statement, Erdős greedy floor(log_3 n) bound, KoishiChan asymptotic f(n) ~ log_2 n sketch note, OEIS A401005 link, and formalised statement status (0 proof expositions, 0 proof claims).",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős 1965, p. 188; Va99, 1.22), https://www.erdosproblems.com/963, accessed 2026-12-14.",
+          "reference_section": "Problem statement, remarks, and proof/formalisation status section.",
+          "relation_to_problem": "Establishes the open baseline for Erdős Problem #963 (f(n) >= floor(log_2 n)) and confirms no public proof exposition or finite witness-norm / conditional height cutoff (norm²<=134, height<=59,416) is listed on the problem page.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Read pages 1-3 (Abstract, Theorems 1-3, and start of Proof of Theorem 1) of arXiv:1005.0155v1. Compares maximal dissociated subset sizes in abelian groups and proves a maximal dissociated subset of {0,1}^n of size (1+o(1)) n log_2 n / log_2 9; does not treat finite-k even-free-7 five-form bounds |F(P,B)| over R_{>0}.",
+          "citation": "Vsevolod F. Lev and Raphael Yuster, On the size of dissociated bases, arXiv:1005.0155v1 [math.CO], 2 May 2010.",
+          "reference_section": "Abstract and Theorems 1-3 (pp. 1-2).",
+          "relation_to_problem": "Foundational work on maximal dissociated subsets as {-1,0,1}-linear bases in abelian groups; does not contain finite five-form cardinality bounds |F(P,B)| <= 20 for even-free-7 sets over R_{>0}.",
+          "url": "https://arxiv.org/abs/1005.0155v1"
+        },
+        {
+          "checked_scope": "Read pages 1-5 (Abstract, Section 1 Introduction, Theorem 1.4, Section 2 Greedy Algorithm, Theorem 2.1, Lemmas 2.2-2.4) of arXiv:2601.07068v4. Treats Erdős Problem #1 distinct-subset-sum bounds and greedy dissociated sequences in N (proving eventual doubling); does not address Erdős #963 or finite even-free-7 five-form bounds over R_{>0}.",
+          "citation": "Sayan Dutta, The Greedy Algorithm for Dissociated Sets, arXiv:2601.07068v4 [math.CO], 5 Feb 2026.",
+          "reference_section": "Abstract, Section 1 (Theorems 1.2, 1.4), and Section 2 (Theorem 2.1, pp. 1-5).",
+          "relation_to_problem": "Recent 2026 literature on dissociated sets and greedy algorithms in N; confirms no five-form envelope bound |F(P,B)| <= 20 for even-free-7 positive real sets appears in this line of work.",
+          "url": "https://arxiv.org/abs/2601.07068v4"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

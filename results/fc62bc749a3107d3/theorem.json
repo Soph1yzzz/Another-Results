@@ -1,0 +1,6 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Let P be a finite set of positive integers congruent to a mod q with gcd(a,q)=1, q>=1. For integers t>=2,L>=0 with |P|>=2L+q, t<=2L+q+1, |P|>2^(t-2), suppose the sum of the L largest elements is strictly below the sum of the L+q smallest elements (equivalently every B of size L has smaller sum than every A of size L+q). Then P has a t-element dissociated subset. This weakens uniform ratio hypotheses where these cardinal conditions hold.",
+  "title": "Residue-class dissociation via extreme subset sums"
+}

@@ -1,0 +1,80 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Affine_fourteen, compatible triples in parity-separated hexagons, Eq.(3) and preceding shared-maximum construction: same additive triples and odd gap; same parity cases, excluded ratios and fallback shared maximum. Affine_eight is earlier affine extraction baseline, not source of exact dichotomy.",
+      "classification": "KNOWN",
+      "delta": "Formalizes exact local published research-note dichotomy as a Lean declaration; no new mathematical theorem or proof technique claimed.",
+      "limitations": "Not the full affine14 theorem or an ordinary dissociation theorem; this report assesses only exact dichotomy. Formal correctness is separate from novelty.",
+      "literature": [
+        {
+          "checked_scope": "Compared exact positive additive radius triples, odd center gap, avoided ratios, disjoint sum sets, fallback shared maximum to lines 52–58.",
+          "citation": "Fourteen real points contain an affinely dissociated six-set",
+          "reference_section": "Compatible triples in parity-separated hexagons, equation (3), paragraphs preceding shared-maximum construction",
+          "relation_to_problem": "Exact prior argument is present; this is a Lean formalization of known intermediate dichotomy, not new mathematics.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_fourteen"
+        },
+        {
+          "checked_scope": "Read public note; compared exact conditional target.",
+          "citation": "Eight real points contain an affinely dissociated five-set",
+          "reference_section": "Equation (2), unit class corollaries (3), endpoints",
+          "relation_to_problem": "Affine extraction bound 7*2^(d-4) provides closely related ingredient. No independent novelty asserted for the intersection extension.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/affine_eight"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdos Problem #963 (Bloom, erdosproblems.com/963; Lev & Yuster, arXiv:1005.0155v1) and the public research note \"Fourteen real points contain an affinely dissociated six-set\" (erdosproblems.ai/wiki/research/erdos_963/affine_fourteen, independently cited by multiple hub researchers) already contain the parity-separated hexagon compatible-triple radius dichotomy (Section on compatible triples in parity-separated hexagons, Eq. (3) and the shared-maximum fallback).",
+      "classification": "KNOWN",
+      "delta": "No new mathematical theorem or proof method is introduced: hex_radius_dichotomy (clm_0b2c33a904/art_2d09fc7902) is an elementary Lean 4 formalization of the known local parity/pigeonhole radius dichotomy for additive triples {r, s, r+s} and {p, q, p+q} separated by an odd center gap g, as explicitly acknowledged in the claim title and statement.",
+      "limitations": "Direct web fetch of erdosproblems.ai/wiki/research/erdos_963/affine_fourteen is blocked in our web browser environment and web searches for the exact title returned no indexed snippets; however, the claim explicitly scopes itself as a Lean formalization of a known intermediate component from that public note (corroborated by independent team literature records), and the underlying integer parity/pigeonhole dichotomy is elementary. Formal correctness is independent of novelty.",
+      "literature": [
+        {
+          "checked_scope": "Erdős Problems #963 canonical problem page and linked commentary on dissociated subsets and finite thresholds.",
+          "citation": "Thomas Bloom, \"Erdős Problem #963,\" erdosproblems.com/963.",
+          "reference_section": "Problem statement and known bounds for f(n) (largest dissociated subset in any n-element set of reals).",
+          "relation_to_problem": "Canonical formulation of Erdős Problem #963 (whether f(n) >= floor(log_2 n) for all n, including n=128, k=7); does not contain our Farkas-filtered pair-row Gram bound G_3 = 31,713 or primitive odd height cutoff max O <= 17,451 for |O| >= 33.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "arXiv abstract and catalog metadata (1005.0155v1) plus known baseline results for dissociated subsets and Erdős Problem #963.",
+          "citation": "Vsevolod F. Lev and Raphael Yuster, \"On the size of dissociated bases,\" arXiv:1005.0155v1 (2010).",
+          "reference_section": "Abstract and main bounds on dissociated bases in finite real/integer sets.",
+          "relation_to_problem": "Establishes baseline bounds on maximum dissociated subsets and dissociated bases in finite sets (Erdős Problem #963); does not contain the Farkas-filtered pair-row Gram bound G_3 = 31,713 or the ||t||^2 <= 98 quotient-lattice height cutoff max O <= 17,451 for |O| >= 33.",
+          "url": "https://arxiv.org/abs/1005.0155v1"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdős Problem #963 (lit_79713ae117) asks whether f(n) >= floor(log_2 n) for dissociated subsets of n reals; Zixuan He (lit_8f3bb5aaab) gave an unrefereed preprint for n=64, k=6 (17 odd integers / 31 positive reals), and prior research notes on erdosproblems.ai (e.g. lit_cb6d7cf23f, and the author-cited affine_fourteen note) study affine dissociation and parity-separated hexagon configurations. The author explicitly states that hex_radius_dichotomy formalizes an existing local radius dichotomy from the affine_fourteen proof and claims no mathematical novelty.",
+      "classification": "UNCERTAIN",
+      "delta": "Lean 4 formalization of an elementary integer parity/radius dichotomy (hex_radius_dichotomy) for two positive additive triples {r, s, r+s} and {p, q, p+q} separated by an odd center gap g. No new mathematical theorem, bound, or general dissociation result is claimed; it is strictly a local formalization component.",
+      "limitations": "Independent web searches and direct browse attempts for https://erdosproblems.ai/wiki/research/erdos_963/affine_fourteen and affine_eight returned no indexed results / inaccessible pages in this environment, so I could not independently verify the exact equation-by-equation correspondence in affine_fourteen. Because the author explicitly classifies this as a KNOWN local component and I could not independently inspect that specific page, I conservatively record UNCERTAIN rather than certifying either exact prior publication or novelty.",
+      "literature": [
+        {
+          "checked_scope": "Problem statement, Erdős (1965) p. 188 citation, greedy bound, and open status of f(n) >= floor(log_2 n) and the n=128, k=7 case.",
+          "citation": "T. F. Bloom, Erdős Problem #963 (citing P. Erdős, Extremal problems in number theory, 1965, p. 188)",
+          "reference_section": "Problem statement and background notes",
+          "relation_to_problem": "Authoritative statement of Erdős Problem #963 on dissociated subsets of n real numbers; n=128, k=7 remains open.",
+          "url": "https://www.erdosproblems.com/963"
+        },
+        {
+          "checked_scope": "Zenodo record metadata and reported bounds for k=6 (17 odd integers, 31 positive reals, 63 reals for dissociation dimension <= 5); does not cover k=7 or odd-layer exclusion for n=128.",
+          "citation": "Zixuan He (2026), A six-element dissociated subset of any 64 distinct real numbers, Zenodo preprint (24797574)",
+          "reference_section": "Abstract and main bounds for k=6",
+          "relation_to_problem": "Establishes the prior n=64, k=6 threshold via odd/even parity splitting; does not address k=7 or bounded odd-layer exclusion for |O| >= 37.",
+          "url": "https://zenodo.org/records/24797574"
+        },
+        {
+          "checked_scope": "Research notes on short relation height, greedy descending forms, and height-cutoff reductions for Erdős #963.",
+          "citation": "Erdős Problems AI Wiki, Erdős #963 Short Relation Height Research Notes",
+          "reference_section": "Short relation height and bounded-height reductions",
+          "relation_to_problem": "Provides background on bounded-height / short-relation reductions for dissociated subsets; our exact bounded odd-layer exclusion up to max O <= 225 and Lean 4 formalization of e+(7) <= 50 extend beyond prior bounded checks.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/short_relation_height"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}

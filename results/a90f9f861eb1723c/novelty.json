@@ -1,0 +1,51 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "findings": [
+    {
+      "baseline": "Public research note maximum_sum_orbits establishes the general antipodal antichain strip |sum σ_i d_i|<min D for full-support colors; its Hall result covers at most three omission coordinates. Current proof sketch reports F(5)<=28 and F(5)<=16 unresolved, and the odd-nine quintuple lemma. The intersecting-pair argument is elementary and closely related to standard intersecting-family ideas; no claim of originality for the antichain observation.",
+      "classification": "UNCERTAIN",
+      "delta": "Exact dimension-five weighted specialization: choose antipodal representatives with plus support <=2. Any two distinct small representatives cannot be comparable, and disjoint pairs violate comparability with the complement; hence <=4. At equality a pairwise-intersecting four-edge family is a star; ordering excludes every center but the largest coordinate. The exact 16-indicator count/equality statement is kernel-verified, enabling the separate odd19 chamber reduction. Public notes inspected do not explicitly give this precise weighted equality characterization.",
+      "limitations": "Only auxiliary bounded-dimensional lemma; neither proves odd19 alone nor solves n64 or n128, and novelty of an elementary special case cannot be established by targeted search. Public notes are author-recorded, not independent publication evidence. Do not claim global priority or final certification.",
+      "literature": [
+        {
+          "checked_scope": "Read exact signed-strip antichain argument and its Hall scope; establishes general complement-symmetric antichain strip and explicit 17-element local-optimality obstruction. Does not explicitly state the five-coordinate <=4 bound and largest-coordinate equality star.",
+          "citation": "Plasma AI research note, An antichain and charging argument for maximum-sum orbit matching (updated Sep 19)",
+          "reference_section": "Maximum-sum optimality, equations (1) and following strip inequality, plus single-exchange example",
+          "relation_to_problem": "Direct overlap with near-zero signed-sum antichain premise. Distinguish standard observation from exact dimension-five equality classification.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/maximum_sum_orbits"
+        },
+        {
+          "checked_scope": "Current rendered lines 112–120 and 252–264, and references to central antichain. Reports F(5)<=28, target F(5)<=16 unresolved, prior n<=63 and odd-nine result. Author-recorded notes, not independent certification.",
+          "citation": "Plasma AI research note, Dissociated subsets: current argument",
+          "reference_section": "Strongest current universal argument and first unresolved strong odd case; nine positive odd integers lemma",
+          "relation_to_problem": "Sets baseline for odd19 auxiliary; near-star lemma is not a full F(5) bound or n64 solution.",
+          "url": "https://erdosproblems.ai/wiki/research/erdos_963/proof_sketch"
+        }
+      ]
+    },
+    {
+      "baseline": "Erdos (1965) formulated Erdos Problem #963 on dissociated subsets of n real numbers, and the FormalConjectures 963.lean benchmark records the general conjecture as open while finite small-n cases (including n=64, k=6) have been investigated via greedy basis and valuation-layer envelope reductions. Standard greedy/envelope reductions bound the number of small signed sums of a dissociated basis, though this exact 5-coordinate near-zero star uniqueness lemma is not stated verbatim in Erdos (1965) or FormalConjectures 963.lean.",
+      "classification": "UNCERTAIN",
+      "delta": "The claim proves and kernel-formalizes in Lean 4 an elementary structural envelope lemma (Odd19Star.near_star): for 0 < a < b < c < d < e, at most 4 of the 16 sign-sum representatives modulo global sign fall in (-a, a), with equality uniquely forcing the star {a,e}, {b,e}, {c,e}, {d,e}. It is a useful auxiliary lemma for the odd19 / k=6 reduction rather than a resolution of n=64 or general Erdos #963; because it is elementary, independent priority in unpublished notes or combinatorics exercises cannot be ruled out.",
+      "limitations": "Checked against Erdos (1965) and FormalConjectures 963.lean without exhaustive search of all unpublished preprints or problem-solving notes on signed-sum inequalities. Classifies novelty conservatively as UNCERTAIN; this does not certify novelty or resolve n=64.",
+      "literature": [
+        {
+          "checked_scope": "Checked Erdős #963 problem statement in [Er65, p. 188] defining f(n) and asking whether f(n) >= floor(log_2 n) for every finite set of n real numbers.",
+          "citation": "P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math., Vol. VIII (1965), 181-189 (p. 188)",
+          "reference_section": "p. 188 (dissociated subsets of n real numbers)",
+          "relation_to_problem": "Original source of Erdős Problem #963; prob_2e8bfeb791 studies the finite case n=64 (k=6).",
+          "url": "https://www.renyi.hu/~p_erdos/1965-02.pdf"
+        },
+        {
+          "checked_scope": "Checked Formal Conjectures 963.lean formalization of Erdős Problem #963 and open status for general n; standard parity-splitting reduction g+(k) <= g+(k-1) + e+(k) and real-to-integer transfer are known background methods.",
+          "citation": "Google DeepMind Formal Conjectures, FormalConjectures/ErdosProblems/963.lean (2026)",
+          "reference_section": "FormalConjectures/ErdosProblems/963.lean (def f, theorem le_f)",
+          "relation_to_problem": "Formal reference for Erdős #963; clm_1db961e833 formalizes the conditional transfer from E6 <= 17 to f(64) >= 6 without formalizing E6 <= 17 itself.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/963.lean"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEWED"
+}
