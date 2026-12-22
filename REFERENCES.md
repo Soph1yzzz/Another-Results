@@ -2,6 +2,14 @@
 
 [Archive](ARCHIVE.md) · [Reading guide](README.md)
 
+## Seven from 128
+
+The [exact proof](results/d74413ca5340e137/) uses seven pinned Lean source modules. The [provenance file](results/d74413ca5340e137/replay/provenance.json) distinguishes each claim revision hash from the corresponding module source SHA-256. The seven bundled inputs are not separately counted as newly published results.
+
+- [Patil, *Erdős 963 through 511*](https://github.com/TanmayPatil-1/math-research-records/blob/108e85247360ff1c5839c077acb4ffa254888af2/records/erdos-963-finite/Ranges511.md): earlier numerical coverage including 128, with a separate account of what Lean verifies.
+- [NoelSilva, AE](https://github.com/sivouyair/erdos-963-dissociation/blob/2bef538b28e3f1337212e6b22893e537cdefd89c/README.md): related computer-assisted finite claims and component checks.
+- [Ozols, Lean verification](https://github.com/cozuya/erdos-963-dissociated/blob/008501885acae25b3cad14a35a13ad80fba2820b/Verification.lean) and the [six-from-64 receipt](https://isitsolved.com/lean/receipts/8a11f868a46c): formally checked results with different scopes.
+
 ## Pinned dependencies
 
 Each link below matches a claim ID, version and content hash in this snapshot. Only direct matches are listed. A pinned mathematical dependency and a Lean module import are different things.

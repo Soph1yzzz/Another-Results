@@ -1,0 +1,28 @@
+{
+  "binding_hash": "d74413ca5340e1371733480e6513f32f5ff07374126c5c5738a4683e98033e3b",
+  "formal_hash": "ce224f01895989ce0f0c919d9b4c4b1ffe11a5b721c3a0c104ef6ce23a81f037",
+  "lane_audit": "PASS",
+  "lane_review": "ALIGNED",
+  "policy_version": 4,
+  "public_signature_verification_included": false,
+  "semantic_alignment": "PASS",
+  "signature_checked_by_core": true,
+  "source_hash": "ce224f01895989ce0f0c919d9b4c4b1ffe11a5b721c3a0c104ef6ce23a81f037",
+  "status": "FORMALLY_CERTIFIED",
+  "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release); profile-sha256=32db3ee7fcd0eb2895e1c8f8bd2a5427d05bf73a0471c7f62cd4227d25382a1a",
+  "archive_id": "archive_853ba913d6ae410f9d7b11f9d7489286",
+  "formalization_attempt_id": "formal_27b002f99f1846e681f85e9ee6570f3a",
+  "lean_evidence_id": "ev_551e99e49547",
+  "lean_job_id": "vjob_5090ada4e7",
+  "lane_review_id": "lane_ac8fa458dfb44ac5aa770edadd677d52",
+  "lane_audit_id": "audit_2569ff8fb01e493cadb32f9a2820bdc3",
+  "semantic_alignment_ids": [
+    "align_e38cf6fe91594bda86bda21b6bf38f15",
+    "align_86c57870659948f8bb70f404b455c491"
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

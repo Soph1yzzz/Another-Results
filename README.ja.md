@@ -1,8 +1,16 @@
 # Another Results
 
-[English](README.md) · [全128件](ARCHIVE.md) · [参照対応表](REFERENCES.md) · [検証記録の読み方](REVIEW.md) · [Another 本体](https://github.com/Soph1yzzz/Another)
+[English](README.md) · [全129件](ARCHIVE.md) · [参照対応表](REFERENCES.md) · [検証記録の読み方](REVIEW.md) · [Another 本体](https://github.com/Soph1yzzz/Another)
 
 Erdős の2つの問題をめぐる証明、反例、補題を収録しています。各成果で、研究時の論証と Lean 4 で実際に検査した命題・証明を読み比べられます。
+
+## Seven from 128 · 128個から7個
+
+**どんな128個以上の相異なる実数からも、空集合を含む128通りの部分集合の和がすべて異なる7個を選べます。** Erdős #963 の **f(128) ≥ 7** です。128個が最小であることや、すべてのサイズで成り立つことは主張しません。
+
+[成果と再現手順](results/d74413ca5340e137/) · [Lean証明](results/d74413ca5340e137/proof.lean) · [正式認定記録](results/d74413ca5340e137/certification.json)
+
+数値下界には[Patilの先行報告](https://github.com/TanmayPatil-1/math-research-records/blob/108e85247360ff1c5839c077acb4ffa254888af2/records/erdos-963-finite/Ranges511.md)があります。ここで公開するのは、この命題全体のLean証明とAnother内での正式認定記録です。優先性は主張しません。
 
 ## なぜ28個なのか
 
@@ -31,11 +39,11 @@ Erdős の2つの問題をめぐる証明、反例、補題を収録していま
 
 | 問題 | 研究テーマ | 件数 |
 |---|---|---:|
-| Erdős #963 · 部分集合の和 | [32個から5個](ARCHIVE.md#five-from-32) · [64個から6個](ARCHIVE.md#six-from-64) · [128個から7個](ARCHIVE.md#seven-from-128) | 111 |
+| Erdős #963 · 部分集合の和 | [32個から5個](ARCHIVE.md#five-from-32) · [64個から6個](ARCHIVE.md#six-from-64) · [128個から7個](ARCHIVE.md#seven-from-128) | 112 |
 | Erdős #982 · 頂点からの距離 | [八角形](ARCHIVE.md#octagons) · [十角形](ARCHIVE.md#decagons) | 17 |
 
 テーマ名は研究目標です。件数には途中の補題、別証明、既知の結果も含みます。どちらの問題も一般形の解決は主張していません。
 
-**2026年12月20日収録分** · 2026年12月21日公開 · [JSON一覧](index.json) · [権利表記](NOTICE.md)
+**2026年12月20日収録分＋12月22日の128成果** · [JSON一覧](index.json) · [権利表記](NOTICE.md)
 
 書き出し時に Another 内の検証証拠の署名と意味照合記録を確認しました。全件の独立再現と外部査読は未完了です。成果集の公開と各問題の解決認定は別の手続きです。[検証範囲の詳細](REVIEW.md)

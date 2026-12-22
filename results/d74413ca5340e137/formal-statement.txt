@@ -1,0 +1,4 @@
+theorem erdos963_real128_ordinary_ds7 :
+    ∀ A : Finset ℝ, 128 ≤ A.card →
+      ∃ B : Finset ℝ, B ⊆ A ∧ B.card = 7 ∧
+        (∀ S T : Finset ℝ, S ⊆ B → T ⊆ B → S.sum id = T.sum id → S = T)

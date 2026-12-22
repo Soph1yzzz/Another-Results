@@ -1,8 +1,16 @@
 # Another Results
 
-[日本語](README.ja.md) · [All 128 records](ARCHIVE.md) · [Reference map](REFERENCES.md) · [Verification](REVIEW.md) · [Another](https://github.com/Soph1yzzz/Another)
+[日本語](README.ja.md) · [All 129 records](ARCHIVE.md) · [Reference map](REFERENCES.md) · [Verification](REVIEW.md) · [Another](https://github.com/Soph1yzzz/Another)
 
 A collection of proofs, counterexamples and supporting lemmas from two Erdős problems. Each record pairs the original argument with its Lean 4 statement, proof and internal review.
+
+## Seven from 128
+
+Every set of **128 or more distinct real numbers** contains seven whose **128 subset sums are all different**, including the empty sum. This gives **f(128) ≥ 7** for Erdős #963, not the all-size conjecture or the smallest sufficient size.
+
+[Result and replay instructions](results/d74413ca5340e137/) · [Lean proof](results/d74413ca5340e137/proof.lean) · [Formal certification](results/d74413ca5340e137/certification.json)
+
+[Patil's earlier record](https://github.com/TanmayPatil-1/math-research-records/blob/108e85247360ff1c5839c077acb4ffa254888af2/records/erdos-963-finite/Ranges511.md) covers the numerical result. What is published here is the complete Lean proof and Another certification for this exact statement, not a priority claim.
 
 ## Why 28?
 
@@ -29,11 +37,11 @@ Every five you pick from these 27 points has a collision. You can [check all 80,
 
 | Problem | Research threads | Records |
 |---|---|---:|
-| Erdős #963 · Distinct subset sums | [Five from 32](ARCHIVE.md#five-from-32) · [Six from 64](ARCHIVE.md#six-from-64) · [Seven from 128](ARCHIVE.md#seven-from-128) | 111 |
+| Erdős #963 · Distinct subset sums | [Five from 32](ARCHIVE.md#five-from-32) · [Six from 64](ARCHIVE.md#six-from-64) · [Seven from 128](ARCHIVE.md#seven-from-128) | 112 |
 | Erdős #982 · Distances from a vertex | [Octagons](ARCHIVE.md#octagons) · [Decagons](ARCHIVE.md#decagons) | 17 |
 
 The headings describe research goals. The archive includes intermediate steps, alternative proofs and known results. Neither general problem is claimed solved here.
 
-**20 December 2026 snapshot** · Published 21 December 2026 · [Machine-readable index](index.json) · [Rights](NOTICE.md)
+**20 December 2026 snapshot**, with Seven from 128 added 22 December 2026 · [Machine-readable index](index.json) · [Rights](NOTICE.md)
 
-Another checked the internal evidence signatures and alignment records at export. Independent replay and external review remain open. Publication of this collection is separate from approval of a solution to either problem. [What the checks cover](REVIEW.md)
+Another checked the internal evidence signatures and alignment records at export. Seven from 128 includes a full replay. Complete archive replay and external peer review remain open. Publication of this collection is separate from approval of a solution to either problem. [What the checks cover](REVIEW.md)

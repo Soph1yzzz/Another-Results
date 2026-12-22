@@ -1,6 +1,14 @@
 [
   {
     "has_dependency_pins": true,
+    "id": "d74413ca5340e137",
+    "novelty": "UNCERTAIN",
+    "omitted_attachments": 0,
+    "review": "REVIEWED",
+    "title": "Seven from 128: distinct subset sums in Erdős #963"
+  },
+  {
+    "has_dependency_pins": true,
     "id": "127320d95c3fce9f",
     "novelty": "NEW_PROOF",
     "omitted_attachments": 3,

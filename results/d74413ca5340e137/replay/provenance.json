@@ -1,0 +1,95 @@
+{
+  "proof": {
+    "claim_id": "clm_0dcec768e3",
+    "claim_version": 3,
+    "claim_sha256": "f566d4788cba3d183c5592d2190775e7fb0df0c2671ef61088045c6b3c55d78f",
+    "artifact_id": "art_016d13a3eb",
+    "source_sha256": "31027c3bfabb41404a8827a6476591cbaf7b91aeb5ea0992a9833c8ad2e3438d",
+    "file": "proof.lean",
+    "evidence_id": "ev_551e99e49547",
+    "declaration": "erdos963_real128_ordinary_ds7",
+    "job_id": "vjob_5090ada4e7"
+  },
+  "modules": [
+    {
+      "claim_id": "clm_67f41c84fd",
+      "claim_version": 1,
+      "claim_sha256": "d242b4e1af6b31170e7920eee92a4f4e5a586e9af78f2be2134dcea5a17be368",
+      "artifact_id": "art_006754ffe0",
+      "source_sha256": "d8ac1620ccfa2eb7265d577fe02a51153cffe7f261bf4dc4792062b34e359067",
+      "file": "replay/sources/HubDep_d8ac1620ccfa2eb7265d577fe02a51153cffe7f261bf4dc4792062b34e359067.lean",
+      "evidence_id": "ev_bfba7a98d2f2",
+      "declaration": "erdos963_unconditional_odd5_ds4_and_int5_aff4_engine",
+      "job_id": "vjob_a70ebfbd7d"
+    },
+    {
+      "claim_id": "clm_3153e6e8ef",
+      "claim_version": 2,
+      "claim_sha256": "94c13c029edac691e3da5b830aee44cd142b77099efd3c901e0db7cd23486580",
+      "artifact_id": "art_5223424e05",
+      "source_sha256": "a7cc48b27717b97562c1531befd8dc905c89a62325976978da313596b01b322b",
+      "file": "replay/sources/HubDep_a7cc48b27717b97562c1531befd8dc905c89a62325976978da313596b01b322b.lean",
+      "evidence_id": "ev_42e4ae051133",
+      "declaration": "positive_odd8_dissociated5",
+      "job_id": "vjob_02d0d9ef4d"
+    },
+    {
+      "claim_id": "clm_9878dd8396",
+      "claim_version": 1,
+      "claim_sha256": "b4568d601bf5a15f498da54f48f59b9307797d87dcbd650502faf16d0e1f95b6",
+      "artifact_id": "art_8762cfe842",
+      "source_sha256": "59650f2086c79d3256ec1da446842852bb4eb06dbd1dc557b22c2f34bd4653d5",
+      "file": "replay/sources/HubDep_59650f2086c79d3256ec1da446842852bb4eb06dbd1dc557b22c2f34bd4653d5.lean",
+      "evidence_id": "ev_4d532959db2e",
+      "declaration": "erdos963_positive_parity_ladder_and_pos7_ds4_engine",
+      "job_id": "vjob_d0e4b2c846"
+    },
+    {
+      "claim_id": "clm_2210d4a98f",
+      "claim_version": 1,
+      "claim_sha256": "f39df2beeebe6c3f45dcfe9f0853908638ba3d4339b0b195c1c852c6ed4ad1ca",
+      "artifact_id": "art_10e5b95ba5",
+      "source_sha256": "055baff67402473f262fdf57f359c9dca56966c71f190b7d7466f1380a96606d",
+      "file": "replay/sources/HubDep_055baff67402473f262fdf57f359c9dca56966c71f190b7d7466f1380a96606d.lean",
+      "evidence_id": "ev_23cbc58168a1",
+      "declaration": "erdos963_real_to_posnat_and_signed_128_transport_engine",
+      "job_id": "vjob_447c9fdd32"
+    },
+    {
+      "claim_id": "clm_4e48c5f90b",
+      "claim_version": 1,
+      "claim_sha256": "da8b9336be0730f0db2f34f52417d26c0fec9d4e354ad4f9bb52c981a45a8ccf",
+      "artifact_id": "art_8b0b6c6fb3",
+      "source_sha256": "cc15d7bab74dd16c2e463dae0277014f7107f669192bad6621f858a40fa740dd",
+      "file": "replay/sources/HubDep_cc15d7bab74dd16c2e463dae0277014f7107f669192bad6621f858a40fa740dd.lean",
+      "evidence_id": "ev_8eb9c6d045a7",
+      "declaration": "Odd17FromAFF14Odd8.main_ge17",
+      "job_id": "vjob_60f62d143b"
+    },
+    {
+      "claim_id": "clm_c0ae32af28",
+      "claim_version": 7,
+      "claim_sha256": "d15c9bcfe0701d0b48d182f0e5b75d56b942ab2245362dd531faf4f0d178fe1d",
+      "artifact_id": "art_6708ff281e",
+      "source_sha256": "34e10e0b3a8cf2461575d165f92195ac695b0394c870217b4cc099841a51eb5b",
+      "file": "replay/sources/HubDep_34e10e0b3a8cf2461575d165f92195ac695b0394c870217b4cc099841a51eb5b.lean",
+      "evidence_id": "ev_b1dca2f1da42",
+      "declaration": "positive_odd35_dissociated7_revised",
+      "job_id": "vjob_4b1180be9d"
+    },
+    {
+      "claim_id": "clm_0929a85077",
+      "claim_version": 1,
+      "claim_sha256": "52223d2b91b7ec3f7c803dfd12c1260d892bef64b2723970c56a174610621423",
+      "artifact_id": "art_00831edf92",
+      "source_sha256": "3344c495c71caf5fc1fe8b8bdef90c6af094d8e29153f77c2c863ad99b40f016",
+      "file": "replay/sources/HubDep_3344c495c71caf5fc1fe8b8bdef90c6af094d8e29153f77c2c863ad99b40f016.lean",
+      "evidence_id": "ev_f7c695cbbd0c",
+      "declaration": "a1_integer_affine_fourteen",
+      "job_id": "vjob_603b809747"
+    }
+  ],
+  "lean": "4.36.0",
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}

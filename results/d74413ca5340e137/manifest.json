@@ -1,0 +1,33 @@
+{
+  "dependency_closure_verified": true,
+  "files": {
+    "README.md": "226af6f0f5c2ab222c9fe23d42de37ae3d6f583848752155a3714ad4fae837f2",
+    "certification.json": "5240888a80a44b23112b40065511e4faa03d9dfc37d508ac704960db2a8e70a4",
+    "dependencies.json": "62e6604bf35e6a10047ddbd2615d272f264a3bda7fde16cf256e3a27c99b34fe",
+    "formal-statement.txt": "30902798cb3814ede10dd4838a05034c03f1aaba9080dbd6d6bf97c06ddd5798",
+    "novelty.json": "e488b3761c8b4e2696d71f9f78a52574b57eb319b93284b5e204ee8dfb7f5e45",
+    "proof.lean": "31027c3bfabb41404a8827a6476591cbaf7b91aeb5ea0992a9833c8ad2e3438d",
+    "proof.md": "7280fae3b98ebd855ab6c12efddd8898437e554146c4b4057a8dbee0366d3a5b",
+    "replay/REPLAY_RESULT.md": "183c0857c240aeeb49aa3fd1d1522c3d3ada0a8e3049fd2e057a2cac576591ba",
+    "replay/SHA256SUMS": "ef71c6f84026ad799b86db31a65c46657f085ff3c5f916d83d68fcdf96f5f345",
+    "replay/check-lean-axioms.sh": "13ed239c2f93f5f37ee315c7b9bcea933be9593bad12b8ccffc940c7a36ea860",
+    "replay/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "replay/provenance.json": "055ada607d1977d727fd0f18987074037a131fdf3e62e108bf32b7538d27b9f0",
+    "replay/sources/HubDep_055baff67402473f262fdf57f359c9dca56966c71f190b7d7466f1380a96606d.lean": "055baff67402473f262fdf57f359c9dca56966c71f190b7d7466f1380a96606d",
+    "replay/sources/HubDep_3344c495c71caf5fc1fe8b8bdef90c6af094d8e29153f77c2c863ad99b40f016.lean": "3344c495c71caf5fc1fe8b8bdef90c6af094d8e29153f77c2c863ad99b40f016",
+    "replay/sources/HubDep_34e10e0b3a8cf2461575d165f92195ac695b0394c870217b4cc099841a51eb5b.lean": "34e10e0b3a8cf2461575d165f92195ac695b0394c870217b4cc099841a51eb5b",
+    "replay/sources/HubDep_59650f2086c79d3256ec1da446842852bb4eb06dbd1dc557b22c2f34bd4653d5.lean": "59650f2086c79d3256ec1da446842852bb4eb06dbd1dc557b22c2f34bd4653d5",
+    "replay/sources/HubDep_a7cc48b27717b97562c1531befd8dc905c89a62325976978da313596b01b322b.lean": "a7cc48b27717b97562c1531befd8dc905c89a62325976978da313596b01b322b",
+    "replay/sources/HubDep_cc15d7bab74dd16c2e463dae0277014f7107f669192bad6621f858a40fa740dd.lean": "cc15d7bab74dd16c2e463dae0277014f7107f669192bad6621f858a40fa740dd",
+    "replay/sources/HubDep_d8ac1620ccfa2eb7265d577fe02a51153cffe7f261bf4dc4792062b34e359067.lean": "d8ac1620ccfa2eb7265d577fe02a51153cffe7f261bf4dc4792062b34e359067",
+    "replay/test-lean-axioms.sh": "9dac733a9d4a1bfe7e45d4a37ea7c6d700c949f123baae31af6c2371185bb329",
+    "replay/verify.sh": "114751be8d61dbaeb0b369eb491c4e59f3615c340e88b1f1da7f086b0c91df4f",
+    "theorem.json": "91847f6895482d2af871c28414741b4dc83185f73a9d8aa2a2ea54efb3acdfd5"
+  },
+  "format": 1,
+  "has_dependency_pins": true,
+  "license_reviewed": false,
+  "omitted_attachments": [],
+  "reproduction_verified": true,
+  "scope": "single finite Erdős #963 result; release replay, not independent external peer review or standalone verification of Another signatures"
+}

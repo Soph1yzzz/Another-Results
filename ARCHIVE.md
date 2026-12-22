@@ -10,7 +10,7 @@ Entries are grouped by the problem that prompted the work. A heading describes t
 |---|---:|
 | [#963 · Five from 32](#five-from-32) | 11 |
 | [#963 · Six from 64](#six-from-64) | 41 |
-| [#963 · Seven from 128](#seven-from-128) | 59 |
+| [#963 · Seven from 128](#seven-from-128) | 60 |
 | [#982 · Octagons](#octagons) | 1 |
 | [#982 · Decagons](#decagons) | 16 |
 
@@ -80,6 +80,7 @@ Entries are grouped by the problem that prompted the work. A heading describes t
 
 | Statement | Novelty assessment | Notes |
 |---|---|---|
+| [Seven from 128: distinct subset sums in Erdős #963](results/d74413ca5340e137/) | uncertain | P; full Lean replay |
 | [Five distinct safe AF5 totals on nine mixed-parity integers with even forbidden four-sum](results/a43320d34b0bb183/) | partial advance | O |
 | [Lean: sharpness-side 8+21 obstruction, 31-point offset witness and an infinite primitive 36-spectrum family](results/a4772c65b834e93a/) | partial advance |  |
 | [Odd-basis pair-witness rank at least two for any 29-element even-free-7 obstruction; exact saturated parity test](results/8c31b344415662b9/) | partial advance | P O |

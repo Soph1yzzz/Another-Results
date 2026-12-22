@@ -1,0 +1,37 @@
+{
+  "certified_novel": false,
+  "classification": "UNCERTAIN",
+  "status": "REVIEWED",
+  "findings": [
+    {
+      "classification": "UNCERTAIN",
+      "baseline": "Patil's fixed record reports f(n)=7 for 112–173. The numerical lower bound at 128 is not claimed as a new mathematical result.",
+      "delta": "This record supplies a complete Lean proof of the arbitrary-real 128-to-seven statement with all seven inputs pinned and included.",
+      "limitations": "The searches did not establish priority for this exact formalization. Neither the full conjecture nor publication priority is claimed.",
+      "literature": [
+        {
+          "citation": "Tanmay Patil, Erdős 963 through 511, pinned record",
+          "url": "https://github.com/TanmayPatil-1/math-research-records/blob/108e85247360ff1c5839c077acb4ffa254888af2/records/erdos-963-finite/Ranges511.md",
+          "relation_to_problem": "Numerical coverage includes 128; the Lean portions do not cover the unrestricted reductions and searches."
+        },
+        {
+          "citation": "NoelSilva, Erdős 963, edition AE, v0.5.0 pinned draft",
+          "url": "https://github.com/sivouyair/erdos-963-dissociation/blob/2bef538b28e3f1337212e6b22893e537cdefd89c/README.md",
+          "relation_to_problem": "Computer-assisted proposal for 512 and component Lean verification, not this closed statement."
+        },
+        {
+          "citation": "Chris Ozols, pinned Verification.lean",
+          "url": "https://github.com/cozuya/erdos-963-dissociated/blob/008501885acae25b3cad14a35a13ad80fba2820b/Verification.lean",
+          "relation_to_problem": "Exact floor bound for sufficiently large n and an all-size bound with deficit three; neither yields seven at 128."
+        },
+        {
+          "citation": "takashi-math, Lean receipt 8a11f868a46c",
+          "url": "https://isitsolved.com/lean/receipts/8a11f868a46c",
+          "relation_to_problem": "Adjacent Lean proof of six from 64, not seven from 128."
+        }
+      ]
+    }
+  ],
+  "author_report_id": "novelty_aded4735648c4d05870b5bd15a5fcf28",
+  "independent_review_id": "novreview_6f0c8e375b004c01a164ea01148ae942"
+}

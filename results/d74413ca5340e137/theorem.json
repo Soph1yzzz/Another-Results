@@ -1,0 +1,7 @@
+{
+  "assumptions_json": "[]",
+  "math_result_kind": "PROOF_CANDIDATE",
+  "statement": "Every finite set A of at least 128 arbitrary real numbers has a subset B of exactly seven elements with all subset sums pairwise distinct, including the empty subset. The candidate uses the signed positive parity recurrence, its Odd5/Odd8/Odd17/Odd35 inputs, and the signed real-to-positive-natural transport. Odd35 is applied to an exact 35-point subset of an arbitrary larger positive odd input via an injective additive Nat-to-Int map; the original seven-point witness is pulled back without changing its ordinary subset-sum condition. This is the n=128 instance, not a claim about all n. The Lean target is the native arbitrary-real witness sentence; a public FormalConjectures f-formulation is a separate adapter.",
+  "title": "Seven from 128: distinct subset sums in Erdős #963",
+  "source_title": "Erdős #963 n=128: arbitrary Real128 to ordinary DS7 (six signed inputs)"
+}
